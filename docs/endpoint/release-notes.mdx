@@ -2,6 +2,21 @@
 title: Release Notes
 ---
 
+## 0.5.6 (2026-12-02) Preview
+
+### Changes
+
+- Added SAI (I2S and TDM audio): `SaiController`, `SaiPlayback` and `SaiRecording` in .NET, Python and C/C++. On EPM815 and Endpoint Domino24 the SAI is I2S2.
+- Added drivers for the Everest ES7210 (microphone ADC) and ES8311 (audio codec) in Python and C/C++.
+- Added the HDMI display driver in Python and C/C++, and the Sitronix ST7735 and Solomon Systech SSD1306 drivers in C/C++.
+- Improved USB Wi-Fi adapter support on EPM815.
+- Fixed `Initialize` failing with "Input/output error" on EPM815 and Endpoint Domino24 for the buses on port Z pins: I2C5 (the Endpoint Domino24 touchscreen), SPI1 and UART1.
+- Fixed EPM815 and Endpoint Domino24 hanging or restarting when a program turned on the display after an earlier program had used it.
+- The Raspberry Pi Zero 2 W keeps its 0.5.5 image.
+- Internal design improvements.
+
+---
+
 ## 0.5.5 (2026-11-25) Preview
 
 ### Changes
