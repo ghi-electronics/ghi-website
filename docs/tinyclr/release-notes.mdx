@@ -4,6 +4,31 @@ title: Release Notes
 
 ![TinyCLR Logo](/img/docs/tinyclr-logo.png)
 
+## 3.0.4.1000 (2026-12-02) RTW
+
+### Firmware
+
+- Rebuilt to match updated `GHIElectronics.TinyCLR.Devices.Spi` assembly.
+
+### Libraries
+
+- `GHIElectronics.TinyCLR.Devices.Spi`: chip-select pin from any custom `IGpioControllerProvider` (not only the native GPIO controller) now toggles correctly through the managed `GpioPin.Write()` virtual.
+- `GHIElectronics.TinyCLR.Devices.Spi`: `SpiDevice` constructor is now `protected internal` and `WriteRead` is `protected virtual`, so user code can subclass `SpiDevice` to extend or customize the per-transfer behavior.
+- `GHIElectronics.TinyCLR.Networking`: `SslStream` finalizer no longer throws `NullReferenceException` when the constructor fails on an unconnected socket.
+- All other libraries: version updated to match this release.
+
+### Visual Studio Extension
+
+- Version updated to match this release. Project templates now reference 3.0.4.1000 NuGet packages.
+
+### Visual Studio Code extension
+
+- Version updated to match this release. Project templates now reference 3.0.4.1000 NuGet packages.
+
+### TinyCLR Config
+
+- No change. 3.0.3.1000 remains the current release.
+
 ## 3.0.3.1000 (2026-11-23) RTW
 
 New release expanding the `System.Security.Cryptography` surface with mainstream AES primitives. Firmware, extensions, libraries, and TinyCLR Config are all updated together.

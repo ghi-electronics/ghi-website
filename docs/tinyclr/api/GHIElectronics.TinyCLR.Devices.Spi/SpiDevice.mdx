@@ -13,6 +13,16 @@ Represents a single chip on an SPI bus. Each transfer is preceded by a re-apply 
 public class SpiDevice : IDisposable
 ```
 
+## Constructors
+
+### SpiDevice(SpiController controller, SpiConnectionSettings connectionSettings)
+
+```csharp
+protected internal SpiDevice(SpiController controller, SpiConnectionSettings connectionSettings)
+```
+
+Creates a device bound to `controller`. Reserved for the controller's own `SpiController.GetDevice(SpiConnectionSettings)` factory and for subclasses that extend transfer behavior (e.g. 74HC138 CS decoders, AD7192 semi-automatic CS, AD9952 post-transfer UPDATE pin).
+
 ## Properties
 
 ### ConnectionSettings
@@ -134,6 +144,24 @@ public void TransferSequential(byte[] writeBuffer, int writeOffset, int writeLen
 ```
 
 Sequential write-then-read with explicit slice offsets and lengths; chip select stays asserted between the two phases.
+
+### WriteRead(byte[] writeBuffer, int writeOffset, int writeLength, byte[] readBuffer, int readOffset, int readLength, bool deselectAfter)
+
+```csharp
+protected virtual void WriteRead(byte[] writeBuffer, int writeOffset, int writeLength, byte[] readBuffer, int readOffset, int readLength, bool deselectAfter = true)
+```
+
+Core transfer primitive. All `Read`/`Write`/`Transfer*` overloads route through this method. Override in a subclass to insert behavior around the native transfer (CS decoder setup, data-line monitoring, post-transfer UPDATE strobe, etc.); call `base.WriteRead(...)` to perform the actual bus activity.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `writeBuffer` | `byte[]` | Bytes to transmit; may be null for pure reads. |
+| `writeOffset` | `int` | Offset into `writeBuffer`. |
+| `writeLength` | `int` | Number of bytes to transmit. |
+| `readBuffer` | `byte[]` | Destination buffer; may be null for pure writes. |
+| `readOffset` | `int` | Offset into `readBuffer`. |
+| `readLength` | `int` | Number of bytes to receive. |
+| `deselectAfter` | `bool` | True to release chip-select at the end of the transfer. |
 
 ### Write(byte[] buffer, int x, int y, int width, int height, int originalWidth, int columnMultiplier, int rowMultiplier)
 
