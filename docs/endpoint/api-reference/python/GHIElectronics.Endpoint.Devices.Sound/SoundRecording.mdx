@@ -1,0 +1,154 @@
+---
+title: "SoundRecording Class"
+sidebar_label: "SoundRecording"
+---
+
+# SoundRecording Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sound`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sound`
+
+Records live audio from a sound card, such as a USB one: 16-bit samples, read as they come.
+
+```python
+class SoundRecording(IDisposable): ...
+```
+
+### Remarks
+
+Samples are interleaved (channel 0, channel 1, channel 0, ...). For WAV files use .NET IoT's `SoundDevice` with the same device name. The same class as Python's and C++'s SoundRecording.
+
+## Constructors
+
+### SoundRecording(string deviceName, int sampleRate, int channels, Nullable&lt;TimeSpan> latency)
+
+```python
+def __init__(self, deviceName: str, sampleRate: int, channels: int, latency: Nullable[datetime.timedelta]):
+```
+
+Opens the sound card for recording.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | "hw:1" (the DeviceName of its UsbHostController event) or another ALSA name |
+| `sampleRate` | `int` | Frames per second; what the card does not give itself is converted |
+| `channels` | `int` | 1 or 2 |
+| `latency` | `Nullable<TimeSpan>` | The card's buffer (default 100 ms): Read must keep up with it |
+
+## Properties
+
+### Channels
+
+```python
+Channels: int  # @property
+```
+
+1 or 2; samples are interleaved
+
+**Returns** `int`
+
+### DeviceName
+
+```python
+DeviceName: str  # @property
+```
+
+The sound card, as given
+
+**Returns** `string`
+
+### IsRunning
+
+```python
+IsRunning: bool  # @property
+```
+
+True from `SoundRecording.Start` to `SoundRecording.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```python
+Latency: datetime.timedelta  # @property
+```
+
+The card's buffer: Read must be called at least this often
+
+**Returns** `TimeSpan`
+
+### Overruns
+
+```python
+Overruns: int  # @property
+```
+
+How many times samples were lost because Read was not called soon enough
+
+**Returns** `int`
+
+### SampleRate
+
+```python
+SampleRate: int  # @property
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Volume
+
+```python
+Volume: int  # @property / @setter
+```
+
+The card's own recording volume (the microphone's gain), 0 to 100 % (its first recording volume control, as amixer's %). The card keeps it until it is unplugged or the board restarts.
+
+**Returns** `int`
+
+## Methods
+
+### Dispose()
+
+```python
+def Dispose(self) -> None:
+```
+
+Stops and closes the card's recording
+
+### Read(Span&lt;short> samples)
+
+```python
+def Read(self, samples: Span[int]) -> int:
+```
+
+Fills `samples` with interleaved samples (a whole number of frames), waiting for them as needed.
+
+**Returns** `int`: The number of samples read: all of them
+
+### Read(Span&lt;byte> pcm16)
+
+```python
+def Read(self, pcm16: Span[int]) -> int:
+```
+
+Fills `pcm16` with 16-bit little-endian PCM bytes (interleaved, whole frames)
+
+**Returns** `int`: The number of bytes read: all of them
+
+### Start()
+
+```python
+def Start(self) -> None:
+```
+
+Starts recording
+
+### Stop()
+
+```python
+def Stop(self) -> None:
+```
+
+Stops recording; samples not read yet are dropped
+

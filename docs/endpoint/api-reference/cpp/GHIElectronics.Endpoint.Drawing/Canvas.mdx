@@ -5,23 +5,12 @@ sidebar_label: "Canvas"
 
 # Canvas Class
 
-**Header:** `endpoint/Drawing.h`<br/>**Namespace:** `GHIElectronics::Endpoint::Drawing`
+**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Namespace:** `GHIElectronics.Endpoint.Drawing`
 
-A pixel buffer plus the primitives to draw into it. Pick the size and `PixelFormat` at `Create` time; when done, hand `Buffer()` to whichever device accepts bytes.
-
-```cpp
-class Canvas {};
-```
-
-### Example
+A pixel buffer plus the primitives to draw into it. Pick the size and `Canvas.PixelFormat` at `Canvas.Create` time; when done, hand `Canvas.Buffer` to whichever device accepts bytes: `DisplayController.Flush`, `SpiDevice.Write`, `I2cDevice.Write`, a file, anywhere.
 
 ```cpp
-auto canvas = Canvas::Create(240, 320, PixelFormat::Rgb565);
-canvas.Clear(Color::Black());
-canvas.DrawLine(10, 10, 230, 310, Color::Red(), /*thickness=*/2);
-canvas.FillCircle(120, 160, 40, Color::Blue());
-canvas.DrawText("Hello Endpoint", font, 10, 30, 20, Color::White());
-spi.Write(canvas.Buffer().data(), canvas.Buffer().size());
+class Canvas : public IDisposable {};
 ```
 
 ## Properties
@@ -29,44 +18,44 @@ spi.Write(canvas.Buffer().data(), canvas.Buffer().size());
 ### Buffer
 
 ```cpp
-std::span<const uint8_t> Buffer() const;
+std::vector<uint8_t> Buffer() const;
 ```
 
-Raw pixel bytes. Length and layout match `Width()`, `Height()`, and `PixelFormat()`.
+Raw pixel bytes. Length and layout match `Canvas.Width`, `Canvas.Height`, and `Canvas.PixelFormat`. Hand this to any device that accepts a byte buffer.
 
-### Width
-
-```cpp
-int Width() const;
-```
-
-Width in pixels.
+**Returns** `byte[]`
 
 ### Height
 
 ```cpp
-int Height() const;
+int32_t Height() const;
 ```
 
 Height in pixels.
 
+**Returns** `int`
+
 ### PixelFormat
 
 ```cpp
-Drawing::PixelFormat PixelFormat() const;
+PixelFormat PixelFormat() const;
 ```
 
-Pixel layout of `Buffer()`.
+Pixel layout of `Canvas.Buffer`.
 
-## Methods
+**Returns** `PixelFormat`
 
-### Create(int width, int height, PixelFormat format)
+### Width
 
 ```cpp
-static Canvas Create(int width, int height, Drawing::PixelFormat format);
+int32_t Width() const;
 ```
 
-Allocate a new `Canvas` of the given size and pixel format.
+Width in pixels.
+
+**Returns** `int`
+
+## Methods
 
 ### Clear(Color color)
 
@@ -76,18 +65,68 @@ void Clear(Color color);
 
 Fill the whole buffer with a single color.
 
-### SetPixel(int x, int y, Color color)
+### Create(int width, int height, PixelFormat format)
 
 ```cpp
-void SetPixel(int x, int y, Color color);
+static Canvas Create(int32_t width, int32_t height, PixelFormat format);
 ```
 
-Set a single pixel. No-op if (x, y) is outside the canvas.
+Allocate a new Canvas of the given size and pixel format. Dispose it when done to release the buffer promptly.
+
+**Returns** `Canvas`
+
+### Dispose()
+
+```cpp
+void Dispose();
+```
+
+Release the pixel buffer.
+
+### DrawArc(int cx, int cy, int radius, int startDeg, int endDeg, Color color, int thickness)
+
+```cpp
+void DrawArc(int32_t cx, int32_t cy, int32_t radius, int32_t startDeg, int32_t endDeg, Color color, int32_t thickness);
+```
+
+Draw an arc between two angles (0° = east, growing counter-clockwise). Planned; not implemented in the managed prototype. Needs LVGL native backend.
+
+### DrawCircle(int cx, int cy, int radius, Color color, int thickness)
+
+```cpp
+void DrawCircle(int32_t cx, int32_t cy, int32_t radius, Color color, int32_t thickness);
+```
+
+Midpoint-algorithm circle outline.
+
+### DrawImage(Image image, int x, int y)
+
+```cpp
+void DrawImage(const Image& image, int32_t x, int32_t y);
+```
+
+Blit a pre-decoded `Drawing.Image` into this canvas at (`x`, `y`). The image's internal pixels are converted to this canvas's `Canvas.PixelFormat` on the fly, with no re-decode and no cached intermediate. Prefer this over `Canvas.DrawImage` in redraw loops: decoding a JPG is ~150 ms; blitting a cached Image is a few ms.
+
+### DrawImage(byte[] fileBytes, int x, int y)
+
+```cpp
+void DrawImage(const std::vector<uint8_t>& fileBytes, int32_t x, int32_t y);
+```
+
+Decode an image file (JPEG / PNG / BMP / GIF / TGA; the format is detected from the file's magic bytes) and blit it into this canvas at (`x`, `y`). Clips to the canvas bounds. The decoder runs inside `libendpoint`; callers hand over the raw file bytes and never see a pixel format or stride. Convenience one-shot. For repeated draws, cache the decode via `Image.Load` and call `Canvas.DrawImage`.
+
+### DrawImage(byte[] pixels, int x, int y, int width, int height, PixelFormat format)
+
+```cpp
+void DrawImage(const std::vector<uint8_t>& pixels, int32_t x, int32_t y, int32_t width, int32_t height, PixelFormat format);
+```
+
+Blit a decoded pixel buffer into this canvas at (x, y). The source may extend outside the canvas on any side; pixels that fall outside are clipped. Prefer `Canvas.DrawImage` if you have raw file bytes and want the library to decode; this overload is for callers that already have pixels (e.g. from a framebuffer or a cached glyph atlas).
 
 ### DrawLine(int x0, int y0, int x1, int y1, Color color, int thickness)
 
 ```cpp
-void DrawLine(int x0, int y0, int x1, int y1, Color color, int thickness = 1);
+void DrawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1, Color color, int32_t thickness);
 ```
 
 Bresenham line, honoring thickness by stamping an r-pixel disc at each step.
@@ -95,56 +134,40 @@ Bresenham line, honoring thickness by stamping an r-pixel disc at each step.
 ### DrawRectangle(int x, int y, int width, int height, Color color, int thickness)
 
 ```cpp
-void DrawRectangle(int x, int y, int width, int height, Color color, int thickness = 1);
+void DrawRectangle(int32_t x, int32_t y, int32_t width, int32_t height, Color color, int32_t thickness);
 ```
 
 Stroke a rectangle outline.
 
-### FillRectangle(int x, int y, int width, int height, Color color)
+### DrawText(string text, Font font, int x, int y, int sizePx, Color color)
 
 ```cpp
-void FillRectangle(int x, int y, int width, int height, Color color);
+void DrawText(const std::string& text, const Font& font, int32_t x, int32_t y, int32_t sizePx, Color color);
 ```
 
-Fill a rectangle.
-
-### DrawCircle(int cx, int cy, int radius, Color color, int thickness)
-
-```cpp
-void DrawCircle(int cx, int cy, int radius, Color color, int thickness = 1);
-```
-
-Midpoint-algorithm circle outline.
+Rasterize `text` with `font` at `sizePx`, with the top-left of the text box at (`x`, `y`). Alpha-blends against whatever is already in the canvas so text sits cleanly on top of images and primitives. The font is rasterized on every call; cache into a `Drawing.Canvas` and re-blit if you need high FPS.
 
 ### FillCircle(int cx, int cy, int radius, Color color)
 
 ```cpp
-void FillCircle(int cx, int cy, int radius, Color color);
+void FillCircle(int32_t cx, int32_t cy, int32_t radius, Color color);
 ```
 
 Filled circle.
 
-### DrawText(const std::string& text, const Font& font, int x, int y, int sizePx, Color color)
+### FillRectangle(int x, int y, int width, int height, Color color)
 
 ```cpp
-void DrawText(const std::string& text, const Font& font,
-              int x, int y, int sizePx, Color color);
+void FillRectangle(int32_t x, int32_t y, int32_t width, int32_t height, Color color);
 ```
 
-Rasterize `text` with `font` at `sizePx`, with the top-left of the text box at (`x`, `y`). Alpha-blends against whatever is already in the canvas. Rgb565 and Monochrome targets only.
+Fill a rectangle.
 
-### DrawImage(const Image& image, int x, int y)
+### SetPixel(int x, int y, Color color)
 
 ```cpp
-void DrawImage(const Image& image, int x, int y);
+void SetPixel(int32_t x, int32_t y, Color color);
 ```
 
-Blit a pre-decoded `Image` into this canvas at (`x`, `y`). Converts to the canvas's `PixelFormat` on the fly.
+Set a single pixel. No-op if (x, y) is outside the canvas.
 
-### DrawImage(std::span&lt;const uint8_t&gt; fileBytes, int x, int y)
-
-```cpp
-void DrawImage(std::span<const uint8_t> fileBytes, int x, int y);
-```
-
-Decode an image file (JPEG / PNG / BMP / GIF / TGA) and blit it into this canvas at (`x`, `y`). For repeated draws, cache the decode via `Image::Load` instead.

@@ -5,55 +5,56 @@ sidebar_label: "Image"
 
 # Image Class
 
-**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Module:** `GHIElectronics.Endpoint.Drawing`
+**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Namespace:** `GHIElectronics.Endpoint.Drawing`
 
-A decoded image, ready to blit into a `Canvas`. Decoding (JPEG / PNG / BMP / GIF / TGA, picked from the file's magic bytes) happens once at `Load`; `Canvas.DrawImage` then blits + converts.
+A decoded image, ready to blit into a `Drawing.Canvas`. Decoding (JPEG / PNG / BMP / GIF / TGA, picked from the file's magic bytes) happens once at `Image.Load`; `Canvas.DrawImage` then just blits + converts to whatever `Image.PixelFormat` the target canvas uses. Same `Image` instance is reusable across multiple canvases and multiple frames.
 
 ```python
 class Image: ...
 ```
 
-### Example
-
-```python
-with open("background.jpg", "rb") as f:
-    bytes_ = f.read()
-background = Image.Load(bytes_)  # decode once
-
-while running:
-    canvas.DrawImage(background, 0, 0)  # many frames, no re-decode
-    display.Flush(canvas.Buffer)
-```
-
 ## Properties
-
-### Width
-
-```python
-Width: int
-```
 
 ### Height
 
 ```python
-Height: int
+Height: int  # @property
 ```
+
+Height in pixels.
+
+**Returns** `int`
 
 ### PixelFormat
 
 ```python
-PixelFormat: int
+PixelFormat: PixelFormat  # @property
 ```
 
-Internal storage format of the decoded pixels (currently always `Rgb888`). `Canvas.DrawImage` converts to the target canvas's `PixelFormat` on draw.
+Internal storage format of the decoded pixels. Currently always `PixelFormat.Rgb888`, the decoder's native output. This does NOT dictate the canvas format; `Canvas.DrawImage` converts to the target canvas's `Canvas.PixelFormat` on draw.
+
+**Returns** `PixelFormat`
+
+### Width
+
+```python
+Width: int  # @property
+```
+
+Width in pixels.
+
+**Returns** `int`
 
 ## Methods
 
-### Load(file_bytes)
+### Load(byte[] fileBytes)
 
 ```python
 @staticmethod
-def Load(file_bytes: bytes) -> Image:
+def Load(fileBytes: list[int]) -> Image:
 ```
 
-Decodes an image file (JPEG / PNG / BMP / GIF / TGA, detected from the file's magic bytes) into an in-memory bitmap.
+Decodes an image file (JPEG / PNG / BMP / GIF / TGA, detected from the file's magic bytes) into an in-memory bitmap. Decode runs inside `libendpoint` (stb_image); callers never see a pixel-format parameter or a stride.
+
+**Returns** `Image`
+

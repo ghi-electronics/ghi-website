@@ -1,13 +1,13 @@
 ---
-title: "Color Class"
+title: "Color Struct"
 sidebar_label: "Color"
 ---
 
-# Color Class
+# Color Struct
 
-**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Module:** `GHIElectronics.Endpoint.Drawing`
+**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Namespace:** `GHIElectronics.Endpoint.Drawing`
 
-A 32-bit color with 8 bits each of alpha, red, green, blue. `Canvas` maps it to its `PixelFormat` at draw time.
+A 32-bit color with 8 bits each of alpha, red, green, blue. The `Drawing.Canvas` maps it to its `Drawing.PixelFormat` at draw time: Monochrome treats non-zero as "lit", Rgb565 drops the low bits, Rgb888 drops alpha, Argb8888 keeps everything.
 
 ```python
 class Color: ...
@@ -15,49 +15,187 @@ class Color: ...
 
 ## Constructors
 
-### Color(r, g, b, a=0xFF)
+### Color(byte r, byte g, byte b)
 
 ```python
-def __init__(self, r: int, g: int, b: int, a: int = 0xFF):
+def __init__(self, r: int, g: int, b: int):
 ```
+
+Opaque color from R/G/B.
+
+### Color(byte r, byte g, byte b, byte a)
+
+```python
+def __init__(self, r: int, g: int, b: int, a: int):
+```
+
+Color from R/G/B and alpha.
 
 ## Properties
-
-### R
-
-```python
-R: int
-```
-
-Red component, 0..255.
-
-### G
-
-```python
-G: int
-```
-
-Green component, 0..255.
-
-### B
-
-```python
-B: int
-```
-
-Blue component, 0..255.
 
 ### A
 
 ```python
-A: int
+A: int  # @property
 ```
 
 Alpha, 0 (transparent) .. 255 (opaque). Only Argb8888 canvases use it.
 
+**Returns** `byte`
+
+### B
+
+```python
+B: int  # @property
+```
+
+Blue component, 0..255.
+
+**Returns** `byte`
+
+### Black
+
+```python
+Black: Color  # @property
+```
+
+**Returns** `Color`
+
+### Blue
+
+```python
+Blue: Color  # @property
+```
+
+**Returns** `Color`
+
+### Cyan
+
+```python
+Cyan: Color  # @property
+```
+
+**Returns** `Color`
+
+### G
+
+```python
+G: int  # @property
+```
+
+Green component, 0..255.
+
+**Returns** `byte`
+
+### Gray
+
+```python
+Gray: Color  # @property
+```
+
+**Returns** `Color`
+
+### Green
+
+```python
+Green: Color  # @property
+```
+
+**Returns** `Color`
+
+### Magenta
+
+```python
+Magenta: Color  # @property
+```
+
+**Returns** `Color`
+
+### Maroon
+
+```python
+Maroon: Color  # @property
+```
+
+**Returns** `Color`
+
+### Navy
+
+```python
+Navy: Color  # @property
+```
+
+**Returns** `Color`
+
+### Olive
+
+```python
+Olive: Color  # @property
+```
+
+**Returns** `Color`
+
+### Orange
+
+```python
+Orange: Color  # @property
+```
+
+**Returns** `Color`
+
+### R
+
+```python
+R: int  # @property
+```
+
+Red component, 0..255.
+
+**Returns** `byte`
+
+### Red
+
+```python
+Red: Color  # @property
+```
+
+**Returns** `Color`
+
+### Silver
+
+```python
+Silver: Color  # @property
+```
+
+**Returns** `Color`
+
+### Transparent
+
+```python
+Transparent: Color  # @property
+```
+
+**Returns** `Color`
+
+### White
+
+```python
+White: Color  # @property
+```
+
+**Returns** `Color`
+
+### Yellow
+
+```python
+Yellow: Color  # @property
+```
+
+**Returns** `Color`
+
 ## Methods
 
-### FromArgb(argb)
+### FromArgb(uint argb)
 
 ```python
 @staticmethod
@@ -66,7 +204,9 @@ def FromArgb(argb: int) -> Color:
 
 Color from a 0xAARRGGBB value.
 
-### FromRgb(rgb)
+**Returns** `Color`
+
+### FromRgb(uint rgb)
 
 ```python
 @staticmethod
@@ -75,24 +215,5 @@ def FromRgb(rgb: int) -> Color:
 
 Color from a 0xRRGGBB value, opaque.
 
-## Named Colors
+**Returns** `Color`
 
-Class-level attributes. Names match `System.Drawing` / CSS where they overlap.
-
-| Name | Value |
-|---|---|
-| `Transparent` | `0x00000000` |
-| `Black` | `0x000000` |
-| `White` | `0xFFFFFF` |
-| `Red` | `0xFF0000` |
-| `Green` | `0x00FF00` |
-| `Blue` | `0x0000FF` |
-| `Yellow` | `0xFFFF00` |
-| `Cyan` | `0x00FFFF` |
-| `Magenta` | `0xFF00FF` |
-| `Navy` | `0x000080` |
-| `Maroon` | `0x800000` |
-| `Olive` | `0x808000` |
-| `Gray` | `0x808080` |
-| `Silver` | `0xC0C0C0` |
-| `Orange` | `0xFFA500` |

@@ -1,0 +1,75 @@
+---
+title: "EPM815.Sai Class"
+sidebar_label: "EPM815.Sai"
+---
+
+# Sai Class
+
+**Package:** `GHIElectronics.Endpoint.Pins`<br/>**Namespace:** `GHIElectronics.Endpoint.Pins`
+
+The SAIs (serial audio interfaces: I2S and TDM) bundled with EPM815. `Sai.Initialize` connects an SAI's pins and starts its sound card; then play and record with .NET IoT's `SoundDevice` (WAV files) or `SaiPlayback` / `SaiRecording` from `GHIElectronics.Endpoint.Devices.Sai` (live audio).
+
+```python
+class Sai: ...
+```
+
+### Remarks
+
+Frame format, set by the firmware: I2S style, 4 slots of 16 bits per frame (the frame clock is high for slots 0-1 and low for slots 2-3), the board is the clock master and sends MCLK = 256 x the sample rate. Playback sends slots 0-1, recording takes slots 0-1; 16-bit samples, 1 or 2 channels, standard rates from 8 to 96 kHz (48 kHz: MCLK 12.288 MHz, bit clock 3.072 MHz). Recording runs on the playback clocks, so playback and recording use the same rate.
+
+## Methods
+
+### GetPlaybackDeviceName(string port)
+
+```python
+@staticmethod
+def GetPlaybackDeviceName(port: str) -> str:
+```
+
+The ALSA device that plays on the SAI (converts any format to the SAI's)
+
+**Returns** `string`
+
+### GetRecordingDeviceName(string port)
+
+```python
+@staticmethod
+def GetRecordingDeviceName(port: str) -> str:
+```
+
+The ALSA device that records from the SAI
+
+**Returns** `string`
+
+### Initialize(string port)
+
+```python
+@staticmethod
+def Initialize(port: str) -> None:
+```
+
+Connects the SAI's pins and starts its sound card
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | I2s2 |
+
+### UnInitialize(string port)
+
+```python
+@staticmethod
+def UnInitialize(port: str) -> None:
+```
+
+Gives the SAI's pins back, as they were before Initialize
+
+## Fields
+
+### I2s2
+
+```python
+I2s2: str = "I2S2"
+```
+
+I2S2 (ST's SAI2 block): PE0 (MCLK), PD13 (SCK, bit clock), PD12 (FS, frame clock), PD11 (SD A, data out: playback), PF11 (SD B, data in: recording). Shares PD12/PD13 with I2C1 and PE0 with UART8.
+

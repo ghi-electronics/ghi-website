@@ -5,81 +5,213 @@ sidebar_label: "Color"
 
 # Color Struct
 
-**Header:** `endpoint/Drawing.h`<br/>**Namespace:** `GHIElectronics::Endpoint::Drawing`
+**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Namespace:** `GHIElectronics.Endpoint.Drawing`
 
-A 32-bit color with 8 bits each of alpha, red, green, blue. `Canvas` maps it to its `PixelFormat` at draw time.
+A 32-bit color with 8 bits each of alpha, red, green, blue. The `Drawing.Canvas` maps it to its `Drawing.PixelFormat` at draw time: Monochrome treats non-zero as "lit", Rgb565 drops the low bits, Rgb888 drops alpha, Argb8888 keeps everything.
 
 ```cpp
-struct Color {
-    uint8_t R = 0;
-    uint8_t G = 0;
-    uint8_t B = 0;
-    uint8_t A = 0xFF;
-};
+struct Color {};
 ```
 
 ## Constructors
 
-### Color()
+### Color(byte r, byte g, byte b)
 
 ```cpp
-constexpr Color();
-```
-
-Fully opaque black.
-
-### Color(uint8_t r, uint8_t g, uint8_t b)
-
-```cpp
-constexpr Color(uint8_t r, uint8_t g, uint8_t b);
+Color(uint8_t r, uint8_t g, uint8_t b);
 ```
 
 Opaque color from R/G/B.
 
-### Color(uint8_t r, uint8_t g, uint8_t b, uint8_t a)
+### Color(byte r, byte g, byte b, byte a)
 
 ```cpp
-constexpr Color(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
+Color(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
 ```
 
 Color from R/G/B and alpha.
 
-## Methods
+## Properties
 
-### FromArgb(uint32_t argb)
+### A
 
 ```cpp
-static constexpr Color FromArgb(uint32_t argb);
+uint8_t A() const;
+```
+
+Alpha, 0 (transparent) .. 255 (opaque). Only Argb8888 canvases use it.
+
+**Returns** `byte`
+
+### B
+
+```cpp
+uint8_t B() const;
+```
+
+Blue component, 0..255.
+
+**Returns** `byte`
+
+### Black
+
+```cpp
+Color Black() const;
+```
+
+**Returns** `Color`
+
+### Blue
+
+```cpp
+Color Blue() const;
+```
+
+**Returns** `Color`
+
+### Cyan
+
+```cpp
+Color Cyan() const;
+```
+
+**Returns** `Color`
+
+### G
+
+```cpp
+uint8_t G() const;
+```
+
+Green component, 0..255.
+
+**Returns** `byte`
+
+### Gray
+
+```cpp
+Color Gray() const;
+```
+
+**Returns** `Color`
+
+### Green
+
+```cpp
+Color Green() const;
+```
+
+**Returns** `Color`
+
+### Magenta
+
+```cpp
+Color Magenta() const;
+```
+
+**Returns** `Color`
+
+### Maroon
+
+```cpp
+Color Maroon() const;
+```
+
+**Returns** `Color`
+
+### Navy
+
+```cpp
+Color Navy() const;
+```
+
+**Returns** `Color`
+
+### Olive
+
+```cpp
+Color Olive() const;
+```
+
+**Returns** `Color`
+
+### Orange
+
+```cpp
+Color Orange() const;
+```
+
+**Returns** `Color`
+
+### R
+
+```cpp
+uint8_t R() const;
+```
+
+Red component, 0..255.
+
+**Returns** `byte`
+
+### Red
+
+```cpp
+Color Red() const;
+```
+
+**Returns** `Color`
+
+### Silver
+
+```cpp
+Color Silver() const;
+```
+
+**Returns** `Color`
+
+### Transparent
+
+```cpp
+Color Transparent() const;
+```
+
+**Returns** `Color`
+
+### White
+
+```cpp
+Color White() const;
+```
+
+**Returns** `Color`
+
+### Yellow
+
+```cpp
+Color Yellow() const;
+```
+
+**Returns** `Color`
+
+## Methods
+
+### FromArgb(uint argb)
+
+```cpp
+static Color FromArgb(uint32_t argb);
 ```
 
 Color from a 0xAARRGGBB value.
 
-### FromRgb(uint32_t rgb)
+**Returns** `Color`
+
+### FromRgb(uint rgb)
 
 ```cpp
-static constexpr Color FromRgb(uint32_t rgb);
+static Color FromRgb(uint32_t rgb);
 ```
 
 Color from a 0xRRGGBB value, opaque.
 
-## Named Colors
+**Returns** `Color`
 
-Static functions returning common colors. Names match `System.Drawing` / CSS where they overlap.
-
-```cpp
-static constexpr Color Transparent();
-static constexpr Color Black();
-static constexpr Color White();
-static constexpr Color Red();
-static constexpr Color Green();
-static constexpr Color Blue();
-static constexpr Color Yellow();
-static constexpr Color Cyan();
-static constexpr Color Magenta();
-static constexpr Color Navy();
-static constexpr Color Maroon();
-static constexpr Color Olive();
-static constexpr Color Gray();
-static constexpr Color Silver();
-static constexpr Color Orange();
-```

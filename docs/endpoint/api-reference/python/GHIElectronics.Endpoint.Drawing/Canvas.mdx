@@ -5,23 +5,12 @@ sidebar_label: "Canvas"
 
 # Canvas Class
 
-**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Module:** `GHIElectronics.Endpoint.Drawing`
+**Package:** `GHIElectronics.Endpoint.Drawing`<br/>**Namespace:** `GHIElectronics.Endpoint.Drawing`
 
-A pixel buffer plus the primitives to draw into it. Pick the size and `PixelFormat` at `Create` time; when done, hand `Buffer` to whichever device accepts bytes.
-
-```python
-class Canvas: ...
-```
-
-### Example
+A pixel buffer plus the primitives to draw into it. Pick the size and `Canvas.PixelFormat` at `Canvas.Create` time; when done, hand `Canvas.Buffer` to whichever device accepts bytes: `DisplayController.Flush`, `SpiDevice.Write`, `I2cDevice.Write`, a file, anywhere.
 
 ```python
-canvas = Canvas.Create(240, 320, PixelFormat.Rgb565)
-canvas.Clear(Color.Black)
-canvas.DrawLine(10, 10, 230, 310, Color.Red, 2)
-canvas.FillCircle(120, 160, 40, Color.Blue)
-canvas.DrawText("Hello Endpoint", font, 10, 30, 20, Color.White)
-spi.Write(canvas.Buffer)
+class Canvas(IDisposable): ...
 ```
 
 ## Properties
@@ -29,41 +18,46 @@ spi.Write(canvas.Buffer)
 ### Buffer
 
 ```python
-Buffer: bytearray  # @property
+Buffer: list[int]  # @property
 ```
 
-Raw pixel bytes. Length and layout match `Width`, `Height`, and `PixelFormat`.
+Raw pixel bytes. Length and layout match `Canvas.Width`, `Canvas.Height`, and `Canvas.PixelFormat`. Hand this to any device that accepts a byte buffer.
 
-### Width
-
-```python
-Width: int
-```
+**Returns** `byte[]`
 
 ### Height
 
 ```python
-Height: int
+Height: int  # @property
 ```
+
+Height in pixels.
+
+**Returns** `int`
 
 ### PixelFormat
 
 ```python
-PixelFormat: int
+PixelFormat: PixelFormat  # @property
 ```
+
+Pixel layout of `Canvas.Buffer`.
+
+**Returns** `PixelFormat`
+
+### Width
+
+```python
+Width: int  # @property
+```
+
+Width in pixels.
+
+**Returns** `int`
 
 ## Methods
 
-### Create(width, height, pixel_format)
-
-```python
-@staticmethod
-def Create(width: int, height: int, pixel_format: int) -> Canvas:
-```
-
-Allocate a new `Canvas` of the given size and pixel format.
-
-### Clear(color)
+### Clear(Color color)
 
 ```python
 def Clear(self, color: Color) -> None:
@@ -71,74 +65,16 @@ def Clear(self, color: Color) -> None:
 
 Fill the whole buffer with a single color.
 
-### SetPixel(x, y, color)
+### Create(int width, int height, PixelFormat format)
 
 ```python
-def SetPixel(self, x: int, y: int, color: Color) -> None:
+@staticmethod
+def Create(width: int, height: int, format: PixelFormat) -> Canvas:
 ```
 
-Set a single pixel. No-op if (x, y) is outside the canvas.
+Allocate a new Canvas of the given size and pixel format. Dispose it when done to release the buffer promptly.
 
-### DrawLine(x0, y0, x1, y1, color, thickness=1)
-
-```python
-def DrawLine(self, x0: int, y0: int, x1: int, y1: int, color: Color, thickness: int = 1) -> None:
-```
-
-Bresenham line.
-
-### DrawRectangle(x, y, width, height, color, thickness=1)
-
-```python
-def DrawRectangle(self, x: int, y: int, width: int, height: int, color: Color, thickness: int = 1) -> None:
-```
-
-Stroke a rectangle outline.
-
-### FillRectangle(x, y, width, height, color)
-
-```python
-def FillRectangle(self, x: int, y: int, width: int, height: int, color: Color) -> None:
-```
-
-Fill a rectangle.
-
-### DrawCircle(cx, cy, radius, color, thickness=1)
-
-```python
-def DrawCircle(self, cx: int, cy: int, radius: int, color: Color, thickness: int = 1) -> None:
-```
-
-Midpoint-algorithm circle outline.
-
-### FillCircle(cx, cy, radius, color)
-
-```python
-def FillCircle(self, cx: int, cy: int, radius: int, color: Color) -> None:
-```
-
-Filled circle.
-
-### DrawText(text, font, x, y, size_px, color)
-
-```python
-def DrawText(self, text: str, font: Font, x: int, y: int, size_px: int, color: Color) -> None:
-```
-
-Rasterize `text` with `font` at `size_px`, with the top-left of the text box at (x, y). Alpha-blends against whatever is already in the canvas. Rgb565 and Monochrome targets only.
-
-### DrawImage(source, x, y, width=None, height=None, pixel_format=None)
-
-```python
-def DrawImage(self, source, x: int, y: int,
-              width: int = None, height: int = None, pixel_format: int = None) -> None:
-```
-
-Blit an image into this canvas at (x, y). Overloads:
-
-- `source` is an `Image`: use its cached decoded pixels (fast path).
-- `source` is bytes-like and the other args are `None`: treat as encoded file bytes (JPG / PNG / BMP / GIF / TGA), decode once and blit.
-- `source` is bytes-like and `width`/`height`/`pixel_format` are given: treat as a raw pixel buffer of that size and format.
+**Returns** `Canvas`
 
 ### Dispose()
 
@@ -147,3 +83,92 @@ def Dispose(self) -> None:
 ```
 
 Release the pixel buffer.
+
+### DrawArc(int cx, int cy, int radius, int startDeg, int endDeg, Color color, int thickness)
+
+```python
+def DrawArc(self, cx: int, cy: int, radius: int, startDeg: int, endDeg: int, color: Color, thickness: int) -> None:
+```
+
+Draw an arc between two angles (0° = east, growing counter-clockwise). Planned; not implemented in the managed prototype. Needs LVGL native backend.
+
+### DrawCircle(int cx, int cy, int radius, Color color, int thickness)
+
+```python
+def DrawCircle(self, cx: int, cy: int, radius: int, color: Color, thickness: int) -> None:
+```
+
+Midpoint-algorithm circle outline.
+
+### DrawImage(Image image, int x, int y)
+
+```python
+def DrawImage(self, image: Image, x: int, y: int) -> None:
+```
+
+Blit a pre-decoded `Drawing.Image` into this canvas at (`x`, `y`). The image's internal pixels are converted to this canvas's `Canvas.PixelFormat` on the fly, with no re-decode and no cached intermediate. Prefer this over `Canvas.DrawImage` in redraw loops: decoding a JPG is ~150 ms; blitting a cached Image is a few ms.
+
+### DrawImage(byte[] fileBytes, int x, int y)
+
+```python
+def DrawImage(self, fileBytes: list[int], x: int, y: int) -> None:
+```
+
+Decode an image file (JPEG / PNG / BMP / GIF / TGA; the format is detected from the file's magic bytes) and blit it into this canvas at (`x`, `y`). Clips to the canvas bounds. The decoder runs inside `libendpoint`; callers hand over the raw file bytes and never see a pixel format or stride. Convenience one-shot. For repeated draws, cache the decode via `Image.Load` and call `Canvas.DrawImage`.
+
+### DrawImage(byte[] pixels, int x, int y, int width, int height, PixelFormat format)
+
+```python
+def DrawImage(self, pixels: list[int], x: int, y: int, width: int, height: int, format: PixelFormat) -> None:
+```
+
+Blit a decoded pixel buffer into this canvas at (x, y). The source may extend outside the canvas on any side; pixels that fall outside are clipped. Prefer `Canvas.DrawImage` if you have raw file bytes and want the library to decode; this overload is for callers that already have pixels (e.g. from a framebuffer or a cached glyph atlas).
+
+### DrawLine(int x0, int y0, int x1, int y1, Color color, int thickness)
+
+```python
+def DrawLine(self, x0: int, y0: int, x1: int, y1: int, color: Color, thickness: int) -> None:
+```
+
+Bresenham line, honoring thickness by stamping an r-pixel disc at each step.
+
+### DrawRectangle(int x, int y, int width, int height, Color color, int thickness)
+
+```python
+def DrawRectangle(self, x: int, y: int, width: int, height: int, color: Color, thickness: int) -> None:
+```
+
+Stroke a rectangle outline.
+
+### DrawText(string text, Font font, int x, int y, int sizePx, Color color)
+
+```python
+def DrawText(self, text: str, font: Font, x: int, y: int, sizePx: int, color: Color) -> None:
+```
+
+Rasterize `text` with `font` at `sizePx`, with the top-left of the text box at (`x`, `y`). Alpha-blends against whatever is already in the canvas so text sits cleanly on top of images and primitives. The font is rasterized on every call; cache into a `Drawing.Canvas` and re-blit if you need high FPS.
+
+### FillCircle(int cx, int cy, int radius, Color color)
+
+```python
+def FillCircle(self, cx: int, cy: int, radius: int, color: Color) -> None:
+```
+
+Filled circle.
+
+### FillRectangle(int x, int y, int width, int height, Color color)
+
+```python
+def FillRectangle(self, x: int, y: int, width: int, height: int, color: Color) -> None:
+```
+
+Fill a rectangle.
+
+### SetPixel(int x, int y, Color color)
+
+```python
+def SetPixel(self, x: int, y: int, color: Color) -> None:
+```
+
+Set a single pixel. No-op if (x, y) is outside the canvas.
+

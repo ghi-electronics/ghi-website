@@ -93,6 +93,7 @@ const sidebars: SidebarsConfig = {
             },
             'features/touch-screen',
             'features/camera',
+            'features/sound-and-microphone',
           ],
         },
         {

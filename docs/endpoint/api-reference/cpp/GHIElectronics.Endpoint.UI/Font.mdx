@@ -1,0 +1,41 @@
+---
+title: "Font Class"
+sidebar_label: "Font"
+---
+
+# Font Class
+
+**Package:** `GHIElectronics.Endpoint.UI`<br/>**Namespace:** `GHIElectronics.Endpoint.UI`
+
+A TrueType / OpenType font loaded from raw file bytes, ready to assign to any widget's `Widget.Font` property. Font bytes are copied into native storage at `Font.Load`; the caller can release their `byte[]` as soon as the call returns. The same `Font` can be assigned to any number of widgets.
+
+```cpp
+class Font : public IDisposable {};
+```
+
+## Methods
+
+### Dispose()
+
+```cpp
+void Dispose();
+```
+
+Release the native font. Do NOT dispose while any widget still uses it; call after `UI.Stop()` returns, or let the process exit.
+
+### Finalize()
+
+```cpp
+virtual void Finalize() override;
+```
+
+### Load(byte[] ttfBytes, int sizePx)
+
+```cpp
+static Font Load(const std::vector<uint8_t>& ttfBytes, int32_t sizePx);
+```
+
+Load a TTF / OTF font at the given pixel height. Font is rasterized on demand per glyph by LVGL's built-in tiny_ttf decoder; results are cached inside the font so repeated glyphs are free.
+
+**Returns** `Font`
+

@@ -1,0 +1,61 @@
+---
+title: "SaiController Class"
+sidebar_label: "SaiController"
+---
+
+# SaiController Class
+
+**Package:** `GHIElectronics.Endpoint.Core`<br/>**Namespace:** `GHIElectronics.Endpoint.Core`
+
+Entry point for SAI (serial audio interface: I2S and TDM) setup. Call once before playing or recording on the SAI: it connects the SAI's pins and makes its sound card appear. Until then the pins are free.
+
+```cpp
+class SaiController {};
+```
+
+### Remarks
+
+The SAI is a normal Linux sound card, so .NET IoT's `SoundDevice` (`Iot.Device.Media`) plays and records WAV files on it: give it `SaiController.GetPlaybackDeviceName` and `SaiController.GetRecordingDeviceName`. For live audio (a stream of samples, with low latency), use `SaiPlayback` and `SaiRecording` from the `GHIElectronics.Endpoint.Devices.Sai` package. The codec on the SAI is a chip of its own: set it up, and set its volume, with its driver (for example `ES8311Controller` on EPM815). The frame format is set by the firmware (the board's `Sai` class tells it, for example `EPM815.Sai`); the sample rate and channel count are chosen when playback or recording starts.
+
+## Methods
+
+### GetPlaybackDeviceName(string port)
+
+```cpp
+static std::string GetPlaybackDeviceName(const std::string& port);
+```
+
+The sound device that plays on the SAI, for .NET IoT's `SoundConnectionSettings.PlaybackDeviceName`. It converts any WAV format to what the SAI sends.
+
+**Returns** `string`
+
+### GetRecordingDeviceName(string port)
+
+```cpp
+static std::string GetRecordingDeviceName(const std::string& port);
+```
+
+The sound device that records from the SAI, for .NET IoT's `SoundConnectionSettings.RecordingDeviceName`.
+
+**Returns** `string`
+
+### Initialize(string port)
+
+```cpp
+static void Initialize(const std::string& port);
+```
+
+Connects the SAI's pins and starts its sound card. Only the SAI's own pins are claimed: a pin already used by another peripheral (for example an I2C bus on the same pins) makes this throw.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | An SAI constant (for example `EPM815.Sai.I2s2`). |
+
+### UnInitialize(string port)
+
+```cpp
+static void UnInitialize(const std::string& port);
+```
+
+Gives the SAI's pins back, as they were before `SaiController.Initialize`. Stop playback and recording on it first.
+
