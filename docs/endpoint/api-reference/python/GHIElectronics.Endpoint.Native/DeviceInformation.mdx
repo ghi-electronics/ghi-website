@@ -15,13 +15,33 @@ class DeviceInformation: ...
 
 ## Properties
 
+### AutoRun
+
+```python
+AutoRun: str  # @property
+```
+
+The program set to start at boot, or `null` if there is none.
+
+**Returns** `string`
+
+### Build
+
+```python
+Build: str  # @property
+```
+
+Date the firmware was built, as `yyyy-MM-dd`. Empty if the firmware did not stamp one.
+
+**Returns** `string`
+
 ### Version
 
 ```python
 Version: str  # @property
 ```
 
-Firmware version string as reported by `get_version.sh`, with any trailing newline stripped.
+Firmware version, for example `0.5.5.4`. Empty if the firmware did not stamp one.
 
 **Returns** `string`
 
@@ -34,29 +54,20 @@ Firmware version string as reported by `get_version.sh`, with any trailing newli
 def DisableAutoRun() -> None:
 ```
 
-Removes the auto-run init.d entry installed by `DeviceInformation.EnableAutoRun`.
+Stops any program from starting at boot.
 
-### DisableSSH()
-
-```python
-@staticmethod
-def DisableSSH() -> None:
-```
-
-Permanently removes the SSH (`S50dropbear`) and USB gadget (`S30usbgadget`) init.d entries, so neither service starts at the next boot. Intended for release builds only.
-
-### EnableAutoRun(string applicationName)
+### EnableAutoRun(string path)
 
 ```python
 @staticmethod
-def EnableAutoRun(applicationName: str) -> None:
+def EnableAutoRun(path: str) -> None:
 ```
 
-Installs an init.d entry (`/etc/init.d/S29custom`) that starts the given deployed .NET application at boot. The application is expected at `/root/.epdata/{applicationName}/{applicationName}.dll`.
+Makes the given program start at boot. Replaces any program already set.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `applicationName` | `string` | Folder and assembly name (without `.dll`) under `/root/.epdata/`. |
+| `path` | `string` | Full path to the program on the board, for example `/data/apps/my-app/my-app`. |
 
 ### SdBoot()
 
@@ -65,7 +76,7 @@ Installs an init.d entry (`/etc/init.d/S29custom`) that starts the given deploye
 def SdBoot() -> bool:
 ```
 
-Returns `true` when the board booted from the SD card, `false` when it booted from the on-board eMMC.
+Returns `true` when the board booted from a removable SD card, `false` when it booted from the on-board eMMC.
 
 **Returns** `bool`
 

@@ -1,0 +1,144 @@
+---
+title: "SaiRecording Class"
+sidebar_label: "SaiRecording"
+---
+
+# SaiRecording Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sai`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sai`
+
+Records live audio from an SAI: 16-bit samples, read as they come.
+
+```csharp
+public sealed class SaiRecording : IDisposable
+```
+
+### Remarks
+
+On an SAI whose recording runs on the playback clocks (EPM815's I2S2), `SaiRecording.Start` keeps the clocks running: if this program has no `Sai.SaiPlayback` on the SAI, one is started that sends silence, and it gives way when the program opens its own. Playback and recording then must use the same sample rate. Samples are interleaved (channel 0, channel 1, channel 0, ...). For WAV files use .NET IoT's `SoundDevice` with `SaiController.GetRecordingDeviceName`.
+
+## Constructors
+
+### SaiRecording(string port, int sampleRate, int channels, Nullable&lt;TimeSpan> latency)
+
+```csharp
+public SaiRecording(string port, int sampleRate, int channels, Nullable<TimeSpan> latency)
+```
+
+Opens the SAI for recording. `SaiController.Initialize` must have been called for it.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | The SAI, for example `EPM815.Sai.I2s2` |
+| `sampleRate` | `int` | Frames per second. The SAI's own rates (48 kHz, 16 kHz, ...) come as they are; others are converted |
+| `channels` | `int` | 1 or 2 |
+| `latency` | `Nullable<TimeSpan>` | The SAI's buffer (default 100 ms): Read must keep up with it |
+
+## Properties
+
+### Channels
+
+```csharp
+public int Channels { get; }
+```
+
+1 or 2; samples are interleaved
+
+**Returns** `int`
+
+### IsRunning
+
+```csharp
+public bool IsRunning { get; }
+```
+
+True from `SaiRecording.Start` to `SaiRecording.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```csharp
+public TimeSpan Latency { get; }
+```
+
+The SAI's buffer: Read must be called at least this often
+
+**Returns** `TimeSpan`
+
+### Overruns
+
+```csharp
+public int Overruns { get; }
+```
+
+How many times samples were lost because Read was not called soon enough
+
+**Returns** `int`
+
+### Port
+
+```csharp
+public string Port { get; }
+```
+
+The SAI, for example `EPM815.Sai.I2s2`
+
+**Returns** `string`
+
+### SampleRate
+
+```csharp
+public int SampleRate { get; }
+```
+
+Frames per second
+
+**Returns** `int`
+
+## Methods
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+Stops and closes the SAI's recording
+
+### Read(Span&lt;short> samples)
+
+```csharp
+public int Read(Span<short> samples)
+```
+
+Fills `samples` with interleaved samples (a whole number of frames), waiting for them as needed.
+
+**Returns** `int`: The number of samples read: all of them
+
+### Read(Span&lt;byte> pcm16)
+
+```csharp
+public int Read(Span<byte> pcm16)
+```
+
+Fills `pcm16` with 16-bit little-endian PCM bytes (interleaved, whole frames)
+
+**Returns** `int`: The number of bytes read: all of them
+
+### Start()
+
+```csharp
+public void Start()
+```
+
+Starts recording (and the SAI's clocks, if nothing plays)
+
+### Stop()
+
+```csharp
+public void Stop()
+```
+
+Stops recording; samples not read yet are dropped
+

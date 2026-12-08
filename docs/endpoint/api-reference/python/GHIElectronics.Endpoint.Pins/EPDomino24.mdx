@@ -1,0 +1,73 @@
+---
+title: "EPDomino24 Class"
+sidebar_label: "EPDomino24"
+---
+
+# EPDomino24 Class
+
+**Package:** `GHIElectronics.Endpoint.Pins`<br/>**Namespace:** `GHIElectronics.Endpoint.Pins`
+
+EP-Domino24 Rev B: a board variant of the EPM815 module with a 40-pin header, two mikroBUS sockets and a handful of onboard components. Same chip and firmware as `Pins.EPM815`; this class is a thin re-naming layer that lists only the peripherals and pins actually bonded on the board, so application code reads what a user looking at the EP-Domino24 silkscreen expects.
+
+```python
+class EPDomino24: ...
+```
+
+## Nested Types
+
+| Type | Kind | Summary |
+|---|---|---|
+| [EPDomino24.Adc](./EPDomino24_Adc.mdx) | Class | Analog-input pins bonded on EP-Domino24. |
+| [EPDomino24.Can](./EPDomino24_Can.mdx) | Class | CAN buses bonded on EP-Domino24. |
+| [EPDomino24.Dac](./EPDomino24_Dac.mdx) | Class | DAC: two analog outputs on PA4 and PA5 (shared with ADC on the same pins). |
+| [EPDomino24.Gpio](./EPDomino24_Gpio.mdx) | Class | GPIO pins and the board's `Gpio.Driver`. |
+| [EPDomino24.I2c](./EPDomino24_I2c.mdx) | Class | I2C buses bonded on EP-Domino24. |
+| [EPDomino24.Pwm](./EPDomino24_Pwm.mdx) | Class | PWM-capable pins bonded on EP-Domino24. |
+| [EPDomino24.Sai](./EPDomino24_Sai.mdx) | Class | SAIs (I2S/TDM audio) bonded on EP-Domino24. Same strings as `EPM815.Sai`. |
+| [EPDomino24.SerialPort](./EPDomino24_SerialPort.mdx) | Class | Serial ports bonded on EP-Domino24. |
+| [EPDomino24.Spi](./EPDomino24_Spi.mdx) | Class | SPI buses bonded on EP-Domino24. |
+| [EPDomino24.StorageController](./EPDomino24_StorageController.mdx) | Class | Storage controllers bonded on EP-Domino24. Same strings as `EPM815.StorageController`. |
+| [EPDomino24.Watchdog](./EPDomino24_Watchdog.mdx) | Class | Watchdog, same as `EPM815.Watchdog`. |
+
+## Fields
+
+### Backlight
+
+```python
+Backlight: int = 62
+```
+
+Panel backlight on PD14 (also PWM-capable via TIM4 CH3).
+
+### ButtonF1
+
+```python
+ButtonF1: int = 83
+```
+
+Function button F1 on PF3.
+
+### ButtonF2
+
+```python
+ButtonF2: int = 114
+```
+
+Function button F2 on PH2.
+
+### ButtonF3
+
+```python
+ButtonF3: int = 115
+```
+
+Function button F3 on PH3.
+
+### Buzzer
+
+```python
+Buzzer: int = 89
+```
+
+Piezo buzzer on PF9 (also PWM-capable via TIM14 CH1).
+

@@ -1,0 +1,233 @@
+---
+title: "Sound and Microphone"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Endpoint plays sound on a speaker and records from a microphone through the
+`GHIElectronics.Endpoint.Devices.Sound` package. The classes are the same in
+.NET, Python and C/C++:
+
+- `SoundPlayback` plays 16-bit samples on a speaker.
+- `SoundRecording` reads 16-bit samples from a microphone.
+
+The easiest way to add sound is a USB sound card: a USB speaker with a
+microphone, a USB headset, or a small USB sound adapter. Plug it into the USB
+host port of the [Endpoint Domino24](../endpoint-domino24.mdx). No driver and
+no pins are needed.
+
+## How it works
+
+1. `UsbHostController` reports the sound card when it is plugged in, with the
+   type `DeviceType.Audio` and a `DeviceName` such as `"hw:1"`. Cards that
+   are already plugged in when the program starts are reported too.
+2. Open `SoundPlayback` (the speaker) and `SoundRecording` (the microphone)
+   with that `DeviceName`. Ask for the sample rate and channels you want; the
+   sound card converts to and from its own format.
+3. `Write` queues samples and returns at once. `WaitUntilPlayed` waits until
+   they have been heard.
+4. `Read` waits until the buffer is full of new samples from the microphone.
+
+`Volume` is 0 to 100 % of the sound card's own range, for the speaker and the
+microphone separately.
+
+## Example: beep, record and play back
+
+This example waits for a USB sound card on the Endpoint Domino24, plays a
+one-second beep, records three seconds from the microphone, and plays the
+recording back.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using GHIElectronics.Endpoint.Core;
+using GHIElectronics.Endpoint.Devices.Sound;
+using GHIElectronics.Endpoint.Devices.UsbHost;
+
+const int SampleRate = 16000;   // the sound card converts to and from its own rate
+
+// 1. Wait for a USB sound card in the USB host port
+using var usb = UsbHostController.GetDefault();
+using var found = new ManualResetEventSlim();
+string? card = null;
+usb.ConnectionChanged += (sender, e) => {
+    if (e.DeviceStatus == DeviceConnectionStatus.Connected && e.Type == DeviceType.Audio && card is null) {
+        card = e.DeviceName;    // "hw:1"
+        found.Set();
+    }
+};
+usb.Enable();                   // cards already plugged in are reported too
+found.Wait();
+Console.WriteLine($"Sound card: {card}");
+
+using var speaker = new SoundPlayback(card!, SampleRate, channels: 1);
+using var microphone = new SoundRecording(card!, SampleRate, channels: 1);
+speaker.Volume = 80;            // % of the card's range
+microphone.Volume = 80;
+speaker.Start();
+
+// 2. A one-second 440 Hz beep
+var beep = new short[SampleRate];
+for (var i = 0; i < beep.Length; i++) {
+    beep[i] = (short)(8000 * Math.Sin(2 * Math.PI * 440 * i / SampleRate));
+}
+speaker.Write(beep);
+speaker.WaitUntilPlayed(TimeSpan.FromSeconds(5));
+
+// 3. Record three seconds from the microphone
+Console.WriteLine("Speak now...");
+var voice = new short[SampleRate * 3];
+microphone.Start();
+microphone.Read(voice);         // waits until the buffer is full
+microphone.Stop();
+
+// 4. Play the recording back
+Console.WriteLine("Playing it back");
+speaker.Write(voice);
+speaker.WaitUntilPlayed(TimeSpan.FromSeconds(10));
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+import array
+import math
+import threading
+from GHIElectronics.Endpoint.Core import DeviceConnectionStatus
+from GHIElectronics.Endpoint.Devices.Sound import SoundPlayback, SoundRecording
+from GHIElectronics.Endpoint.Devices.UsbHost import DeviceType, UsbHostController
+
+SAMPLE_RATE = 16000   # the sound card converts to and from its own rate
+
+# 1. Wait for a USB sound card in the USB host port
+usb = UsbHostController.GetDefault()
+found = threading.Event()
+card = None
+
+def changed(sender, e):
+    global card
+    if e.DeviceStatus == DeviceConnectionStatus.Connected and e.Type == DeviceType.Audio and card is None:
+        card = e.DeviceName    # "hw:1"
+        found.set()
+
+usb.ConnectionChanged += changed
+usb.Enable()                   # cards already plugged in are reported too
+found.wait()
+print("Sound card:", card)
+
+with SoundPlayback(card, sampleRate=SAMPLE_RATE, channels=1) as speaker, \
+     SoundRecording(card, sampleRate=SAMPLE_RATE, channels=1) as microphone:
+    speaker.Volume = 80        # % of the card's range
+    microphone.Volume = 80
+    speaker.Start()
+
+    # 2. A one-second 440 Hz beep
+    beep = array.array("h", (int(8000 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE))
+                             for i in range(SAMPLE_RATE)))
+    speaker.Write(beep)
+    speaker.WaitUntilPlayed(5)
+
+    # 3. Record three seconds from the microphone
+    print("Speak now...")
+    voice = array.array("h", bytes(SAMPLE_RATE * 3 * 2))
+    microphone.Start()
+    microphone.Read(voice)     # waits until the buffer is full
+    microphone.Stop()
+
+    # 4. Play the recording back
+    print("Playing it back")
+    speaker.Write(voice)
+    speaker.WaitUntilPlayed(10)
+
+usb.Dispose()
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <future>
+#include <numbers>
+#include <string>
+#include <vector>
+#include <endpoint/Core.h>
+#include <endpoint/Sound.h>
+#include <endpoint/UsbHost.h>
+
+using namespace GHIElectronics::Endpoint::Core;
+using namespace GHIElectronics::Endpoint::Devices::Sound;
+using namespace GHIElectronics::Endpoint::Devices::UsbHost;
+
+constexpr int SampleRate = 16000;   // the sound card converts to and from its own rate
+
+int main() {
+    // 1. Wait for a USB sound card in the USB host port
+    auto usb = UsbHostController::GetDefault();
+    std::promise<std::string> found;
+    auto card = found.get_future();
+    std::atomic<bool> haveCard = false;
+    usb.ConnectionChanged += [&](UsbHostController&, const UsbDeviceConnectionEventArgs& e) {
+        if (e.DeviceStatus() == DeviceConnectionStatus::Connected && e.Type() == DeviceType::Audio &&
+            !haveCard.exchange(true)) {
+            found.set_value(e.DeviceName());   // "hw:1"
+        }
+    };
+    usb.Enable();                              // cards already plugged in are reported too
+    std::string name = card.get();
+    std::printf("Sound card: %s\n", name.c_str());
+
+    SoundPlayback speaker(name, SampleRate, 1);
+    SoundRecording microphone(name, SampleRate, 1);
+    speaker.Volume(80);                        // % of the card's range
+    microphone.Volume(80);
+    speaker.Start();
+
+    // 2. A one-second 440 Hz beep
+    std::vector<int16_t> beep(SampleRate);
+    for (size_t i = 0; i < beep.size(); i++) {
+        beep[i] = static_cast<int16_t>(8000 * std::sin(2 * std::numbers::pi * 440 * i / SampleRate));
+    }
+    speaker.Write(beep);
+    speaker.WaitUntilPlayed(std::chrono::seconds(5));
+
+    // 3. Record three seconds from the microphone
+    std::printf("Speak now...\n");
+    std::vector<int16_t> voice(SampleRate * 3);
+    microphone.Start();
+    microphone.Read(voice);                    // waits until the buffer is full
+    microphone.Stop();
+
+    // 4. Play the recording back
+    std::printf("Playing it back\n");
+    speaker.Write(voice);
+    speaker.WaitUntilPlayed(std::chrono::seconds(10));
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Good to know
+
+- **Unplugged card:** `Read` throws a timeout error when no sound comes for a
+  second, which is what happens when the sound card is unplugged.
+- **Volume is kept:** the sound card keeps its volume until it is unplugged or
+  the board restarts.
+- **Live audio:** `Write` and `Read` work in small pieces too (for example
+  20 ms at a time), for speech recognition or for sound that arrives over the
+  network. Write the next piece before the last one has been heard and the
+  sound plays without a break.
+
+## API reference
+
+- [SoundPlayback](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.Sound/SoundPlayback.mdx)
+- [SoundRecording](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.Sound/SoundRecording.mdx)
+- [UsbHostController](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.UsbHost/UsbHostController.mdx)

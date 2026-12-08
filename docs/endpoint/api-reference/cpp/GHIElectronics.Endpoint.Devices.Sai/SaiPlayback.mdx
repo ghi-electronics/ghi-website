@@ -1,0 +1,203 @@
+---
+title: "SaiPlayback Class"
+sidebar_label: "SaiPlayback"
+---
+
+# SaiPlayback Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sai`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sai`
+
+Plays live audio on an SAI: 16-bit samples, written as they come.
+
+```cpp
+class SaiPlayback : public IDisposable {};
+```
+
+### Remarks
+
+`SaiPlayback.Write` queues samples and returns at once (it waits only while the queue is full). From `SaiPlayback.Start` until `SaiPlayback.Stop` the SAI sends without a break: queued samples, or silence while the queue is empty, so there are no clicks when the program is late and the SAI's clocks keep running. Positions are counted in frames (one sample per channel) from `SaiPlayback.Start`. `SaiPlayback.Write` returns the position at which the written audio will be heard and `SaiPlayback.Position` is the frame being heard now, so a program can show something exactly when it is heard (for example, move a mouth). `SaiPlayback.Clear` drops what is queued (to stop speaking at once). Samples are interleaved (left, right, left, ...). For WAV files use .NET IoT's `SoundDevice` with `SaiController.GetPlaybackDeviceName`.
+
+## Constructors
+
+### SaiPlayback(string port, int sampleRate, int channels, Nullable&lt;TimeSpan> queueLength, Nullable&lt;TimeSpan> latency)
+
+```cpp
+SaiPlayback(const std::string& port, int32_t sampleRate, int32_t channels, Nullable<Core::TimeSpan> queueLength, Nullable<Core::TimeSpan> latency);
+```
+
+Opens the SAI for playback. `SaiController.Initialize` must have been called for it.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | The SAI, for example `EPM815.Sai.I2s2` |
+| `sampleRate` | `int` | Frames per second. The SAI's own rates (48 kHz, 16 kHz, ...) are sent as they are; others are converted |
+| `channels` | `int` | 1 or 2 |
+| `queueLength` | `Nullable<TimeSpan>` | Audio the queue can hold (default 10 s) |
+| `latency` | `Nullable<TimeSpan>` | The SAI's buffer (default 40 ms): less is heard sooner, more is safer when the program is busy |
+
+## Properties
+
+### Channels
+
+```cpp
+int32_t Channels() const;
+```
+
+1 (mono) or 2 (stereo); samples are interleaved
+
+**Returns** `int`
+
+### EndPosition
+
+```cpp
+int64_t EndPosition() const;
+```
+
+The position at which audio written now would be heard (after everything queued)
+
+**Returns** `long`
+
+### IsRunning
+
+```cpp
+bool IsRunning() const;
+```
+
+True from `SaiPlayback.Start` to `SaiPlayback.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```cpp
+Core::TimeSpan Latency() const;
+```
+
+The SAI's own buffer: audio given to it is heard this much later
+
+**Returns** `TimeSpan`
+
+### Pending
+
+```cpp
+Core::TimeSpan Pending() const;
+```
+
+Written audio not heard yet (in the queue and the SAI's buffer). Zero once the last written sample has been heard: the silence sent between writes does not count.
+
+**Returns** `TimeSpan`
+
+### Port
+
+```cpp
+std::string Port() const;
+```
+
+The SAI, for example `EPM815.Sai.I2s2`
+
+**Returns** `string`
+
+### Position
+
+```cpp
+int64_t Position() const;
+```
+
+The frame being heard now, counted from `SaiPlayback.Start`
+
+**Returns** `long`
+
+### QueueLength
+
+```cpp
+Core::TimeSpan QueueLength() const;
+```
+
+How much audio the queue holds; Write waits while it is full
+
+**Returns** `TimeSpan`
+
+### SampleRate
+
+```cpp
+int32_t SampleRate() const;
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Underruns
+
+```cpp
+int32_t Underruns() const;
+```
+
+How many times the SAI ran out of samples (the program could not keep up)
+
+**Returns** `int`
+
+## Methods
+
+### Clear()
+
+```cpp
+void Clear();
+```
+
+Drops the queued audio that has not reached the SAI (at most `SaiPlayback.Latency` more is heard)
+
+### Dispose()
+
+```cpp
+void Dispose();
+```
+
+Stops and closes the SAI's playback. A recording on the same SAI keeps its clocks.
+
+### Start()
+
+```cpp
+void Start();
+```
+
+Starts sending: queued audio, then silence while nothing is queued. Positions count from here.
+
+### Stop()
+
+```cpp
+void Stop();
+```
+
+Stops sending at once and empties the queue. The SAI's clocks stop unless something records.
+
+### WaitUntilPlayed(TimeSpan timeout)
+
+```cpp
+bool WaitUntilPlayed(Core::TimeSpan timeout);
+```
+
+Waits until everything written has been heard
+
+**Returns** `bool`: False if `timeout` passed first
+
+### Write(ReadOnlySpan&lt;short> samples)
+
+```cpp
+int64_t Write(ReadOnlySpan<int16_t> samples);
+```
+
+Queues interleaved samples (a whole number of frames). Waits only while the queue is full.
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+
+### Write(ReadOnlySpan&lt;byte> pcm16)
+
+```cpp
+int64_t Write(ReadOnlySpan<uint8_t> pcm16);
+```
+
+Queues 16-bit little-endian PCM bytes (interleaved, whole frames), as many services send audio
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+

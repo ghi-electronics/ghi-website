@@ -25,6 +25,16 @@ Solid background color as `0x00RRGGBB`. Getter returns the last value set (LVGL 
 
 **Returns** `uint`
 
+### Font
+
+```python
+Font: Font  # @setter
+```
+
+Custom font for any text this widget renders (Button caption, Label text, Chart axis labels, …). Loaded once via `Font.Load`; the same `Font` can be assigned to any number of widgets.
+
+**Returns** `Font`
+
 ### Height
 
 ```python
@@ -99,7 +109,15 @@ Linear gradient background. direction: Vertical = top->bottom, Horizontal = left
 def SetBackgroundImage(self, rgb565Pixels: list[int], width: int, height: int) -> None:
 ```
 
-Tiled background from raw RGB565 pixel bytes (little-endian).
+Background image from raw RGB565 pixel bytes (little-endian). The library copies the bytes into native storage, so the caller's buffer can be released as soon as this returns. The widget renders the image at its native size (no tiling, no scaling). The widget's own solid background is turned off so the image shows through.
+
+### SetBackgroundImage(Image image)
+
+```python
+def SetBackgroundImage(self, image: Image) -> None:
+```
+
+Background image from a decoded `Drawing.Image` (JPG/PNG/BMP/… handed to `Image.Load`). The image's RGB888 pixels are converted to RGB565 and copied into native storage; the same `Image` stays reusable for Canvas calls after this returns.
 
 ### SetMargin(int left, int top, int right, int bottom)
 

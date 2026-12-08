@@ -1,0 +1,154 @@
+---
+title: "SoundRecording Class"
+sidebar_label: "SoundRecording"
+---
+
+# SoundRecording Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sound`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sound`
+
+Records live audio from a sound card, such as a USB one: 16-bit samples, read as they come.
+
+```csharp
+public sealed class SoundRecording : IDisposable
+```
+
+### Remarks
+
+Samples are interleaved (channel 0, channel 1, channel 0, ...). For WAV files use .NET IoT's `SoundDevice` with the same device name. The same class as Python's and C++'s SoundRecording.
+
+## Constructors
+
+### SoundRecording(string deviceName, int sampleRate, int channels, Nullable&lt;TimeSpan> latency)
+
+```csharp
+public SoundRecording(string deviceName, int sampleRate, int channels, Nullable<TimeSpan> latency)
+```
+
+Opens the sound card for recording.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | "hw:1" (the DeviceName of its UsbHostController event) or another ALSA name |
+| `sampleRate` | `int` | Frames per second; what the card does not give itself is converted |
+| `channels` | `int` | 1 or 2 |
+| `latency` | `Nullable<TimeSpan>` | The card's buffer (default 100 ms): Read must keep up with it |
+
+## Properties
+
+### Channels
+
+```csharp
+public int Channels { get; }
+```
+
+1 or 2; samples are interleaved
+
+**Returns** `int`
+
+### DeviceName
+
+```csharp
+public string DeviceName { get; }
+```
+
+The sound card, as given
+
+**Returns** `string`
+
+### IsRunning
+
+```csharp
+public bool IsRunning { get; }
+```
+
+True from `SoundRecording.Start` to `SoundRecording.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```csharp
+public TimeSpan Latency { get; }
+```
+
+The card's buffer: Read must be called at least this often
+
+**Returns** `TimeSpan`
+
+### Overruns
+
+```csharp
+public int Overruns { get; }
+```
+
+How many times samples were lost because Read was not called soon enough
+
+**Returns** `int`
+
+### SampleRate
+
+```csharp
+public int SampleRate { get; }
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Volume
+
+```csharp
+public int Volume { get; set; }
+```
+
+The card's own recording volume (the microphone's gain), 0 to 100 % (its first recording volume control, as amixer's %). The card keeps it until it is unplugged or the board restarts.
+
+**Returns** `int`
+
+## Methods
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+Stops and closes the card's recording
+
+### Read(Span&lt;short> samples)
+
+```csharp
+public int Read(Span<short> samples)
+```
+
+Fills `samples` with interleaved samples (a whole number of frames), waiting for them as needed.
+
+**Returns** `int`: The number of samples read: all of them
+
+### Read(Span&lt;byte> pcm16)
+
+```csharp
+public int Read(Span<byte> pcm16)
+```
+
+Fills `pcm16` with 16-bit little-endian PCM bytes (interleaved, whole frames)
+
+**Returns** `int`: The number of bytes read: all of them
+
+### Start()
+
+```csharp
+public void Start()
+```
+
+Starts recording
+
+### Stop()
+
+```csharp
+public void Stop()
+```
+
+Stops recording; samples not read yet are dropped
+

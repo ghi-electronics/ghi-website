@@ -7,7 +7,7 @@ sidebar_label: "I2cController"
 
 **Package:** `GHIElectronics.Endpoint.Core`<br/>**Namespace:** `GHIElectronics.Endpoint.Core`
 
-Chip-neutral entry point for I²C setup. Call once before using `I2c.I2cDevice`: it brings up the bus and muxes its pins. Dispatches to the right chip helper based on the board detected at startup.
+Chip-neutral entry point for I2C setup. Call once before using `I2c.I2cDevice`: it brings up the bus and muxes its pins. Dispatches through `BoardSupport.Current`, which is set by the referenced `Pins.*` package at startup.
 
 ```python
 class I2cController: ...
@@ -37,7 +37,7 @@ Connects the bus's pins and sets its speed. Only the two pins of this bus are cl
 
 | Parameter | Type | Description |
 |---|---|---|
-| `bus` | `int` | A bus constant (for example `EPN256.I2c.I2c5`). |
+| `bus` | `int` | A bus constant (for example `EPDomino24.I2c.I2c1`). |
 | `frequency` | `int` | Bus speed in Hz (default 400 kHz). |
 
 ### UnInitialize(int bus)

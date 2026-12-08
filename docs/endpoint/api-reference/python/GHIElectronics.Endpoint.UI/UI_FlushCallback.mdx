@@ -1,0 +1,15 @@
+---
+title: "UI.FlushCallback Delegate"
+sidebar_label: "UI.FlushCallback"
+---
+
+# FlushCallback Delegate
+
+**Package:** `GHIElectronics.Endpoint.UI`<br/>**Namespace:** `GHIElectronics.Endpoint.UI`
+
+Callback invoked by LVGL whenever a frame is ready to be pushed to the physical display. The bytes are in the pixel format passed to `UI.Initialize`. The callback runs on the UI thread. Keep it fast; return as soon as the bytes have been handed off to the transport (SPI/I2C write, file write, socket send, …).
+
+```python
+FlushCallback = Callable[[list[int]], None]
+```
+

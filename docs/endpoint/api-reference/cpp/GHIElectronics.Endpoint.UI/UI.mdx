@@ -13,6 +13,12 @@ LVGL subsystem lifecycle. Call `UI.Initialize` once after the display is enabled
 class UI {};
 ```
 
+## Nested Types
+
+| Type | Kind | Summary |
+|---|---|---|
+| [UI.FlushCallback](./UI_FlushCallback.mdx) | Delegate | Callback invoked by LVGL whenever a frame is ready to be pushed to the physical display. The bytes are in the pixel format passed to `UI.Initialize`. The callback runs on the UI thread. Keep it fast; return as soon as the bytes have been handed off to the transport (SPI/I2C write, file write, socket send, …). |
+
 ## Methods
 
 ### Initialize()
@@ -21,7 +27,15 @@ class UI {};
 static void Initialize();
 ```
 
-Initialize LVGL and bind it to the framebuffer. Call after the display is enabled. Safe to call multiple times (second and later calls are no-ops).
+Initialize LVGL and bind it to the on-board parallel-RGB framebuffer (`/dev/fb0`). Call after `DisplayController.Enable()`. Safe to call multiple times (second and later calls are no-ops).
+
+### Initialize(int width, int height, PixelFormat format, FlushCallback flush)
+
+```cpp
+static void Initialize(int32_t width, int32_t height, PixelFormat format, const FlushCallback& flush);
+```
+
+Initialize LVGL for a custom display of any transport: SPI, I2C, UART, HDMI, a file, a network socket. LVGL renders each frame into an internal buffer and invokes `flush` with the full rendered bytes; the caller pushes them to the physical device. Safe to call multiple times (second and later calls are no-ops).
 
 ### Run()
 

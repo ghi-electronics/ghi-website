@@ -1,0 +1,213 @@
+---
+title: "SoundPlayback Class"
+sidebar_label: "SoundPlayback"
+---
+
+# SoundPlayback Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sound`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sound`
+
+Plays live audio on a sound card, such as a USB one: 16-bit samples, written as they come.
+
+```python
+class SoundPlayback(IDisposable): ...
+```
+
+### Remarks
+
+`SoundPlayback.Write` queues samples and returns at once (it waits only while the queue is full). From `SoundPlayback.Start` until `SoundPlayback.Stop` the card plays without a break: queued samples, or silence while the queue is empty, so there are no clicks when the program is late. Positions are counted in frames (one sample per channel) from `SoundPlayback.Start`. `SoundPlayback.Write` returns the position at which the written audio will be heard and `SoundPlayback.Position` is the frame being heard now, so a program can show something exactly when it is heard. `SoundPlayback.Clear` drops what is queued (to stop speaking at once). Samples are interleaved (left, right, left, ...). For WAV and MP3 files use .NET IoT's `SoundDevice` with the same device name. The same class as Python's and C++'s SoundPlayback.
+
+## Constructors
+
+### SoundPlayback(string deviceName, int sampleRate, int channels, Nullable&lt;TimeSpan> queueLength, Nullable&lt;TimeSpan> latency)
+
+```python
+def __init__(self, deviceName: str, sampleRate: int, channels: int, queueLength: Nullable[datetime.timedelta], latency: Nullable[datetime.timedelta]):
+```
+
+Opens the sound card for playback.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | "hw:1" (the DeviceName of its UsbHostController event) or another ALSA name |
+| `sampleRate` | `int` | Frames per second; what the card does not take itself is converted |
+| `channels` | `int` | 1 or 2 |
+| `queueLength` | `Nullable<TimeSpan>` | Audio the queue can hold (default 10 s) |
+| `latency` | `Nullable<TimeSpan>` | The card's buffer (default 40 ms): less is heard sooner, more is safer when the program is busy |
+
+## Properties
+
+### Channels
+
+```python
+Channels: int  # @property
+```
+
+1 (mono) or 2 (stereo); samples are interleaved
+
+**Returns** `int`
+
+### DeviceName
+
+```python
+DeviceName: str  # @property
+```
+
+The sound card, as given
+
+**Returns** `string`
+
+### EndPosition
+
+```python
+EndPosition: int  # @property
+```
+
+The position at which audio written now would be heard (after everything queued)
+
+**Returns** `long`
+
+### IsRunning
+
+```python
+IsRunning: bool  # @property
+```
+
+True from `SoundPlayback.Start` to `SoundPlayback.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```python
+Latency: datetime.timedelta  # @property
+```
+
+The card's own buffer: audio given to it is heard this much later
+
+**Returns** `TimeSpan`
+
+### Pending
+
+```python
+Pending: datetime.timedelta  # @property
+```
+
+Written audio not heard yet (in the queue and the card's buffer). Zero once the last written sample has been heard: the silence sent between writes does not count.
+
+**Returns** `TimeSpan`
+
+### Position
+
+```python
+Position: int  # @property
+```
+
+The frame being heard now, counted from `SoundPlayback.Start`
+
+**Returns** `long`
+
+### QueueLength
+
+```python
+QueueLength: datetime.timedelta  # @property
+```
+
+How much audio the queue holds; Write waits while it is full
+
+**Returns** `TimeSpan`
+
+### SampleRate
+
+```python
+SampleRate: int  # @property
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Underruns
+
+```python
+Underruns: int  # @property
+```
+
+How many times the card ran out of samples (the program could not keep up)
+
+**Returns** `int`
+
+### Volume
+
+```python
+Volume: int  # @property / @setter
+```
+
+The card's own playback volume, 0 to 100 % (its first playback volume control, as amixer's %). The card keeps it until it is unplugged or the board restarts.
+
+**Returns** `int`
+
+## Methods
+
+### Clear()
+
+```python
+def Clear(self) -> None:
+```
+
+Drops the queued audio that has not reached the card (at most `SoundPlayback.Latency` more is heard)
+
+### Dispose()
+
+```python
+def Dispose(self) -> None:
+```
+
+Stops and closes the card's playback
+
+### Start()
+
+```python
+def Start(self) -> None:
+```
+
+Starts playing: queued audio, then silence while nothing is queued. Positions count from here.
+
+### Stop()
+
+```python
+def Stop(self) -> None:
+```
+
+Stops playing at once and empties the queue
+
+### WaitUntilPlayed(TimeSpan timeout)
+
+```python
+def WaitUntilPlayed(self, timeout: datetime.timedelta) -> bool:
+```
+
+Waits until everything written has been heard
+
+**Returns** `bool`: False if `timeout` passed first
+
+### Write(ReadOnlySpan&lt;short> samples)
+
+```python
+def Write(self, samples: ReadOnlySpan[int]) -> int:
+```
+
+Queues interleaved samples (a whole number of frames). Waits only while the queue is full.
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+
+### Write(ReadOnlySpan&lt;byte> pcm16)
+
+```python
+def Write(self, pcm16: ReadOnlySpan[int]) -> int:
+```
+
+Queues 16-bit little-endian PCM bytes (interleaved, whole frames), as many services send audio
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+

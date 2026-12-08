@@ -1,0 +1,213 @@
+---
+title: "SoundPlayback Class"
+sidebar_label: "SoundPlayback"
+---
+
+# SoundPlayback Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sound`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sound`
+
+Plays live audio on a sound card, such as a USB one: 16-bit samples, written as they come.
+
+```csharp
+public sealed class SoundPlayback : IDisposable
+```
+
+### Remarks
+
+`SoundPlayback.Write` queues samples and returns at once (it waits only while the queue is full). From `SoundPlayback.Start` until `SoundPlayback.Stop` the card plays without a break: queued samples, or silence while the queue is empty, so there are no clicks when the program is late. Positions are counted in frames (one sample per channel) from `SoundPlayback.Start`. `SoundPlayback.Write` returns the position at which the written audio will be heard and `SoundPlayback.Position` is the frame being heard now, so a program can show something exactly when it is heard. `SoundPlayback.Clear` drops what is queued (to stop speaking at once). Samples are interleaved (left, right, left, ...). For WAV and MP3 files use .NET IoT's `SoundDevice` with the same device name. The same class as Python's and C++'s SoundPlayback.
+
+## Constructors
+
+### SoundPlayback(string deviceName, int sampleRate, int channels, Nullable&lt;TimeSpan> queueLength, Nullable&lt;TimeSpan> latency)
+
+```csharp
+public SoundPlayback(string deviceName, int sampleRate, int channels, Nullable<TimeSpan> queueLength, Nullable<TimeSpan> latency)
+```
+
+Opens the sound card for playback.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | "hw:1" (the DeviceName of its UsbHostController event) or another ALSA name |
+| `sampleRate` | `int` | Frames per second; what the card does not take itself is converted |
+| `channels` | `int` | 1 or 2 |
+| `queueLength` | `Nullable<TimeSpan>` | Audio the queue can hold (default 10 s) |
+| `latency` | `Nullable<TimeSpan>` | The card's buffer (default 40 ms): less is heard sooner, more is safer when the program is busy |
+
+## Properties
+
+### Channels
+
+```csharp
+public int Channels { get; }
+```
+
+1 (mono) or 2 (stereo); samples are interleaved
+
+**Returns** `int`
+
+### DeviceName
+
+```csharp
+public string DeviceName { get; }
+```
+
+The sound card, as given
+
+**Returns** `string`
+
+### EndPosition
+
+```csharp
+public long EndPosition { get; }
+```
+
+The position at which audio written now would be heard (after everything queued)
+
+**Returns** `long`
+
+### IsRunning
+
+```csharp
+public bool IsRunning { get; }
+```
+
+True from `SoundPlayback.Start` to `SoundPlayback.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```csharp
+public TimeSpan Latency { get; }
+```
+
+The card's own buffer: audio given to it is heard this much later
+
+**Returns** `TimeSpan`
+
+### Pending
+
+```csharp
+public TimeSpan Pending { get; }
+```
+
+Written audio not heard yet (in the queue and the card's buffer). Zero once the last written sample has been heard: the silence sent between writes does not count.
+
+**Returns** `TimeSpan`
+
+### Position
+
+```csharp
+public long Position { get; }
+```
+
+The frame being heard now, counted from `SoundPlayback.Start`
+
+**Returns** `long`
+
+### QueueLength
+
+```csharp
+public TimeSpan QueueLength { get; }
+```
+
+How much audio the queue holds; Write waits while it is full
+
+**Returns** `TimeSpan`
+
+### SampleRate
+
+```csharp
+public int SampleRate { get; }
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Underruns
+
+```csharp
+public int Underruns { get; }
+```
+
+How many times the card ran out of samples (the program could not keep up)
+
+**Returns** `int`
+
+### Volume
+
+```csharp
+public int Volume { get; set; }
+```
+
+The card's own playback volume, 0 to 100 % (its first playback volume control, as amixer's %). The card keeps it until it is unplugged or the board restarts.
+
+**Returns** `int`
+
+## Methods
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+Drops the queued audio that has not reached the card (at most `SoundPlayback.Latency` more is heard)
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+Stops and closes the card's playback
+
+### Start()
+
+```csharp
+public void Start()
+```
+
+Starts playing: queued audio, then silence while nothing is queued. Positions count from here.
+
+### Stop()
+
+```csharp
+public void Stop()
+```
+
+Stops playing at once and empties the queue
+
+### WaitUntilPlayed(TimeSpan timeout)
+
+```csharp
+public bool WaitUntilPlayed(TimeSpan timeout)
+```
+
+Waits until everything written has been heard
+
+**Returns** `bool`: False if `timeout` passed first
+
+### Write(ReadOnlySpan&lt;short> samples)
+
+```csharp
+public long Write(ReadOnlySpan<short> samples)
+```
+
+Queues interleaved samples (a whole number of frames). Waits only while the queue is full.
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+
+### Write(ReadOnlySpan&lt;byte> pcm16)
+
+```csharp
+public long Write(ReadOnlySpan<byte> pcm16)
+```
+
+Queues 16-bit little-endian PCM bytes (interleaved, whole frames), as many services send audio
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+

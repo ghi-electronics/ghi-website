@@ -9,16 +9,8 @@ Endpoint on **.NET**: standard `System.Device.*` and .NET IoT APIs, plus the lib
 
 ## Standard .NET
 
-Endpoint's device libraries build on these standard Microsoft APIs. Code written against them on any platform ports to Endpoint unchanged.
-
-| Microsoft .NET API | Description |
-|---|---|
-| [System.Device.Gpio](https://learn.microsoft.com/en-gb/dotnet/api/system.device.gpio?view=iot-dotnet-latest) | Digital inputs and outputs: pin modes, read, write, interrupts. |
-| [System.Device.I2c](https://learn.microsoft.com/en-gb/dotnet/api/system.device.i2c?view=iot-dotnet-latest) | I2C bus master: read and write to devices by address. |
-| [System.Device.Spi](https://learn.microsoft.com/en-gb/dotnet/api/system.device.spi?view=iot-dotnet-latest) | SPI bus master: full-duplex transfers with configurable clock and mode. |
-| [System.Device.Pwm](https://learn.microsoft.com/en-gb/dotnet/api/system.device.pwm?view=iot-dotnet-latest) | PWM channels: configurable frequency and duty cycle. |
-| [System.Device.Analog](https://learn.microsoft.com/en-gb/dotnet/api/system.device.analog?view=iot-dotnet-latest) | Analog inputs (ADC): read voltages from analog pins. |
-| [System.IO.Ports](https://learn.microsoft.com/en-gb/dotnet/api/system.io.ports) | Serial ports (UART): the standard `SerialPort` class. |
+- [.NET API](https://learn.microsoft.com/en-gb/dotnet/api/)
+- [.NET IoT API](https://learn.microsoft.com/en-gb/dotnet/api/?view=iot-dotnet-latest)
 
 ## Endpoint libraries
 
@@ -32,11 +24,14 @@ Endpoint's device libraries build on these standard Microsoft APIs. Code written
 | [GHIElectronics.Endpoint.Devices.Display](./GHIElectronics.Endpoint.Devices.Display/index.mdx) | The display driver for Endpoint. |
 | [GHIElectronics.Endpoint.Devices.Network](./GHIElectronics.Endpoint.Devices.Network/index.mdx) | The network driver for Endpoint. |
 | [GHIElectronics.Endpoint.Devices.Rtc](./GHIElectronics.Endpoint.Devices.Rtc/index.mdx) | The RTC driver for Endpoint. |
+| [GHIElectronics.Endpoint.Devices.Sai](./GHIElectronics.Endpoint.Devices.Sai/index.mdx) | Live audio on Endpoint's SAI (I2S/TDM): SaiPlayback and SaiRecording stream 16-bit samples with low latency, a playback position for syncing pictures to the sound, and recording that keeps the SAI's clocks running. SaiController.Initialize (GHIElectronics.Endpoint.Core) sets an SAI up; WAV files play with .NET IoT's SoundDevice. |
+| [GHIElectronics.Endpoint.Devices.Sound](./GHIElectronics.Endpoint.Devices.Sound/index.mdx) | Live audio on any Endpoint sound card, USB ones included: SoundPlayback and SoundRecording stream 16-bit samples with low latency (for example speech recognition from a microphone, or speech as it arrives), with a playback position for syncing pictures to the sound. The same classes as Python's and C++'s. WAV and MP3 files play with .NET IoT's SoundDevice. |
 | [GHIElectronics.Endpoint.Devices.Storage](./GHIElectronics.Endpoint.Devices.Storage/index.mdx) | Endpoint's SD cards and USB drives: insert and remove events, mounting (System.IO's DriveInfo). |
 | [GHIElectronics.Endpoint.Devices.Touch](./GHIElectronics.Endpoint.Devices.Touch/index.mdx) | Touchscreen support for Endpoint. The Touch class is abstract: subclass it for your panel's chip (I2C, SPI, custom). Ships one concrete subclass, InputTouch, that wraps a kernel /dev/input/eventN (used for USB touchscreens). |
 | [GHIElectronics.Endpoint.Devices.Usb](./GHIElectronics.Endpoint.Devices.Usb/index.mdx) | USB device types for Endpoint. |
 | [GHIElectronics.Endpoint.Devices.UsbHost](./GHIElectronics.Endpoint.Devices.UsbHost/index.mdx) | Endpoint's USB devices: connected and disconnected events, what each device is and its port or network interface. |
 | [GHIElectronics.Endpoint.Devices.Watchdog](./GHIElectronics.Endpoint.Devices.Watchdog/index.mdx) | The watchdog driver for Endpoint. |
-| [GHIElectronics.Endpoint.Drawing](./GHIElectronics.Endpoint.Drawing/index.mdx) | Off-screen 2D drawing primitives: Canvas, Color, Font, Image, PixelFormat. Pure pixel drawing, independent of the LVGL-backed UI widget library. |
+| [GHIElectronics.Endpoint.Drawing](./GHIElectronics.Endpoint.Drawing/index.mdx) | Off-screen 2D drawing primitives for Endpoint: Canvas, Color, Font, Image, PixelFormat. Pure pixel drawing independent of the LVGL-backed UI widget library. Hand the Canvas buffer to any display, SPI/I2C device, or file. |
 | [GHIElectronics.Endpoint.Native](./GHIElectronics.Endpoint.Native/index.mdx) | Power and device information for Endpoint. |
-| [GHIElectronics.Endpoint.UI](./GHIElectronics.Endpoint.UI/index.mdx) | UI widgets for Endpoint: Button, Label, Container, Image, TextBox, Slider, CheckBox on top of the embedded LVGL in libendpoint. Pair with the GHI UI designer. |
+| [GHIElectronics.Endpoint.Pins](./GHIElectronics.Endpoint.Pins/index.mdx) | Pin constants, bus tables, and board support for every GHI Electronics Endpoint board (EPM815, EPDomino24). One nupkg covers every Endpoint board; the right board registers itself at startup via ChipDetect. Raspberry Pi Zero 2 W (not an Endpoint board) lives in GHIElectronics.Endpoint.Drivers.RaspberryPi instead. |
+| [GHIElectronics.Endpoint.UI](./GHIElectronics.Endpoint.UI/index.mdx) | UI widgets for Endpoint: Button, Label, Container, Image, TextBox, Slider, CheckBox on top of the embedded LVGL in libendpoint. Pair with the GHI Electronics UI designer. |

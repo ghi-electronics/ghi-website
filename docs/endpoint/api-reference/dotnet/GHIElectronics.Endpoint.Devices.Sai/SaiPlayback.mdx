@@ -1,0 +1,203 @@
+---
+title: "SaiPlayback Class"
+sidebar_label: "SaiPlayback"
+---
+
+# SaiPlayback Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Sai`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Sai`
+
+Plays live audio on an SAI: 16-bit samples, written as they come.
+
+```csharp
+public sealed class SaiPlayback : IDisposable
+```
+
+### Remarks
+
+`SaiPlayback.Write` queues samples and returns at once (it waits only while the queue is full). From `SaiPlayback.Start` until `SaiPlayback.Stop` the SAI sends without a break: queued samples, or silence while the queue is empty, so there are no clicks when the program is late and the SAI's clocks keep running. Positions are counted in frames (one sample per channel) from `SaiPlayback.Start`. `SaiPlayback.Write` returns the position at which the written audio will be heard and `SaiPlayback.Position` is the frame being heard now, so a program can show something exactly when it is heard (for example, move a mouth). `SaiPlayback.Clear` drops what is queued (to stop speaking at once). Samples are interleaved (left, right, left, ...). For WAV files use .NET IoT's `SoundDevice` with `SaiController.GetPlaybackDeviceName`.
+
+## Constructors
+
+### SaiPlayback(string port, int sampleRate, int channels, Nullable&lt;TimeSpan> queueLength, Nullable&lt;TimeSpan> latency)
+
+```csharp
+public SaiPlayback(string port, int sampleRate, int channels, Nullable<TimeSpan> queueLength, Nullable<TimeSpan> latency)
+```
+
+Opens the SAI for playback. `SaiController.Initialize` must have been called for it.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | The SAI, for example `EPM815.Sai.I2s2` |
+| `sampleRate` | `int` | Frames per second. The SAI's own rates (48 kHz, 16 kHz, ...) are sent as they are; others are converted |
+| `channels` | `int` | 1 or 2 |
+| `queueLength` | `Nullable<TimeSpan>` | Audio the queue can hold (default 10 s) |
+| `latency` | `Nullable<TimeSpan>` | The SAI's buffer (default 40 ms): less is heard sooner, more is safer when the program is busy |
+
+## Properties
+
+### Channels
+
+```csharp
+public int Channels { get; }
+```
+
+1 (mono) or 2 (stereo); samples are interleaved
+
+**Returns** `int`
+
+### EndPosition
+
+```csharp
+public long EndPosition { get; }
+```
+
+The position at which audio written now would be heard (after everything queued)
+
+**Returns** `long`
+
+### IsRunning
+
+```csharp
+public bool IsRunning { get; }
+```
+
+True from `SaiPlayback.Start` to `SaiPlayback.Stop`
+
+**Returns** `bool`
+
+### Latency
+
+```csharp
+public TimeSpan Latency { get; }
+```
+
+The SAI's own buffer: audio given to it is heard this much later
+
+**Returns** `TimeSpan`
+
+### Pending
+
+```csharp
+public TimeSpan Pending { get; }
+```
+
+Written audio not heard yet (in the queue and the SAI's buffer). Zero once the last written sample has been heard: the silence sent between writes does not count.
+
+**Returns** `TimeSpan`
+
+### Port
+
+```csharp
+public string Port { get; }
+```
+
+The SAI, for example `EPM815.Sai.I2s2`
+
+**Returns** `string`
+
+### Position
+
+```csharp
+public long Position { get; }
+```
+
+The frame being heard now, counted from `SaiPlayback.Start`
+
+**Returns** `long`
+
+### QueueLength
+
+```csharp
+public TimeSpan QueueLength { get; }
+```
+
+How much audio the queue holds; Write waits while it is full
+
+**Returns** `TimeSpan`
+
+### SampleRate
+
+```csharp
+public int SampleRate { get; }
+```
+
+Frames per second
+
+**Returns** `int`
+
+### Underruns
+
+```csharp
+public int Underruns { get; }
+```
+
+How many times the SAI ran out of samples (the program could not keep up)
+
+**Returns** `int`
+
+## Methods
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+Drops the queued audio that has not reached the SAI (at most `SaiPlayback.Latency` more is heard)
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+Stops and closes the SAI's playback. A recording on the same SAI keeps its clocks.
+
+### Start()
+
+```csharp
+public void Start()
+```
+
+Starts sending: queued audio, then silence while nothing is queued. Positions count from here.
+
+### Stop()
+
+```csharp
+public void Stop()
+```
+
+Stops sending at once and empties the queue. The SAI's clocks stop unless something records.
+
+### WaitUntilPlayed(TimeSpan timeout)
+
+```csharp
+public bool WaitUntilPlayed(TimeSpan timeout)
+```
+
+Waits until everything written has been heard
+
+**Returns** `bool`: False if `timeout` passed first
+
+### Write(ReadOnlySpan&lt;short> samples)
+
+```csharp
+public long Write(ReadOnlySpan<short> samples)
+```
+
+Queues interleaved samples (a whole number of frames). Waits only while the queue is full.
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+
+### Write(ReadOnlySpan&lt;byte> pcm16)
+
+```csharp
+public long Write(ReadOnlySpan<byte> pcm16)
+```
+
+Queues 16-bit little-endian PCM bytes (interleaved, whole frames), as many services send audio
+
+**Returns** `long`: The position (frame) at which the first sample will be heard
+
