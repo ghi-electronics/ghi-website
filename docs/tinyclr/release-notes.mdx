@@ -4,6 +4,18 @@ title: Release Notes
 
 ![TinyCLR Logo](/img/docs/tinyclr-logo.png)
 
+## 3.0.4.2000 (2026-12-08) RTW
+
+Patch release for firmware and `GHIElectronics.TinyCLR.Cryptography`. All other components stay at 3.0.4.1000.
+
+### Firmware
+
+- RSA: private-key signing now works after `ImportParameters`.
+
+### Libraries
+
+- `GHIElectronics.TinyCLR.Cryptography`: RSA `SignData` and `VerifyData` now hash the data, matching .NET behavior.
+
 ## 3.0.4.1000 (2026-12-02) RTW
 
 ### Firmware
