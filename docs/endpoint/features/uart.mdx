@@ -70,47 +70,38 @@ with serial.Serial(EPDomino24.SerialPort.Uart3, baudrate=9600,
 </TabItem>
 <TabItem value="cpp" label="C/C++">
 
-C/C++ has no dedicated Endpoint serial wrapper: call `SerialPortController::Initialize`
-to claim the pins, then use the POSIX **termios** API on the port's
-device node (the port constant, e.g. `/dev/ttySTM2`, is what you pass
-to `open`).
+C/C++ uses `SerialPort` from `endpoint.h`, with the same API as .NET's
+`System.IO.Ports.SerialPort`. Claim the port's pins first with
+`SerialPortController::Initialize`.
 
 ```cpp
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
-#include <cstring>
 #include <thread>
-#include <fcntl.h>
-#include <termios.h>
-#include <unistd.h>
-#include <endpoint/SerialPortController.h>
-#include <endpoint/EPDomino24.h>
+#include <endpoint.h>
 
 using namespace GHIElectronics::Endpoint::Core;
+using namespace GHIElectronics::Endpoint::Devices::Ports;
 
-// Claim the port's pins
-SerialPortController::Initialize(EPDomino24::SerialPort::Uart3);
+int main() {
+    // Claim the port's pins
+    SerialPortController::Initialize(EPDomino24::SerialPort::Uart3);
 
-int fd = ::open(EPDomino24::SerialPort::Uart3, O_RDWR | O_NOCTTY | O_NONBLOCK);
+    // Open with the same API as .NET's SerialPort
+    SerialPort serial(EPDomino24::SerialPort::Uart3, 9600, Parity::None, 8, StopBits::One);
+    serial.Open();
 
-termios tio{};
-tcgetattr(fd, &tio);
-cfsetispeed(&tio, B9600);
-cfsetospeed(&tio, B9600);
-tio.c_cflag = (tio.c_cflag & ~CSIZE) | CS8;    // 8 data bits
-tio.c_cflag &= ~PARENB;                         // no parity
-tio.c_cflag &= ~CSTOPB;                         // 1 stop bit
-tio.c_cflag |= CLOCAL | CREAD;
-tio.c_lflag = 0;
-tio.c_iflag = 0;
-tio.c_oflag = 0;
-tcsetattr(fd, TCSANOW, &tio);
-
-uint8_t buffer[64];
-while (true) {
-    ssize_t n = ::read(fd, buffer, sizeof(buffer));
-    if (n > 0) std::fwrite(buffer, 1, n, stdout);
-    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    // Read whatever arrives
+    uint8_t buffer[64];
+    while (true) {
+        if (serial.BytesToRead() > 0) {
+            int n = serial.Read(buffer, 0, std::min<int>(serial.BytesToRead(), sizeof buffer));
+            std::fwrite(buffer, 1, n, stdout);
+            std::fflush(stdout);
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
 }
 ```
 

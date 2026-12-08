@@ -88,9 +88,7 @@ mosquitto_lib_cleanup();
 ## Running an MQTT broker on the board
 
 Endpoint can **host** an MQTT broker, not just connect to one. On .NET the
-`MQTTnet` package also ships a broker component in the same assembly. On
-Linux, the Mosquitto broker daemon (`mosquitto`) is available over the
-package manager and can be launched from any language. A fleet of local
+`MQTTnet` package also ships a broker component in the same assembly. A fleet of local
 devices can publish to Endpoint, which then forwards aggregated or
 filtered data upstream to the cloud. See the
 [Endpoint as gateway](gateway.mdx) page for the full pattern.

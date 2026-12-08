@@ -106,14 +106,14 @@ the on-board panel. Source on GitHub:
 - **Chip select** is driven by a GPIO, not by the SPI controller's hardware NSS.
   The driver opens the pin you pass and toggles it around each transaction.
   On .NET, `SpiConnectionSettings` needs `chipSelectLine: 0` explicitly;
-  Microsoft's Linux SPI stack does not accept `-1`.
+  Microsoft's `System.Device.Spi` does not accept `-1`.
 - **Data / Command** pin: ILI9341 distinguishes commands from pixel data
   by a separate GPIO (D/C). Low = command byte, high = data byte.
 - **Reset** pin: an active-low pulse brings the chip out of reset
   reliably at startup. Tie to 3.3 V or leave unwired only if your module
   has an on-board reset circuit.
 - **Pixel format** on the wire is 16 bpp **big-endian**, but Canvas
-  writes RGB565 **little-endian** (ready for `/dev/fb0`). The driver
+  writes RGB565 **little-endian** (ready for the built-in display). The driver
   byte-swaps each pixel in `Flush`; you never see the raw bytes.
 - **Red / Blue swap**: some HiLetgo and eBay modules have the physical
   color filter wired as BGR regardless of what the chip's MADCTL bit

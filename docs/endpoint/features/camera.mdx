@@ -2,9 +2,382 @@
 title: "Camera"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Endpoint takes pictures and streams video through the
+`GHIElectronics.Endpoint.Devices.Camera` package. Pictures and video frames
+always come as JPEG, ready to save, send over the network or show on a
+display. The classes are the same in .NET, Python and C/C++:
+
+- `Camera` is what every camera does: picture sizes, taking a picture,
+  streaming, and controls such as brightness.
+- `Webcam` is a USB webcam. It is a `Camera`.
+
+## Webcam
+
+Almost every USB webcam works (they are "USB Video Class" devices). Plug it
+into the USB host port of the [Endpoint Domino24](../endpoint-domino24.mdx).
+No driver and no pins are needed.
+
+### How it works
+
+1. `UsbHostController` reports the webcam when it is plugged in, with the type
+   `DeviceType.Webcam` and a `DeviceName`. Webcams that are already plugged
+   in when the program starts are reported too.
+2. Open `Webcam` with that `DeviceName`. `SupportedFormats` lists the picture
+   sizes the webcam has, with their highest frame rates.
+3. `SetResolution` picks a size. `Capture` takes a picture and returns it as
+   JPEG bytes, or saves it to a file.
+4. `StartStreaming` sends every frame to `FrameReceived` as a JPEG, until
+   `StopStreaming`.
+
+### Example: take a picture and stream
+
+This example waits for a webcam, lists its picture sizes, saves a 1280x720
+picture, then streams 640x480 frames for five seconds and counts them.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using GHIElectronics.Endpoint.Core;
+using GHIElectronics.Endpoint.Devices.Camera;
+using GHIElectronics.Endpoint.Devices.UsbHost;
+
+// 1. Wait for a webcam in the USB host port
+using var usb = UsbHostController.GetDefault();
+using var found = new ManualResetEventSlim();
+string? webcamName = null;
+usb.ConnectionChanged += (sender, e) => {
+    if (e.DeviceStatus == DeviceConnectionStatus.Connected && e.Type == DeviceType.Webcam && webcamName is null) {
+        webcamName = e.DeviceName;
+        found.Set();
+    }
+};
+usb.Enable();                         // webcams already plugged in are reported too
+found.Wait();
+
+using var camera = new Webcam(webcamName!);
+Console.WriteLine(camera.Name);
+foreach (var format in camera.SupportedFormats) {
+    Console.WriteLine($"  {format}"); // "1280x720 Mjpeg 30 fps"
+}
+
+// 2. Take a picture and save it as a JPEG file
+camera.SetResolution(1280, 720);
+camera.Capture("/data/photo.jpg");
+Console.WriteLine("Saved /data/photo.jpg");
+
+// 3. Stream 640x480 frames for five seconds
+camera.SetResolution(640, 480);
+var frames = 0;
+camera.FrameReceived += (sender, frame) => Interlocked.Increment(ref frames);  // frame.Jpeg is one JPEG picture
+camera.StartStreaming();
+Thread.Sleep(5000);
+camera.StopStreaming();
+Console.WriteLine($"{frames / 5.0:F1} frames per second");
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+import threading
+import time
+from GHIElectronics.Endpoint.Core import DeviceConnectionStatus
+from GHIElectronics.Endpoint.Devices.Camera import Webcam
+from GHIElectronics.Endpoint.Devices.UsbHost import DeviceType, UsbHostController
+
+# 1. Wait for a webcam in the USB host port
+usb = UsbHostController.GetDefault()
+found = threading.Event()
+webcam_name = None
+
+def changed(sender, e):
+    global webcam_name
+    if e.DeviceStatus == DeviceConnectionStatus.Connected and e.Type == DeviceType.Webcam and webcam_name is None:
+        webcam_name = e.DeviceName
+        found.set()
+
+usb.ConnectionChanged += changed
+usb.Enable()                          # webcams already plugged in are reported too
+found.wait()
+
+with Webcam(webcam_name) as camera:
+    print(camera.Name)
+    for format_ in camera.SupportedFormats:
+        print(" ", format_)           # "1280x720 Mjpeg 30 fps"
+
+    # 2. Take a picture and save it as a JPEG file
+    camera.SetResolution(1280, 720)
+    camera.Capture("/data/photo.jpg")
+    print("Saved /data/photo.jpg")
+
+    # 3. Stream 640x480 frames for five seconds
+    camera.SetResolution(640, 480)
+    frames = 0
+
+    def frame_received(sender, frame):  # frame.Jpeg is one JPEG picture
+        global frames
+        frames += 1
+
+    camera.FrameReceived += frame_received
+    camera.StartStreaming()
+    time.sleep(5)
+    camera.StopStreaming()
+    print(f"{frames / 5:.1f} frames per second")
+
+usb.Dispose()
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <atomic>
+#include <chrono>
+#include <cstdio>
+#include <future>
+#include <string>
+#include <thread>
+#include <endpoint/Camera.h>
+#include <endpoint/Core.h>
+#include <endpoint/UsbHost.h>
+
+namespace Core    = GHIElectronics::Endpoint::Core;
+namespace Camera  = GHIElectronics::Endpoint::Devices::Camera;
+namespace UsbHost = GHIElectronics::Endpoint::Devices::UsbHost;
+
+int main() {
+    // 1. Wait for a webcam in the USB host port
+    auto usb = UsbHost::UsbHostController::GetDefault();
+    std::promise<std::string> found;
+    auto webcamName = found.get_future();
+    std::atomic<bool> haveWebcam = false;
+    usb.ConnectionChanged += [&](UsbHost::UsbHostController&, const UsbHost::UsbDeviceConnectionEventArgs& e) {
+        if (e.DeviceStatus() == Core::DeviceConnectionStatus::Connected && e.Type() == UsbHost::DeviceType::Webcam &&
+            !haveWebcam.exchange(true)) {
+            found.set_value(e.DeviceName());
+        }
+    };
+    usb.Enable();                              // webcams already plugged in are reported too
+
+    Camera::Webcam camera(webcamName.get());
+    std::printf("%s\n", camera.Name().c_str());
+    for (const auto& format : camera.SupportedFormats()) {
+        std::printf("  %dx%d %s %d fps\n", format.Width, format.Height,
+                    format.PixelFormat == Camera::CameraPixelFormat::Mjpeg ? "Mjpeg" : "Yuyv", format.MaxFrameRate);
+    }
+
+    // 2. Take a picture and save it as a JPEG file
+    camera.SetResolution(1280, 720);
+    camera.Capture("/data/photo.jpg");
+    std::printf("Saved /data/photo.jpg\n");
+
+    // 3. Stream 640x480 frames for five seconds
+    camera.SetResolution(640, 480);
+    std::atomic<int> frames = 0;
+    camera.FrameReceived += [&](Camera::Camera&, const Camera::FrameReceivedEventArgs& frame) {
+        frames++;                              // frame.Jpeg() is one JPEG picture
+    };
+    camera.StartStreaming();
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+    camera.StopStreaming();
+    std::printf("%.1f frames per second\n", frames / 5.0);
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Example: live video on the display
+
+This example shows the webcam live on the display of the Endpoint Domino24.
+Each frame is decoded into a [Canvas](graphics/canvas.mdx) and sent to the
+display. The display must be set up first (see [Displays](displays.mdx)).
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using GHIElectronics.Endpoint.Core;
+using GHIElectronics.Endpoint.Devices.Camera;
+using GHIElectronics.Endpoint.Devices.Display;
+using GHIElectronics.Endpoint.Devices.UsbHost;
+using GHIElectronics.Endpoint.Drawing;
+
+// The display, and a canvas the size of the screen
+using var display = DisplayController.GetDefault() ?? throw new InvalidOperationException("No display is set up");
+display.Enable();
+using var canvas = Canvas.Create(display.Width, display.Height, PixelFormat.Rgb565);
+canvas.Clear(Color.Black);
+
+// Wait for a webcam in the USB host port
+using var usb = UsbHostController.GetDefault();
+using var found = new ManualResetEventSlim();
+string? webcamName = null;
+usb.ConnectionChanged += (sender, e) => {
+    if (e.DeviceStatus == DeviceConnectionStatus.Connected && e.Type == DeviceType.Webcam && webcamName is null) {
+        webcamName = e.DeviceName;
+        found.Set();
+    }
+};
+usb.Enable();
+found.Wait();
+
+// Every frame is decoded into the middle of the canvas and shown
+using var camera = new Webcam(webcamName!);
+camera.SetResolution(640, 480);
+var x = (display.Width - 640) / 2;
+var y = (display.Height - 480) / 2;
+camera.FrameReceived += (sender, frame) => {
+    canvas.DrawImage(frame.Jpeg, x, y);
+    display.Flush(canvas.Buffer);
+};
+camera.StartStreaming();
+Thread.Sleep(Timeout.Infinite);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+import threading
+from GHIElectronics.Endpoint.Core import DeviceConnectionStatus
+from GHIElectronics.Endpoint.Devices.Camera import Webcam
+from GHIElectronics.Endpoint.Devices.Display import DisplayController
+from GHIElectronics.Endpoint.Devices.UsbHost import DeviceType, UsbHostController
+from GHIElectronics.Endpoint.Drawing import Canvas, Color, PixelFormat
+
+# The display, and a canvas the size of the screen
+display = DisplayController.GetDefault()
+if display is None:
+    raise RuntimeError("No display is set up")
+display.Enable()
+canvas = Canvas.Create(display.Width, display.Height, PixelFormat.Rgb565)
+canvas.Clear(Color.Black)
+
+# Wait for a webcam in the USB host port
+usb = UsbHostController.GetDefault()
+found = threading.Event()
+webcam_name = None
+
+def changed(sender, e):
+    global webcam_name
+    if e.DeviceStatus == DeviceConnectionStatus.Connected and e.Type == DeviceType.Webcam and webcam_name is None:
+        webcam_name = e.DeviceName
+        found.set()
+
+usb.ConnectionChanged += changed
+usb.Enable()
+found.wait()
+
+# Every frame is decoded into the middle of the canvas and shown
+camera = Webcam(webcam_name)
+camera.SetResolution(640, 480)
+x = (display.Width - 640) // 2
+y = (display.Height - 480) // 2
+
+def frame_received(sender, frame):
+    canvas.DrawImage(frame.Jpeg, x, y)
+    display.Flush(canvas.Buffer)
+
+camera.FrameReceived += frame_received
+camera.StartStreaming()
+threading.Event().wait()   # run until the program is stopped
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <atomic>
+#include <future>
+#include <stdexcept>
+#include <string>
+#include <endpoint/Camera.h>
+#include <endpoint/Core.h>
+#include <endpoint/Display.h>
+#include <endpoint/Drawing.h>
+#include <endpoint/UsbHost.h>
+
+namespace Core    = GHIElectronics::Endpoint::Core;
+namespace Camera  = GHIElectronics::Endpoint::Devices::Camera;
+namespace Display = GHIElectronics::Endpoint::Devices::Display;
+namespace UsbHost = GHIElectronics::Endpoint::Devices::UsbHost;
+namespace Drawing = GHIElectronics::Endpoint::Drawing;
+
+int main() {
+    // The display, and a canvas the size of the screen
+    auto display = Display::DisplayController::GetDefault();
+    if (!display) throw std::runtime_error("No display is set up");
+    display->Enable();
+    auto canvas = Drawing::Canvas::Create(display->Width(), display->Height(), Drawing::PixelFormat::Rgb565);
+    canvas.Clear(Drawing::Color::Black());
+
+    // Wait for a webcam in the USB host port
+    auto usb = UsbHost::UsbHostController::GetDefault();
+    std::promise<std::string> found;
+    auto webcamName = found.get_future();
+    std::atomic<bool> haveWebcam = false;
+    usb.ConnectionChanged += [&](UsbHost::UsbHostController&, const UsbHost::UsbDeviceConnectionEventArgs& e) {
+        if (e.DeviceStatus() == Core::DeviceConnectionStatus::Connected && e.Type() == UsbHost::DeviceType::Webcam &&
+            !haveWebcam.exchange(true)) {
+            found.set_value(e.DeviceName());
+        }
+    };
+    usb.Enable();
+
+    // Every frame is decoded into the middle of the canvas and shown
+    Camera::Webcam camera(webcamName.get());
+    camera.SetResolution(640, 480);
+    const int x = (display->Width() - 640) / 2;
+    const int y = (display->Height() - 480) / 2;
+    camera.FrameReceived += [&](Camera::Camera&, const Camera::FrameReceivedEventArgs& frame) {
+        canvas.DrawImage(frame.Jpeg().data(), frame.Jpeg().size(), x, y);
+        display->Flush(canvas.Buffer().data(), canvas.Buffer().size());
+    };
+    camera.StartStreaming();
+    std::promise<void>().get_future().wait();  // run until the program is stopped
+}
+```
+
+</TabItem>
+</Tabs>
+
+### Good to know
+
+- **The first picture takes about a second:** the webcam first sets its
+  exposure for the light. While the webcam stays open it keeps running, so the
+  next pictures come at once.
+- **Picture sizes:** `SetResolution(width, height)` uses a size from
+  `SupportedFormats` and throws an error that lists the sizes when the webcam
+  does not have it.
+- **MJPEG and YUYV:** most webcams send large pictures as MJPEG (already JPEG)
+  and small ones also as raw YUYV. Raw pictures are turned into JPEG by the
+  library; `JpegQuality` (1 to 100) sets their quality.
+- **Controls:** `GetControl` and `SetControl` read and change `Brightness`,
+  `Contrast`, `AutoExposure`, `Focus` and more. `SupportedControls` lists what
+  your webcam has.
+- **Events:** `FrameReceived` comes on the camera's own thread. Keep the
+  handler short, or hand the frame to another thread.
+- **Unplugged webcam:** `Webcam` raises `Disconnected` when it is unplugged.
+  When it is plugged in again, its `DeviceName` can be different, so always
+  take the name from `UsbHostController`.
+- **Any camera:** a program written for `Camera` works with any camera, so
+  changing the camera changes only the line that creates it.
+
+## DCMI camera
+
 :::info[Coming soon]
-Camera support is under active development and not yet available. The
-design is still being validated, so the final API (and whether it lands
-in this form) is not yet confirmed. Documentation will follow here once
-it is ready.
+Camera modules on the camera port of the processor (DCMI), such as the OV9655,
+are coming. They will be a `Camera` too, so programs written for `Camera` will
+work with them as they are.
 :::
+
+## API reference
+
+- [Camera](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.Camera/Camera.mdx)
+- [Webcam](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.Camera/Webcam.mdx)
+- [UsbHostController](../api-reference/dotnet/GHIElectronics.Endpoint.Devices.UsbHost/UsbHostController.mdx)

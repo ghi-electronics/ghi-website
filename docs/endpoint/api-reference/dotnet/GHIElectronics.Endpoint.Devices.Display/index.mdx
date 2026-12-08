@@ -13,9 +13,9 @@ The display driver for Endpoint.
 | Class | Summary |
 |---|---|
 | [BacklightSettings](./BacklightSettings.mdx) | GPIO pin that drives the panel's backlight. |
-| [DisplayController](./DisplayController.mdx) | A display on the board. This class is abstract: the library ships one concrete subclass, `Display.ParallelDisplayController`, for the built-in parallel RGB panel into `/dev/fb0`. Customers wiring any other kind of panel (SPI, I2C, custom) subclass this directly and drive the hardware through the Core `Spi`/`I2c`/`Gpio` APIs. The abstract contract is: open the panel on `DisplayController.Enable`, close it on `DisplayController.Disable`, push pixels on `DisplayController.Flush`. |
+| [DisplayController](./DisplayController.mdx) | A display on the board. This class is abstract: the library ships one concrete subclass, `Display.ParallelDisplayController`, for the built-in parallel RGB panel. Customers wiring any other kind of panel (SPI, I2C, custom) subclass this directly and drive the hardware through the Core `Spi`/`I2c`/`Gpio` APIs. The abstract contract is: open the panel on `DisplayController.Enable`, close it on `DisplayController.Disable`, push pixels on `DisplayController.Flush`. |
 | [DisplaySettings](./DisplaySettings.mdx) | Everything in /config/display.json. Read with `DisplayController.GetSettings` and apply with `DisplayController.SetSettings`. Only the built-in Parallel transport has schema here; custom panels live in the customer's own `Display.DisplayController` subclass. |
-| [ParallelDisplayController](./ParallelDisplayController.mdx) | The built-in display driven by the SoC's parallel RGB LCD controller (DRM "DPI" / parallel-RGB). Opens `/dev/fb0` inside `ParallelDisplayController.Enable`, respects the real framebuffer stride, converts source pixel formats to the panel's bit depth, and blits with `ParallelDisplayController.Flush`. |
+| [ParallelDisplayController](./ParallelDisplayController.mdx) | The built-in parallel RGB display. `ParallelDisplayController.Enable` turns it on; `ParallelDisplayController.Flush` shows pixels in any of the supported pixel formats. |
 | [ParallelLcdSettings](./ParallelLcdSettings.mdx) | Timings for the SoC's built-in parallel RGB panel controller. |
 
 ## Enums

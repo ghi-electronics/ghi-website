@@ -1,6 +1,6 @@
 ---
-title: "UsbCamera.DisconnectedEventHandler Delegate"
-sidebar_label: "UsbCamera.DisconnectedEventHandler"
+title: "Webcam.DisconnectedEventHandler Delegate"
+sidebar_label: "Webcam.DisconnectedEventHandler"
 ---
 
 # DisconnectedEventHandler Delegate
@@ -9,7 +9,7 @@ sidebar_label: "UsbCamera.DisconnectedEventHandler"
 
 The handler of Disconnected
 
-```cpp
-using DisconnectedEventHandler = std::function<void(UsbCamera, EventArgs)>;
+```csharp
+public delegate void DisconnectedEventHandler(Webcam sender, EventArgs e);
 ```
 

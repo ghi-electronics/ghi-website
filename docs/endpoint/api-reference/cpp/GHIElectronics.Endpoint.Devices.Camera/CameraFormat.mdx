@@ -13,6 +13,23 @@ A picture size a camera has, what it sends for it, and its highest frame rate.
 class CameraFormat {};
 ```
 
+## Constructors
+
+### CameraFormat(int width, int height, CameraPixelFormat pixelFormat, int maxFrameRate)
+
+```cpp
+CameraFormat(int32_t width, int32_t height, CameraPixelFormat pixelFormat, int32_t maxFrameRate);
+```
+
+Describes a picture size; cameras list theirs in `Camera.SupportedFormats`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `width` | `int` | Picture width in pixels. |
+| `height` | `int` | Picture height in pixels. |
+| `pixelFormat` | `CameraPixelFormat` | What the camera sends for this size. |
+| `maxFrameRate` | `int` | The highest frame rate for this size, in frames per second. |
+
 ## Properties
 
 ### Height
@@ -31,7 +48,7 @@ Picture height in pixels.
 int32_t MaxFrameRate() const;
 ```
 
-Frames per second
+The highest frame rate for this size, in frames per second.
 
 **Returns** `int`
 

@@ -13,6 +13,25 @@ A camera control's range and value, in the camera's own units.
 public sealed class CameraControlValue
 ```
 
+## Constructors
+
+### CameraControlValue(CameraControl control, int minimum, int maximum, int step, int defaultValue, int value)
+
+```csharp
+public CameraControlValue(CameraControl control, int minimum, int maximum, int step, int defaultValue, int value)
+```
+
+Describes a control; cameras return these from `Camera.GetControl`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `control` | `CameraControl` | Which control this value describes. |
+| `minimum` | `int` | Lowest value the camera accepts. |
+| `maximum` | `int` | Highest value the camera accepts. |
+| `step` | `int` | Granularity between accepted values. |
+| `defaultValue` | `int` | Camera's own default for this control. |
+| `value` | `int` | Current value. |
+
 ## Properties
 
 ### Control

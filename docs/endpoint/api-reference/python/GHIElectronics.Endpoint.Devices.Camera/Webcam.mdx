@@ -1,0 +1,214 @@
+---
+title: "Webcam Class"
+sidebar_label: "Webcam"
+---
+
+# Webcam Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+A USB webcam: any USB Video Class camera. Pictures come as JPEG files, whether the camera sends MJPEG or raw YUYV pictures.
+
+```python
+class Webcam(Camera): ...
+```
+
+### Remarks
+
+Open it with the DeviceName of a Webcam from `UsbHostController` (the name can change when the webcam is plugged in again). The first picture waits until the camera's automatic exposure has settled (about a second); while pictures are taken the camera keeps running, so the next ones come at once. At first the size is 640x480. The events come on the camera's own thread. A webcam stays alive until it is disposed.
+
+## Nested Types
+
+| Type | Kind | Summary |
+|---|---|---|
+| [Webcam.DisconnectedEventHandler](./Webcam_DisconnectedEventHandler.mdx) | Delegate | The handler of Disconnected |
+
+## Constructors
+
+### Webcam(string deviceName)
+
+```python
+def __init__(self, deviceName: str):
+```
+
+Opens the webcam that UsbHostController reported.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deviceName` | `string` | The DeviceName of the Webcam event. |
+
+## Properties
+
+### Connected
+
+```python
+Connected: bool  # @property
+```
+
+`true` while the webcam is plugged in.
+
+**Returns** `bool`
+
+### DeviceName
+
+```python
+DeviceName: str  # @property
+```
+
+What the webcam was opened with: the DeviceName of its UsbHostController event
+
+**Returns** `string`
+
+### FrameRate
+
+```python
+FrameRate: int  # @property
+```
+
+**Returns** `int`
+
+### Height
+
+```python
+Height: int  # @property
+```
+
+**Returns** `int`
+
+### IsStreaming
+
+```python
+IsStreaming: bool  # @property
+```
+
+**Returns** `bool`
+
+### JpegQuality
+
+```python
+JpegQuality: int  # @property / @setter
+```
+
+The JPEG quality (1 to 100) of pictures the library makes from raw YUYV pictures. Defaults to 85.
+
+**Returns** `int`
+
+### Name
+
+```python
+Name: str  # @property
+```
+
+**Returns** `string`
+
+### PixelFormat
+
+```python
+PixelFormat: CameraPixelFormat  # @property
+```
+
+**Returns** `CameraPixelFormat`
+
+### SupportedControls
+
+```python
+SupportedControls: IReadOnlyList[CameraControl]  # @property
+```
+
+**Returns** `IReadOnlyList<CameraControl>`
+
+### SupportedFormats
+
+```python
+SupportedFormats: IReadOnlyList[CameraFormat]  # @property
+```
+
+**Returns** `IReadOnlyList<CameraFormat>`
+
+### Width
+
+```python
+Width: int  # @property
+```
+
+**Returns** `int`
+
+## Methods
+
+### Capture(int timeout)
+
+```python
+def Capture(self, timeout: int) -> list[int]:
+```
+
+**Returns** `byte[]`
+
+### Dispose(bool disposing)
+
+```python
+def Dispose(self, disposing: bool) -> None:
+```
+
+### GetControl(CameraControl control)
+
+```python
+def GetControl(self, control: CameraControl) -> CameraControlValue:
+```
+
+**Returns** `CameraControlValue`
+
+### SetControl(CameraControl control, int value)
+
+```python
+def SetControl(self, control: CameraControl, value: int) -> None:
+```
+
+### SetResolution(int width, int height, int frameRate)
+
+```python
+def SetResolution(self, width: int, height: int, frameRate: int) -> None:
+```
+
+Uses a size the webcam has (MJPEG if the webcam has it at that size, else YUYV).
+
+| Parameter | Type | Description |
+|---|---|---|
+| `width` | `int` | The width, one of SupportedFormats'. |
+| `height` | `int` | The height. |
+| `frameRate` | `int` | Frames per second; 0: the webcam's highest for that size. |
+
+### SetResolution(CameraFormat format, int frameRate)
+
+```python
+def SetResolution(self, format: CameraFormat, frameRate: int) -> None:
+```
+
+Uses one of SupportedFormats, as it is (YUYV too).
+
+| Parameter | Type | Description |
+|---|---|---|
+| `format` | `CameraFormat` | One of SupportedFormats. |
+| `frameRate` | `int` | Frames per second; 0: the webcam's highest for that size. |
+
+### StartStreaming()
+
+```python
+def StartStreaming(self) -> None:
+```
+
+### StopStreaming()
+
+```python
+def StopStreaming(self) -> None:
+```
+
+## Events
+
+### Disconnected
+
+```python
+Disconnected  # += / -= handler
+```
+
+The webcam was unplugged
+

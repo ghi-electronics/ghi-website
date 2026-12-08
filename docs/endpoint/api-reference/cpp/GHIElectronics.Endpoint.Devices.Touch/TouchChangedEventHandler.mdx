@@ -7,7 +7,7 @@ sidebar_label: "TouchChangedEventHandler"
 
 **Package:** `GHIElectronics.Endpoint.Devices.Touch`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Touch`
 
-Handler for `Touch.OnChangedEvent`. Called on the touch reader thread (`Touch.InputTouch` uses the kernel evdev reader thread; custom subclasses decide their own).
+Handler for `Touch.OnChangedEvent`. Called on the touch reader thread (`Touch.InputTouch` uses its own reader thread; custom subclasses decide their own).
 
 ```cpp
 using TouchChangedEventHandler = std::function<void(Touch, TouchEventArgs)>;

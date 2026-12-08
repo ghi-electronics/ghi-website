@@ -7,7 +7,7 @@ sidebar_label: "InputTouch"
 
 **Package:** `GHIElectronics.Endpoint.Devices.Touch`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Touch`
 
-Touchscreen backed by a kernel input device at `/dev/input/eventN`. USB HID touchscreens show up this way automatically.
+A USB touchscreen. It is found automatically when it is plugged in.
 
 ```csharp
 public sealed class InputTouch : Touch
@@ -21,7 +21,7 @@ public sealed class InputTouch : Touch
 public InputTouch(string deviceName)
 ```
 
-Opens a specific /dev/input/eventN path.
+Opens the touchscreen that UsbHostController reported.
 
 ## Properties
 
@@ -39,7 +39,7 @@ public bool Connected { get; }
 public string DeviceName { get; }
 ```
 
-The `/dev/input/eventN` path the touchscreen was opened on.
+What the touchscreen was opened with.
 
 **Returns** `string`
 
@@ -87,5 +87,5 @@ public int Width { get; }
 public override void Dispose()
 ```
 
-Closes the kernel input device and stops the reader thread.
+Closes the touchscreen and stops the reader thread.
 
