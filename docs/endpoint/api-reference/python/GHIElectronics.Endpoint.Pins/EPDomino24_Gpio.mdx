@@ -29,7 +29,7 @@ class Gpio: ...
 def GetChipId(pin: int) -> int:
 ```
 
-Linux gpiochip number for the pin, as exposed under `/dev/gpiochipN` and `/sys/class/gpio/gpiochipN`. Delegates to `Gpio.GetChipId` because EP-Domino24 is an EPM815-based board.
+The number of the GPIO controller the pin belongs to.
 
 **Returns** `int`
 

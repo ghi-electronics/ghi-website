@@ -13,13 +13,13 @@ Core of the Endpoint libraries: board pin names and pin setup.
 | Class | Summary |
 |---|---|
 | [CanController](./CanController.mdx) | Chip-neutral entry point for CAN-bus setup. Call once before using the CAN device package: it muxes the TX/RX pins and brings the `canN` network interface up at the chosen bitrate. |
-| [Events](./Events.mdx) | System event hooks used by the device libraries. Placeholder: the kernel log scanner that fed this class is parked; the class stays as the cross-library event sink for future use. |
+| [Events](./Events.mdx) | System event hooks used by the device libraries. Placeholder: the log scanner that fed this class is parked; the class stays as the cross-library event sink for future use. |
 | [I2cController](./I2cController.mdx) | Chip-neutral entry point for I2C setup. Call once before using `I2c.I2cDevice`: it brings up the bus and muxes its pins. Dispatches through `BoardSupport.Current`, which is set by the referenced `Pins.*` package at startup. |
-| [NativeUtils](./NativeUtils.mdx) | Low-level helpers backed by the native `nativeutils.so` library: a CPU wait-for-interrupt and a hardware-assisted JPEG to RGB888 decoder. |
+| [NativeUtils](./NativeUtils.mdx) | Low-level helpers backed by the native `nativeutils.so` library: a CPU wait-for-interrupt. |
 | [PwmController](./PwmController.mdx) | Chip-neutral entry point for PWM setup. Call once before using `Pwm.PwmChannel`: it brings up the PWM channel and muxes its pin. |
 | [SaiController](./SaiController.mdx) | Entry point for SAI (serial audio interface: I2S and TDM) setup. Call once before playing or recording on the SAI: it connects the SAI's pins and makes its sound card appear. Until then the pins are free. |
 | [Script](./Script.mdx) | Runs an external program and collects what it prints. Used internally by the Endpoint libraries where a direct API is not yet available; prefer the direct API where one exists. |
-| [SerialPortController](./SerialPortController.mdx) | Chip-neutral entry point for UART / serial-port setup. Call once before using `System.IO.Ports.SerialPort`: it muxes the TX/RX pins (plus RTS/CTS when flow control is on) and makes `/dev/ttyS*` usable. |
+| [SerialPortController](./SerialPortController.mdx) | Chip-neutral entry point for UART / serial-port setup. Call once before using `System.IO.Ports.SerialPort`: it muxes the TX/RX pins (plus RTS/CTS when flow control is on) and gets the port ready. |
 | [SpiController](./SpiController.mdx) | Chip-neutral entry point for SPI setup. Call once before using `Spi.SpiDevice`: it brings up the bus and muxes its pins. |
 
 ## Enums

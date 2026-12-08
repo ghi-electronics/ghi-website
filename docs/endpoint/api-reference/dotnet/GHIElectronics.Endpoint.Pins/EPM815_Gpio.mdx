@@ -35,7 +35,7 @@ public static class Gpio
 public static int GetChipId(int pin)
 ```
 
-Linux gpiochip number for the pin, as exposed under `/dev/gpiochipN` and `/sys/class/gpio/gpiochipN`. Use with any libgpiod-based code (including the system `gpioset` tool) that wants to drive one of the module's pins without the full `Gpio.Driver` path. On EPM815 each port is its own gpiochip (A..I,Z = 0..9).
+The number of the GPIO controller the pin belongs to. Use with any libgpiod-based code (including the system `gpioset` tool) that wants to drive one of the module's pins without the full `Gpio.Driver` path. On EPM815 each port is its own gpiochip (A..I,Z = 0..9).
 
 **Returns** `int`
 

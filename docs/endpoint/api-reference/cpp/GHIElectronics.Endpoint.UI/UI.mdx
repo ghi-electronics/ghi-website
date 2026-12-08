@@ -27,7 +27,7 @@ class UI {};
 static void Initialize();
 ```
 
-Initialize LVGL and bind it to the on-board parallel-RGB framebuffer (`/dev/fb0`). Call after `DisplayController.Enable()`. Safe to call multiple times (second and later calls are no-ops).
+Initialize LVGL and bind it to the built-in display. Call after `DisplayController.Enable()`. Safe to call multiple times (second and later calls are no-ops).
 
 ### Initialize(int width, int height, PixelFormat format, FlushCallback flush)
 

@@ -7,7 +7,7 @@ sidebar_label: "EPM815.I2c"
 
 **Package:** `GHIElectronics.Endpoint.Pins`<br/>**Namespace:** `GHIElectronics.Endpoint.Pins`
 
-The I2C buses bundled with EPM815. Use with .NET's `System.Device.I2c`. `I2c.Initialize` connects the bus's pins and sets its speed; then use `I2cDevice` as usual. Each constant is the bus number for `I2cConnectionSettings` (`/dev/i2c-N`), fixed by the firmware.
+The I2C buses bundled with EPM815. Use with .NET's `System.Device.I2c`. `I2c.Initialize` connects the bus's pins and sets its speed; then use `I2cDevice` as usual. Each constant is the bus number for `I2cConnectionSettings`, fixed by the firmware.
 
 ```python
 class I2c: ...
@@ -65,7 +65,7 @@ The speed when none is given: 400 kHz (fast mode)
 I2c1: int = 0
 ```
 
-I2C1: PD12 (SCL), PD13 (SDA); /dev/i2c-0
+I2C1: PD12 (SCL), PD13 (SDA)
 
 ### I2c4
 
@@ -73,7 +73,7 @@ I2C1: PD12 (SCL), PD13 (SDA); /dev/i2c-0
 I2c4: int = 2
 ```
 
-I2C4: PB6 (SCL), PF15 (SDA); /dev/i2c-2
+I2C4: PB6 (SCL), PF15 (SDA)
 
 ### I2c5
 
@@ -81,7 +81,7 @@ I2C4: PB6 (SCL), PF15 (SDA); /dev/i2c-2
 I2c5: int = 1
 ```
 
-I2C5: PZ4 (SCL), PZ5 (SDA); /dev/i2c-1
+I2C5: PZ4 (SCL), PZ5 (SDA)
 
 ### I2c6
 
@@ -89,7 +89,7 @@ I2C5: PZ4 (SCL), PZ5 (SDA); /dev/i2c-1
 I2c6: int = 3
 ```
 
-I2C6: PD1 (SCL), PD0 (SDA); /dev/i2c-3
+I2C6: PD1 (SCL), PD0 (SDA)
 
 ### MaxFrequency
 

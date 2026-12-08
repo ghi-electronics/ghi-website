@@ -7,7 +7,7 @@ sidebar_label: "ParallelDisplayController"
 
 **Package:** `GHIElectronics.Endpoint.Devices.Display`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Display`
 
-The built-in display driven by the SoC's parallel RGB LCD controller (DRM "DPI" / parallel-RGB). Opens `/dev/fb0` inside `ParallelDisplayController.Enable`, respects the real framebuffer stride, converts source pixel formats to the panel's bit depth, and blits with `ParallelDisplayController.Flush`.
+The built-in parallel RGB display. `ParallelDisplayController.Enable` turns it on; `ParallelDisplayController.Flush` shows pixels in any of the supported pixel formats.
 
 ```cpp
 class ParallelDisplayController : public DisplayController {};
@@ -55,7 +55,7 @@ int32_t Width() const;
 virtual void Disable() override;
 ```
 
-Closes `/dev/fb0` and turns the parallel-RGB controller off.
+Turns the display off.
 
 ### Dispose()
 
@@ -71,7 +71,7 @@ Calls `ParallelDisplayController.Disable` (best-effort - swallows any exception)
 virtual void Enable() override;
 ```
 
-Programs the parallel-RGB controller from `/config/display.json`, opens `/dev/fb0`, and reads the live stride and bits-per-pixel from `/sys/class/graphics/fb0` (overriding the configured values if the kernel pinned a different format).
+Turns the display on with the settings in `/config/display.json`.
 
 ### Flush(ReadOnlySpan&lt;byte> pixels, PixelFormat format, int x, int y, int width, int height)
 

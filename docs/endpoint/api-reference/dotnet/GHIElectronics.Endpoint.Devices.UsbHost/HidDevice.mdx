@@ -15,7 +15,7 @@ public class HidDevice : BaseDevice
 
 ### Remarks
 
-Open it with the DeviceName of a HID device from `UsbHostController` ("/dev/hidraw0"). A report's first byte is its report ID: 0 for a device that does not number its reports.
+Open it with the DeviceName of a HID device from `UsbHostController`. A report's first byte is its report ID: 0 for a device that does not number its reports.
 
 ## Constructors
 
@@ -25,7 +25,7 @@ Open it with the DeviceName of a HID device from `UsbHostController` ("/dev/hidr
 public HidDevice(string deviceName)
 ```
 
-Opens the HID device that UsbHostController reported ("/dev/hidraw0").
+Opens the HID device that UsbHostController reported.
 
 ## Properties
 

@@ -13,6 +13,22 @@ A camera's frame while streaming: a JPEG.
 class FrameReceivedEventArgs(EventArgs): ...
 ```
 
+## Constructors
+
+### FrameReceivedEventArgs(byte[] jpeg, int width, int height)
+
+```python
+def __init__(self, jpeg: list[int], width: int, height: int):
+```
+
+A frame, as `Camera.FrameReceived` gives it.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `jpeg` | `byte[]` | The frame as a JPEG byte buffer. |
+| `width` | `int` | Frame width in pixels. |
+| `height` | `int` | Frame height in pixels. |
+
 ## Properties
 
 ### Height

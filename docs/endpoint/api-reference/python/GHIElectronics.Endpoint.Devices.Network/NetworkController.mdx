@@ -41,7 +41,7 @@ True if the interface is administratively up.
 IsPresent: bool  # @property
 ```
 
-True if an interface of this type currently exists on the board (built-in PHY detected, or USB adapter plugged in and its driver loaded). WiFi stays false until `NetworkController.Enable` is called at least once (that is what modprobes the Wi-Fi driver).
+True if an interface of this type currently exists on the board (built-in PHY detected, or USB adapter plugged in and its driver loaded). WiFi stays false until `NetworkController.Enable` is called at least once (that is what loads the Wi-Fi driver).
 
 **Returns** `bool`
 
@@ -51,7 +51,7 @@ True if an interface of this type currently exists on the board (built-in PHY de
 Name: str  # @property
 ```
 
-System identifier (eth0, wlan0, ...), or empty string if no interface of this type is currently present. Reads live from the kernel on every access - it reflects the state right now, not the state at `NetworkController.FromType` time.
+System identifier (eth0, wlan0, ...), or empty string if no interface of this type is currently present. Read again on every access - it reflects the state right now, not the state at `NetworkController.FromType` time.
 
 **Returns** `string`
 
@@ -100,7 +100,7 @@ Applies the settings from `/config/network.json` to this interface: brings the l
 def FromType(type: NetworkType) -> NetworkController:
 ```
 
-The controller for the given type. Always returns a valid controller: the controller represents the type (Ethernet, WiFi), not a specific interface. Hardware does not have to be present yet - call `NetworkController.SetInterfaceSettings` to configure, then `NetworkController.Enable`, which modprobes any USB driver needed and brings the matching interface up. Use `NetworkController.IsPresent` to check if the hardware is currently plugged in.
+The controller for the given type. Always returns a valid controller: the controller represents the type (Ethernet, WiFi), not a specific interface. Hardware does not have to be present yet - call `NetworkController.SetInterfaceSettings` to configure, then `NetworkController.Enable`, which loads any USB driver needed and brings the matching interface up. Use `NetworkController.IsPresent` to check if the hardware is currently plugged in.
 
 **Returns** `NetworkController`
 

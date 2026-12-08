@@ -15,7 +15,7 @@ public static class SaiController
 
 ### Remarks
 
-The SAI is a normal Linux sound card, so .NET IoT's `SoundDevice` (`Iot.Device.Media`) plays and records WAV files on it: give it `SaiController.GetPlaybackDeviceName` and `SaiController.GetRecordingDeviceName`. For live audio (a stream of samples, with low latency), use `SaiPlayback` and `SaiRecording` from the `GHIElectronics.Endpoint.Devices.Sai` package. The codec on the SAI is a chip of its own: set it up, and set its volume, with its driver (for example `ES8311Controller` on EPM815). The frame format is set by the firmware (the board's `Sai` class tells it, for example `EPM815.Sai`); the sample rate and channel count are chosen when playback or recording starts.
+The SAI is a standard sound card, so .NET IoT's `SoundDevice` (`Iot.Device.Media`) plays and records WAV files on it: give it `SaiController.GetPlaybackDeviceName` and `SaiController.GetRecordingDeviceName`. For live audio (a stream of samples, with low latency), use `SaiPlayback` and `SaiRecording` from the `GHIElectronics.Endpoint.Devices.Sai` package. The codec on the SAI is a chip of its own: set it up, and set its volume, with its driver (for example `ES8311Controller` on EPM815). The frame format is set by the firmware (the board's `Sai` class tells it, for example `EPM815.Sai`); the sample rate and channel count are chosen when playback or recording starts.
 
 ## Methods
 

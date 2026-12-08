@@ -21,7 +21,7 @@ public static class SpiController
 public static void Initialize(int bus, int bufferSize)
 ```
 
-Connects the bus's SCK/MISO/MOSI pins. On EPM815, also sizes the kernel transfer buffer; on boards whose chip uses a fixed DMA buffer, `bufferSize` is accepted for signature parity and otherwise ignored.
+Connects the bus's SCK/MISO/MOSI pins. On EPM815, also sizes the transfer buffer; on boards whose chip uses a fixed DMA buffer, `bufferSize` is accepted for signature parity and otherwise ignored.
 
 ### UnInitialize(int bus)
 
