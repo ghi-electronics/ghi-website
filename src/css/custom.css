@@ -138,6 +138,48 @@
   opacity: 1;
 }
 
+.footer-iso-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  color: #fff !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.footer-iso-badge:hover {
+  border-color: var(--ghi-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer-iso-badge svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  fill: var(--ghi-accent);
+}
+
+.footer-iso-badge span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.footer-iso-badge strong {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.footer-iso-badge small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
 /* ---- Shared marketing-page primitives ---- */
 
 .btn-primary {
@@ -211,6 +253,59 @@
   margin-top: 0.6rem;
   color: var(--ifm-color-emphasis-700);
   font-size: 0.95rem;
+}
+
+a.stat {
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: background 0.18s ease;
+}
+
+a.stat:hover {
+  background: rgba(var(--ghi-primary-rgb), 0.08);
+}
+
+/* Five-tile stats rows: one row on wide screens, centered 3 + 2 (or 2 + 2 + 1)
+ * when narrower, so the fifth tile never sits alone on the left. */
+.stats--five {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stats--five .stat {
+  flex: 0 1 calc((100% - 2rem) / 3);
+  min-width: 0;
+}
+
+.stats--five .stat__value {
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) {
+  .stats--five .stat {
+    flex: 1 1 0;
+  }
+
+  .stats--five .stat__value {
+    font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  }
+}
+
+@media (max-width: 1099px) {
+  .stats--five .stat__value {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .stats--five .stat {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+
+  .stats--five .stat__value {
+    font-size: 1.5rem;
+  }
 }
 
 .mission {
@@ -666,6 +761,51 @@
 
 .prop65-warning p:last-child {
   margin-bottom: 0;
+}
+
+/* policies page — ISO 9001 certificate block */
+.quality-cert {
+  margin: 1.5rem 0 2rem;
+  padding: 1.4rem 1.5rem;
+  background: rgba(var(--ghi-primary-rgb), 0.06);
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 8px;
+}
+
+.quality-cert__details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.quality-cert__details dt {
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.quality-cert__details dd {
+  margin: 0;
+}
+
+.quality-cert .btn-primary {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .quality-cert__details {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .quality-cert__details dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.quality-policy {
+  padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--ifm-color-emphasis-300);
 }
 
 .buy-callout {
