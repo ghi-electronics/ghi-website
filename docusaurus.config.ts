@@ -44,6 +44,9 @@ const socialIconsHtml = `<div class="footer-social-icons">${socialLinks
   )
   .join('')}</div><a class="footer-newsletter-link" href="/newsletter/">Subscribe to newsletter →</a>`;
 
+// Site-wide certification mark; links to the certificate details on the Policies page.
+const isoBadgeHtml = `<a class="footer-iso-badge" href="/policies/#quality" aria-label="ISO 9001:2015 certified quality management system. View certificate."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg><span><strong>ISO 9001:2015</strong><small>Certified QMS</small></span></a>`;
+
 const config: Config = {
   title: 'GHI Electronics',
   tagline: 'Embedded systems for makers and engineers',
@@ -294,6 +297,7 @@ const config: Config = {
           title: 'Connect',
           items: [
             {html: socialIconsHtml},
+            {html: isoBadgeHtml},
           ],
         },
       ],

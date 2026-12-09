@@ -87,6 +87,7 @@ Common searches that should land here: *running C# on a microcontroller*, *.NET 
 - [GHI Electronics](https://www.ghielectronics.com/company/): The company behind TinyCLR and SITCore. Two decades of embedded products, designed and manufactured in the USA.
 - [Engineering services](https://www.ghielectronics.com/engineering/): Hardware, firmware, and bring-up help. Free hardware and firmware design review on SITCore-based products.
 - [Manufacturing](https://www.ghielectronics.com/manufacturing/): USA-based SMT and through-hole assembly. From prototype to mid-volume production.
+- [Quality & compliance](https://www.ghielectronics.com/policies/#quality): ISO 9001:2015-certified quality management system (IAPMO SCB certificate no. 1121483, covering design, production, and assembly of electronic circuits and software development). RoHS, REACH, CE, UKCA, TSCA, and conflict-minerals declarations.
 - [Showcase](https://www.ghielectronics.com/showcase/): Real products shipped with TinyCLR — kiosks, fleet diagnostics, machine monitoring, industrial automation.
 
 ## Also from GHI Electronics
