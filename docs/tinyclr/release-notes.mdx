@@ -4,6 +4,19 @@ title: Release Notes
 
 ![TinyCLR Logo](/img/docs/tinyclr-logo.png)
 
+## 3.0.4.3000 (2026-12-10) RTW
+
+Patch release for firmware and `GHIElectronics.TinyCLR.Devices.UsbHost`. All other components keep their current versions.
+
+### Firmware
+
+- USB host: raw device transfers report the correct OUT byte count, and data after a timed-out IN transfer is no longer lost.
+- USB host: `Disable()` now fully stops the USB host, which can be enabled again later.
+
+### Libraries
+
+- `GHIElectronics.TinyCLR.Devices.UsbHost`: disconnecting a device that the application already disposed is now handled cleanly.
+
 ## 3.0.4.2000 (2026-12-08) RTW
 
 Patch release for firmware and `GHIElectronics.TinyCLR.Cryptography`. All other components stay at 3.0.4.1000.
