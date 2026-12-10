@@ -9,10 +9,10 @@
         "vid": "0x1B9F",
         "pid": "0x5010"
       },
-      "version": "3.0.4.2000",
-      "date": "2026-12-08",
-      "url": "/bin/fw/sitcore-sc20-firmware-v3.0.4.2000.ghi",
-      "md5": "6CEB214819BB58B0A47C25E93E305A5A"
+      "version": "3.0.4.3000",
+      "date": "2026-12-10",
+      "url": "/bin/fw/sitcore-sc20-firmware-v3.0.4.3000.ghi",
+      "md5": "792F586FF748C9D6E943B0A24BF3868A"
     },
     {
       "id": "sc13",
