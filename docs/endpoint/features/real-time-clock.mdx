@@ -59,11 +59,13 @@ auto rtcTime = rtc.DateTime();
 
 ## VBAT
 
-VBAT mode can be set in "charger mode" where it can charge an attached supercap.
+VBAT can charge a supercapacitor or a rechargeable battery connected to it, so the RTC keeps running while the board's power is disconnected. A board with a supercapacitor on VBAT, such as the EP-Domino24, needs charging turned on with `SetChargeMode`; otherwise the supercapacitor empties and the RTC loses its time.
 
-:::info
-Make sure the RTC battery charge mode is correctly set. Charging a lithium coin cell may cause damage to the cell and could cause it to leak.
+:::danger
+Turn charging on only with a supercapacitor or a rechargeable battery. Charging a battery that is not rechargeable, such as a CR2032 coin cell, can make it leak, overheat or explode. Leave charging off for such a battery: the board starts with charging off.
 :::
+
+Charging is off again after the board's power is cut, so call `SetChargeMode` each time your program starts.
 
 <Tabs groupId="lang">
 <TabItem value="dotnet" label=".NET" default>

@@ -5,57 +5,210 @@ title: "Power Management"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-There are multiple ways to put a system in different power modes to save on power consumption.
+Endpoint has two low-power modes: **Sleep**, which pauses the board and then goes on where it left off, and **Shutdown**, which powers the board off until a wakeup pin or the RTC starts it again. The API is the same as [TinyCLR OS](/docs/tinyclr/feature/power-management), in .NET, Python and C/C++.
 
-Endpoint currently only support complete shutdown.
-
-Both [Real Time Clock](real-time-clock.mdx) and one of the wakeup pins can be used to wakeup the system from shutdown.
+Packages: **`GHIElectronics.Endpoint.Native`** for `Power`, plus **`GHIElectronics.Endpoint.Pins`** for the board's pins, and in Python **`GHIElectronics.Endpoint.Devices.Gpio`** when a pin wakes the board from Sleep.
 
 :::note
-Power shutdown and wake-up is currently exposed only through the .NET
-`GHIElectronics.Endpoint.Native.Power` API. A Python / C++ equivalent is
-planned; for now, use .NET from any of the three language workflows (or
-drive it from a short C# helper).
+The board's USB connection to the PC stops while the board sleeps or is off, and a debugging session stops with it. Start a low-power program with Ctrl+F5: it runs without the debugger and is set to start at boot, so it also runs again after Shutdown wakes the board. The program keeps running while the USB connection is down; only its output to the PC is lost.
 :::
+
+:::note
+To wake the board with the RTC, the program sets up the [Real Time Clock](real-time-clock.mdx) first: it sets the time with `RtcController` when `RtcController.IsValid` is false. Once set, the RTC keeps counting, also while the board sleeps or is off, so the program does not set it again. With the time not set, `Sleep` and `Shutdown` with a wakeup time throw an `InvalidOperationException`.
+:::
+
+## Sleep
+
+Sleep stops the processor and most of the board, keeping everything in memory. The board wakes when a watched GPIO pin changes or when the RTC reaches the wakeup time, and `Power.Sleep` returns: the program goes on from where it was.
+
+A pin wakes the board when the program watches it for an edge, with a callback (`RegisterCallbackForPinValueChangedEvent`) or `WaitForEvent`. Any GPIO pin can do this.
 
 <Tabs groupId="lang">
 <TabItem value="dotnet" label=".NET" default>
 
 ```csharp
+using System.Device.Gpio;
 using GHIElectronics.Endpoint.Native;
-using GHIElectronics.Endpoint.Devices.Rtc;
+using GHIElectronics.Endpoint.Pins;
 
-var rtc = new RtcController();
-var dt = DateTime.Now;
-rtc.Now = dt;
-Console.WriteLine("rtc = " + rtc.Now);
-Console.WriteLine("system = " + DateTime.Now);
-Power.EnableWakeup(DateTime.Now.AddSeconds(30), WakeupPin.PA0);
-Console.WriteLine("Wakeup = " + DateTime.Now.AddSeconds(30).ToString());
-Power.Shutdown();
+using var gpio = new GpioController(new EPDomino24.Gpio.Driver());
+
+// A pin with a callback wakes the board from Sleep
+gpio.OpenPin(EPDomino24.ButtonF1, PinMode.InputPullUp);
+gpio.RegisterCallbackForPinValueChangedEvent(EPDomino24.ButtonF1, PinEventTypes.Falling,
+    (sender, e) => Console.WriteLine("F1 pressed"));
+
+Power.Sleep();                               // until F1 is pressed
+Power.Sleep(DateTime.Now.AddSeconds(90));    // until F1 is pressed, or 90 seconds
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python
-# Power.Shutdown / Power.EnableWakeup are not yet exposed in the Python
-# GHIElectronics.Endpoint.Core package. Use the .NET API, or invoke a
-# short C# helper from Python until the Python binding ships.
+from datetime import datetime, timedelta
+from GHIElectronics.Endpoint.Pins import EPDomino24
+from GHIElectronics.Endpoint.Devices.Gpio import GpioController, PinEventTypes, PinMode
+from GHIElectronics.Endpoint.Native import Power
+
+gpio = GpioController()
+
+# A pin with a callback wakes the board from Sleep
+gpio.OpenPin(EPDomino24.ButtonF1, PinMode.InputPullUp)
+gpio.RegisterCallbackForPinValueChangedEvent(EPDomino24.ButtonF1, PinEventTypes.Falling,
+                                             lambda sender, e: print("F1 pressed"))
+
+Power.Sleep()                                        # until F1 is pressed
+Power.Sleep(datetime.now() + timedelta(seconds=90))  # until F1 is pressed, or 90 seconds
 ```
 
 </TabItem>
 <TabItem value="cpp" label="C/C++">
 
 ```cpp
-// Power::Shutdown / Power::EnableWakeup are not yet exposed in the C++
-// endpoint headers. Use the .NET API, or invoke a short C# helper from
-// C++ until the C++ binding ships.
+#include <chrono>
+#include <cstdio>
+#include <endpoint.h>
+
+using namespace GHIElectronics::Endpoint::Core;
+using namespace GHIElectronics::Endpoint::Devices::Gpio;
+using namespace GHIElectronics::Endpoint::Native;
+using namespace std::chrono;
+
+int main() {
+    GpioController gpio;
+
+    // A pin with a callback wakes the board from Sleep
+    gpio.OpenPin(EPDomino24::ButtonF1, PinMode::InputPullUp);
+    gpio.RegisterCallbackForPinValueChangedEvent(EPDomino24::ButtonF1, PinEventTypes::Falling,
+        [](GpioController&, const PinValueChangedEventArgs&) { std::printf("F1 pressed\n"); });
+
+    Power::Sleep();                                    // until F1 is pressed
+    Power::Sleep(system_clock::now() + seconds(90));   // until F1 is pressed, or 90 seconds
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Shutdown
+
+Shutdown is the deepest power state. The board is off, and it starts again when:
+
+- one of the selected wakeup pins changes,
+- the RTC reaches the wakeup time,
+- the RESET button is pressed, or
+- power is connected again.
+
+:::warning
+Waking from Shutdown **always starts the board again from the beginning**, as after power on. The program does not go on where it left off: it runs again only if it is set to start at boot. Save what you need in a file first.
+:::
+
+Only the chip's wakeup pins can wake the board from Shutdown. OR them together to let any of them wake it:
+
+| Board | Wakeup pins |
+|---|---|
+| EPM815 | `EPM815.WakeupPin.PA0`, `PA2`, `PC13`, `PI8`, `PI11`, `PC1` |
+| EP-Domino24 | `EPDomino24.WakeupPin.PA0` (40-pin header and mikroBUS 2) |
+
+`Power.WakeupEdge` chooses the edge for all the selected pins. With `WakeupEdge.Falling` (the default) the pin gets a pull-up and wakes the board when it is connected to GND. With `WakeupEdge.Rising` it gets a pull-down and wakes the board when it is connected to 3.3 V.
+
+The wakeup time can be up to a month ahead. Pass `DateTime.MaxValue` (`datetime.max` in Python, `TimePoint::max()` in C++) for pins only, or `0` as the pins for the RTC only. With neither, `Shutdown` throws an `ArgumentException`.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using GHIElectronics.Endpoint.Native;
+using GHIElectronics.Endpoint.Pins;
+
+Power.WakeupEdge = WakeupEdge.Falling;
+
+// Until PA0 is connected to GND, or 10 minutes, whichever comes first
+Power.Shutdown(EPDomino24.WakeupPin.PA0, DateTime.Now.AddMinutes(10));
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from datetime import datetime, timedelta
+from GHIElectronics.Endpoint.Pins import EPDomino24
+from GHIElectronics.Endpoint.Native import Power, WakeupEdge
+
+Power.WakeupEdge = WakeupEdge.Falling
+
+# Until PA0 is connected to GND, or 10 minutes, whichever comes first
+Power.Shutdown(EPDomino24.WakeupPin.PA0, datetime.now() + timedelta(minutes=10))
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <chrono>
+#include <endpoint.h>
+
+using namespace GHIElectronics::Endpoint::Core;
+using namespace GHIElectronics::Endpoint::Native;
+using namespace std::chrono;
+
+int main() {
+    Power::WakeupEdge = WakeupEdge::Falling;
+
+    // Until PA0 is connected to GND, or 10 minutes, whichever comes first
+    Power::Shutdown(EPDomino24::WakeupPin::PA0, system_clock::now() + minutes(10));
+}
 ```
 
 </TabItem>
 </Tabs>
 
 :::tip
-Shutdown is brings the system down completely. Any unsaved files will be lost.
+Shutdown stops every program and finishes writing files before the board powers off. To keep the [Real Time Clock](real-time-clock.mdx) running while the board's power is also disconnected, charge its backup supercapacitor with `RtcController.SetChargeMode` each time your program starts (charging is off again after the power is cut). Turn charging on only for a supercapacitor or a rechargeable battery, never for a battery that is not rechargeable: see [VBAT](real-time-clock.mdx#vbat).
 :::
+
+## Software reset
+
+`Power.Reset()` restarts the board. The program runs again if it is set to start at boot.
+
+## Identifying the previous reset cause
+
+`Power.GetResetSource()` tells why the board started this time: `PowerOn`, `ResetPin` (the RESET button), `SystemReset` (a software restart), `WatchdogReset`, `BrownoutReset`, or after Shutdown `LowPowerRtc` and `LowPowerWakeupPin`.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+if (Power.GetResetSource() == ResetSource.LowPowerRtc) {
+    // woken by the RTC: take a measurement and shut down again
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from GHIElectronics.Endpoint.Native import Power, ResetSource
+
+if Power.GetResetSource() == ResetSource.LowPowerRtc:
+    pass  # woken by the RTC: take a measurement and shut down again
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+if (Power::GetResetSource() == ResetSource::LowPowerRtc) {
+    // woken by the RTC: take a measurement and shut down again
+}
+```
+
+</TabItem>
+</Tabs>
+
+## API reference
+
+| Namespace | Description |
+|---|---|
+| [GHIElectronics.Endpoint.Native](/docs/endpoint/api-reference/dotnet/GHIElectronics.Endpoint.Native/) | Sleep, Shutdown, Reset and the reset cause |
