@@ -6,13 +6,16 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 Endpoint takes pictures and streams video through the
-`GHIElectronics.Endpoint.Devices.Camera` package. Pictures and video frames
-always come as JPEG, ready to save, send over the network or show on a
-display. The classes are the same in .NET, Python and C/C++:
+`GHIElectronics.Endpoint.Devices.Camera` package. The classes are the same in
+.NET, Python and C/C++:
 
 - `Camera` is what every camera does: picture sizes, taking a picture,
-  streaming, and controls such as brightness.
+  streaming, and controls such as brightness. Its pictures and video frames
+  come as JPEG, ready to save, send over the network or show on a display.
 - `Webcam` is a USB webcam. It is a `Camera`.
+- `DcmiController` is the DCMI, the parallel camera interface of the EPM815,
+  for camera modules such as the OV9655. Its pictures come as the camera sends
+  them (for example RGB565, ready for the display) or as JPEG.
 
 ## Webcam
 
@@ -370,11 +373,288 @@ int main() {
 
 ## DCMI camera
 
-:::info[Coming soon]
-Camera modules on the camera port of the processor (DCMI), such as the OV9655,
-are coming. They will be a `Camera` too, so programs written for `Camera` will
-work with them as they are.
-:::
+Camera modules with a parallel output, such as the OV9655, connect to the
+DCMI (Digital Camera Memory Interface) of the EPM815, on a carrier board that
+brings out its pins. The DCMI takes the pictures; the camera itself is set up
+over I2C by its own driver from the Endpoint drivers, as on TinyCLR OS. The
+firmware names no camera, so any parallel camera works: a camera that has no
+driver yet only needs one, not a new firmware.
+
+### How it works
+
+1. `DcmiController` connects the DCMI's pins. Until then they are free for
+   other uses, and disposing it gives them back.
+2. The camera's driver (for example `OV9655Controller`) tells the DCMI how the
+   camera's wires behave (`SetActiveSettings`), starts the camera's clock from
+   the board if the camera has none (`Enable`), powers the camera up, sets it
+   up over I2C, and tells the DCMI what the camera sends (`SetFormat`).
+3. `Capture` takes the next whole picture. `StartStreaming` gives every
+   picture to `FrameReceived`, until `StopStreaming`.
+4. `Output` chooses the pictures as the camera sends them (`DcmiOutput.Raw`,
+   the default and the fastest) or as JPEG (`DcmiOutput.Jpeg`).
+
+### Example: live video on the display, and photos
+
+This is the OV9655 on an EPM815 carrier: the camera's I2C is I2C6, its reset
+PA5 and its power-down PC13. The camera sends RGB565, which is what the
+display shows, so its pictures go to the screen as they are: the middle of the
+picture that fits on the display. Pressing F1 (PH2) saves a photo as JPEG.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+Packages: `GHIElectronics.Endpoint.Pins`, `GHIElectronics.Endpoint.Devices.Camera`,
+`GHIElectronics.Endpoint.Devices.Display` and
+`GHIElectronics.Endpoint.Drivers.Omnivision.OV9655`.
+
+```csharp
+using System.Device.Gpio;
+using System.Drawing.Imaging;
+using GHIElectronics.Endpoint.Core;
+using GHIElectronics.Endpoint.Devices.Camera;
+using GHIElectronics.Endpoint.Devices.Display;
+using GHIElectronics.Endpoint.Drivers.Omnivision.OV9655;
+using GHIElectronics.Endpoint.Pins;
+
+I2cController.Initialize(EPM815.I2c.I2c6);
+using var gpio = new GpioController(new EPM815.Gpio.Driver());
+
+using var dcmi = new DcmiController(EPM815.Dcmi.Dcmi1);
+using var camera = new OV9655Controller(dcmi, EPM815.I2c.I2c6, gpio,
+    resetPin: EPM815.Gpio.Pin.PA5, powerDownPin: EPM815.Gpio.Pin.PC13);
+
+using var display = DisplayController.GetDefault()
+    ?? throw new InvalidOperationException("No display is set up for this board");
+display.Enable();
+
+// The part of the picture that fits on the display, in the middle of both
+var width = Math.Min(dcmi.Width, display.Width);
+var height = Math.Min(dcmi.Height, display.Height);
+var fromX = (dcmi.Width - width) / 2;
+var fromY = (dcmi.Height - height) / 2;
+var shown = new byte[width * height * 2];
+
+dcmi.FrameReceived += (sender, e) => {
+    for (var row = 0; row < height; row++) {
+        Array.Copy(e.Data, ((fromY + row) * e.Width + fromX) * 2, shown, row * width * 2, width * 2);
+    }
+    display.Flush(shown, PixelFormat.Format16bppRgb565,
+        (display.Width - width) / 2, (display.Height - height) / 2, width, height);
+};
+dcmi.StartStreaming();
+
+// F1 saves a photo
+using var pressed = new SemaphoreSlim(0);
+gpio.OpenPin(EPM815.Gpio.Pin.PH2, PinMode.InputPullUp);
+gpio.RegisterCallbackForPinValueChangedEvent(EPM815.Gpio.Pin.PH2, PinEventTypes.Falling, (s, e) => pressed.Release());
+for (var photo = 1; ; photo++) {
+    pressed.Wait();
+    dcmi.StopStreaming();
+    dcmi.Output = DcmiOutput.Jpeg;
+    dcmi.Capture($"/data/photo{photo}.jpg");
+    dcmi.Output = DcmiOutput.Raw;
+    dcmi.StartStreaming();
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+Packages: `GHIElectronics.Endpoint.Pins`, `GHIElectronics.Endpoint.Devices.Camera`,
+`GHIElectronics.Endpoint.Devices.Display`, `GHIElectronics.Endpoint.Devices.Gpio`,
+`GHIElectronics.Endpoint.Devices.I2c` and
+`GHIElectronics.Endpoint.Drivers.Omnivision.OV9655`.
+
+```python
+import threading
+
+from GHIElectronics.Endpoint.Core import I2cController
+from GHIElectronics.Endpoint.Pins import EPM815
+from GHIElectronics.Endpoint.Devices.Gpio import GpioController, PinEventTypes, PinMode
+from GHIElectronics.Endpoint.Devices.Camera import DcmiController, DcmiOutput
+from GHIElectronics.Endpoint.Devices.Display import DisplayController, PixelFormat
+from GHIElectronics.Endpoint.Drivers.Omnivision.OV9655 import OV9655Controller
+
+I2cController.Initialize(EPM815.I2c.I2c6)
+gpio = GpioController()
+
+dcmi = DcmiController(EPM815.Dcmi.Dcmi1)
+camera = OV9655Controller(dcmi, EPM815.I2c.I2c6, gpio,
+                          resetPin=EPM815.Gpio.Pin.PA5, powerDownPin=EPM815.Gpio.Pin.PC13)
+
+display = DisplayController.GetDefault()
+display.Enable()
+
+# The part of the picture that fits on the display, in the middle of both
+width = min(dcmi.Width, display.Width)
+height = min(dcmi.Height, display.Height)
+from_x, from_y = (dcmi.Width - width) // 2, (dcmi.Height - height) // 2
+shown = bytearray(width * height * 2)
+
+
+def show(sender, e):
+    for row in range(height):
+        start = ((from_y + row) * e.Width + from_x) * 2
+        shown[row * width * 2:(row + 1) * width * 2] = e.Data[start:start + width * 2]
+    display.Flush(shown, PixelFormat.Format16bppRgb565,
+                  (display.Width - width) // 2, (display.Height - height) // 2, width, height)
+
+
+dcmi.FrameReceived += show
+dcmi.StartStreaming()
+
+# F1 saves a photo
+pressed = threading.Semaphore(0)
+gpio.OpenPin(EPM815.Gpio.Pin.PH2, PinMode.InputPullUp)
+gpio.RegisterCallbackForPinValueChangedEvent(EPM815.Gpio.Pin.PH2, PinEventTypes.Falling,
+                                             lambda sender, e: pressed.release())
+photo = 0
+while True:
+    pressed.acquire()
+    photo += 1
+    dcmi.StopStreaming()
+    dcmi.Output = DcmiOutput.Jpeg
+    dcmi.Capture(f"/data/photo{photo}.jpg")
+    dcmi.Output = DcmiOutput.Raw
+    dcmi.StartStreaming()
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+Put the driver's header, `Ov9655.h` from the Endpoint drivers, next to `main.cpp`.
+
+```cpp
+#include <algorithm>
+#include <condition_variable>
+#include <cstring>
+#include <mutex>
+#include <string>
+#include <vector>
+#include <endpoint.h>
+#include "Ov9655.h"
+
+using namespace GHIElectronics::Endpoint;
+using namespace GHIElectronics::Endpoint::Devices::Camera;
+using namespace GHIElectronics::Endpoint::Devices::Display;
+using namespace GHIElectronics::Endpoint::Devices::Gpio;
+using namespace GHIElectronics::Endpoint::Drivers::Omnivision::OV9655;
+
+int main() {
+    Core::I2cController::Initialize(Core::EPM815::I2c::I2c6);
+    GpioController gpio;
+
+    DcmiController dcmi(Core::EPM815::Dcmi::Dcmi1);
+    OV9655Controller camera(dcmi, Core::EPM815::I2c::I2c6, &gpio, Core::EPM815::Gpio::Pin::PA5,
+                            Core::EPM815::Gpio::Pin::PC13);
+
+    auto display = DisplayController::GetDefault();
+    display->Enable();
+
+    // The part of the picture that fits on the display, in the middle of both
+    int width = std::min(dcmi.Width(), display->Width());
+    int height = std::min(dcmi.Height(), display->Height());
+    int fromX = (dcmi.Width() - width) / 2, fromY = (dcmi.Height() - height) / 2;
+    std::vector<uint8_t> shown(static_cast<size_t>(width) * height * 2);
+
+    dcmi.FrameReceived += [&](DcmiController&, const DcmiFrameReceivedEventArgs& e) {
+        for (int row = 0; row < height; row++) {
+            std::memcpy(&shown[static_cast<size_t>(row) * width * 2],
+                        e.Data().data() + (static_cast<size_t>(fromY + row) * e.Width() + fromX) * 2,
+                        static_cast<size_t>(width) * 2);
+        }
+        display->Flush(shown.data(), shown.size(), PixelFormat::Format16bppRgb565,
+                       (display->Width() - width) / 2, (display->Height() - height) / 2, width, height);
+    };
+    dcmi.StartStreaming();
+
+    // F1 saves a photo
+    std::mutex lock;
+    std::condition_variable wake;
+    int presses = 0;
+    gpio.OpenPin(Core::EPM815::Gpio::Pin::PH2, PinMode::InputPullUp);
+    gpio.RegisterCallbackForPinValueChangedEvent(Core::EPM815::Gpio::Pin::PH2, PinEventTypes::Falling,
+                                                 [&](GpioController&, const PinValueChangedEventArgs&) {
+                                                     std::lock_guard<std::mutex> guard(lock);
+                                                     presses++;
+                                                     wake.notify_one();
+                                                 });
+    for (int photo = 1;; photo++) {
+        {
+            std::unique_lock<std::mutex> guard(lock);
+            wake.wait(guard, [&] { return presses > 0; });
+            presses = 0;
+        }
+        dcmi.StopStreaming();
+        dcmi.Output(DcmiOutput::Jpeg);
+        dcmi.Capture("/data/photo" + std::to_string(photo) + ".jpg");
+        dcmi.Output(DcmiOutput::Raw);
+        dcmi.StartStreaming();
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+### The camera's settings
+
+A camera driver sets these itself. They matter when you write a driver for
+another camera; the values come from the camera's datasheet. The names are
+TinyCLR's.
+
+Setting | What it tells the DCMI
+--- | ---
+`PixelClockPolarity` | The edge of the pixel clock the data is taken on: `true` rising, `false` falling.
+`HorizontalSyncPolarity` | The level of the line sync (HSYNC) that means "between lines".
+`VerticalSyncPolarity` | The level of the frame sync (VSYNC) that means "between frames".
+`SynchronizationMode` | `Hardware`: the camera has HSYNC and VSYNC wires. `Embedded`: sync codes in the data (ITU-R BT.656), 8 bits only.
+`ExtendedDataMode` | How many data wires carry each sample: 8, 10, 12 or 14 bits.
+`SourceClock` | The clock the board gives the camera, in Hz. `0`: the camera has its own oscillator.
+
+### Writing a driver for another camera
+
+A driver for another parallel camera does what `OV9655Controller` does, in
+this order:
+
+1. `SetActiveSettings` with the camera's settings, then `Enable`. Most
+   cameras do not answer on I2C until their clock runs.
+2. The camera's power-down pin off, then a reset pulse, if the camera has
+   these pins.
+3. The camera's registers over I2C. Most camera chips use SCCB: write the
+   register number, then read in a separate transfer (no repeated start).
+4. `SetFormat(width, height, pixelFormat)` with what the camera now sends.
+5. On dispose: the camera's power-down on, then `Disable`.
+
+What the camera does itself, such as its frame rate, mirroring or exposure,
+belongs to its driver: `OV9655Controller.FrameRate` sets the frame rate with
+the camera's own clock divider.
+
+### Good to know
+
+- **Pins:** the DCMI uses PA4 (HSYNC), PG9 (VSYNC), PA6 (PIXCLK) and PH9,
+  PH10, PG10, PH12, PE4, PI4, PE5, PB9 (D0 to D7). They are free until
+  `DcmiController` is created. A pin does one thing at a time: PA4 is either
+  the DCMI's HSYNC or an analog input, until the other one gives it back.
+- **The camera clock:** PA13 gives the camera its clock from the board, only
+  while the DCMI is enabled with a `SourceClock`. A camera with its own
+  oscillator leaves PA13 free. When a program ends, even if it is stopped,
+  the camera clock stops too.
+- **Raw or JPEG:** raw pictures cost nothing to make. JPEG is made on the
+  board from RGB565, YUYV or UYVY pictures, which takes time: a VGA stream
+  goes from 20 to about 11 pictures a second. A camera that sends JPEG itself
+  is passed on as it is.
+- **Speed:** the first picture comes after about 0.1 s; while pictures are
+  taken the DCMI keeps running (for 3 s after the last one), so the next
+  ones come at once.
+- **Events:** `FrameReceived` comes on the DCMI's own thread. A slow handler
+  gets the newest picture next and the ones in between are skipped. In .NET,
+  `e.Data` is reused for the next picture: copy what you keep.
+- **Picture size:** the DCMI keeps 3 pictures in memory that the board sets
+  aside for the camera and the display (16 MB in all), so a raw picture can be
+  up to about 4 MB.
+- **Boards:** the DCMI is on the EPM815. On other boards `DcmiController`
+  throws: the camera port of the EPN256 and EPN128 is not done yet.
 
 ## API reference
 
