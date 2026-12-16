@@ -1,0 +1,74 @@
+---
+title: "Production"
+---
+
+On a production line, every board gets the same steps in the same order.
+The `factory.ps1` script in the
+[endpoint-samples](https://github.com/ghi-electronics/endpoint-samples/tree/main/factory)
+repository does them with no clicks, board after board, and keeps a log.
+It uses `endpoint-cli`, the same commands Endpoint Config uses. Copy it
+and adapt it to your line.
+
+For one board at your desk, Endpoint Config is simpler: see
+[Application Protection](application-protection.mdx).
+
+## What it does for each board
+
+1. Reads the board's serial number and firmware version. With
+   `-Firmware`, it installs that firmware first when the board's is older.
+2. Burns your project key. It skips this when the board already holds the
+   key, and stops when the board holds a different one.
+3. Installs your application package and waits until the board keeps it.
+   A board that already has this version is left as it is.
+4. With `-LockBoot`, locks the boot sources.
+5. Protects the application.
+6. Writes one line to the log.
+
+Any problem stops that board: the log says why, and the line goes on to the
+next board.
+
+## Use it
+
+You need, on the production PC:
+
+- Endpoint Config (for `endpoint-cli`)
+- your project key, `MyApp.key`
+- your application package, made with that key (see
+  [In-Field Update](in-field-update.mdx)); it makes each board start the
+  application at every power-on
+
+```
+.\factory.ps1 -Key MyApp.key -Package MyApp-1.0.0.epu -LockBoot emmc
+```
+
+Then plug in a board, wait for `done`, unplug it, and plug in the next.
+Press Ctrl+C to stop.
+
+| Option | Meaning |
+| --- | --- |
+| `-Key` | The project key file |
+| `-Package` | The application package, made with the same key |
+| `-Firmware` | Optional: a firmware package from GHI Electronics, installed first when the board runs an older firmware |
+| `-LockBoot` | Optional: `emmc` or `emmc,sd`, the boot sources to keep (see [Protection Details](protection-details.mdx)) |
+| `-NoProtect` | Do everything but protect the application, for a trial run |
+| `-Log` | The log file (default `factory-log.csv`) |
+
+Try it first with `-NoProtect` on one board.
+
+## The log
+
+One line per board, for example:
+
+```
+date,serial,firmware,application,key,boot,protected,result
+2026-12-15 09:46:27,002A00233332511439353238,0.5.8.0,"MyApp-1.0.0.epu",ec4916dd28fc4c10,"emmc only",True,"done"
+```
+
+It records which project key (by its fingerprint) and which application
+went into which board, so you can trace any product later.
+
+:::warning
+The production PC holds your project key. Treat it like the key file
+itself: a PC only the production line uses, not shared and not on a public
+network.
+:::

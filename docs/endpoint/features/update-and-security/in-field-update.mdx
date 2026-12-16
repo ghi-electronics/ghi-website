@@ -1,0 +1,189 @@
+---
+title: "In-Field Update"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+An update package (`.epu` file) carries a new version of your
+application, a new firmware from GHI Electronics, or both. You can install
+it from your PC over USB, or your application can install it by itself
+from any source: a download, a USB drive, an SD card.
+
+Updates are safe by design:
+
+- The board reads and checks the whole package before it changes
+  anything. A damaged or wrong package is refused and the board keeps
+  running as before.
+- After installing, the board restarts into the new version. If the new
+  version does not keep running for 30 seconds (and your application, when
+  it starts at boot), the board goes back to the previous version by
+  itself.
+- Files your application wrote in its own folder (settings, logs, the
+  `saved` folder) are kept from one version to the next.
+
+## Create an update file
+
+Endpoint Config: **Update > Create update file...**
+
+| Group and field | What to enter |
+| --- | --- |
+| **Application**: Project folder | Your project's folder, built for release (see [Application Protection](application-protection.mdx), step 2). Endpoint Config shows what it packs |
+| Name | Your application's name, filled in from the project. The board installs it under this name |
+| Version | Such as `1.2.0`. A board accepts only a version higher than the one it has |
+| Device | The board type |
+| **Protection**: Project key | Your [project key](project-key.mdx). Needed for boards that hold one |
+| Encrypt files | Checked: click **Add...** to choose files to pack encrypted (needs the project key). Uncheck to encrypt nothing |
+| **Firmware**: Include firmware | Check it to install a firmware package from GHI Electronics together with the application, then choose it in **Firmware path** |
+| **Output**: Save as | Where to save the package |
+
+```
+endpoint-cli pack app --board epm815 --name MyApp --version 1.2.0 --key MyApp.key bin\aot
+```
+
+The board starts the application at every power-on once the package is
+installed.
+
+A board that holds a project key accepts only packages made with that key.
+A board without a key accepts packages made without one.
+
+## Install from your PC
+
+Endpoint Config: **Update > Update from file...** and choose the package.
+Endpoint Config reads what it holds (firmware, an application, or both,
+with their versions) and asks you to confirm. Click **Yes**. It then waits until the board has checked the
+new version and shows whether it is installed or whether the board went
+back to the previous version, and why.
+
+```
+endpoint-cli update MyApp-1.2.0.epu
+```
+
+`endpoint-cli update` also waits for the result, and ends with an error
+when the board went back. This works on protected boards too.
+
+## Install an older or the same version
+
+A newer version is not always the better one. A board can go back to an
+older package, or install the same version again (a fresh build of it).
+The board keeps the version it runs until the one it installs has proven
+itself, as with any update.
+
+- Endpoint Config installs any version with **Update > Update from
+  file...**: newer, the same or older.
+- Command line: `endpoint-cli update --allow-older MyApp-1.1.0.epu`.
+  Without `--allow-older`, only a newer version is installed.
+- From your application: set `AllowOlderVersion` before `Load` (below).
+
+A protected board still takes only packages made with its project key, so
+it can only go back to one of your own versions.
+
+## Install from your application
+
+Your application can download a package, or read it from a USB drive, and
+install it. `Load` reads and checks the whole package; nothing changes
+until `FlashAndReset`, which installs it and restarts the board.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+Add the `GHIElectronics.Endpoint.Update` NuGet package.
+
+```csharp
+using GHIElectronics.Endpoint.Update;
+
+using var http = new HttpClient();
+using var stream = await http.GetStreamAsync("https://example.com/MyApp-1.2.0.epu");
+
+var update = new InFieldUpdate();
+try {
+    update.Load(stream, (done, total) => Console.WriteLine($"{done * 100 / total}%"));
+    Console.WriteLine($"Installing {update.VerifyApplication()}");
+    update.FlashAndReset();   // restarts the board
+}
+catch (InFieldUpdateException e) {
+    Console.WriteLine($"Refused: {e.Reason}: {e.Message}");
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+Install the `GHIElectronics.Endpoint.Update` package.
+
+```python
+from GHIElectronics.Endpoint.Update import InFieldUpdate, InFieldUpdateException
+
+update = InFieldUpdate()
+try:
+    with open("/data/MyApp-1.2.0.epu", "rb") as stream:
+        update.Load(stream, lambda done, total: print(done * 100 // total, "%"))
+    print("Installing", update.VerifyApplication())
+    update.FlashAndReset()   # restarts the board
+except InFieldUpdateException as e:
+    print("Refused:", e.Reason, e)
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <fstream>
+#include <iostream>
+#include <endpoint/Update.h>
+
+using namespace GHIElectronics::Endpoint::Update;
+
+int main() {
+    InFieldUpdate update;
+    try {
+        std::ifstream file("/data/MyApp-1.2.0.epu", std::ios::binary);
+        update.Load(file, [](int64_t done, int64_t total) { std::cout << done * 100 / total << "%\n"; });
+        std::cout << "Installing " << update.VerifyApplication().value_or("") << "\n";
+        update.FlashAndReset();   // restarts the board
+    }
+    catch (const InFieldUpdateException& e) {
+        std::cout << "Refused: " << e.Reason() << ": " << e.what() << "\n";
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+`VerifyApplication` and `VerifyFirmware` return the versions the package
+holds (or nothing). Set `AllowOlderVersion` before `Load` to accept an
+older version.
+
+When the package is refused, `Reason` says why:
+
+| Reason | Meaning |
+| --- | --- |
+| `wrong-board` | The package is for another board type |
+| `not-enough-space` | The board does not have room for it |
+| `invalid-signature` | The firmware is not signed by GHI Electronics |
+| `wrong-key` | The application was not packed with this board's project key |
+| `older-version` | Not newer than what the board has |
+| `firmware-too-old` | The application needs a newer firmware |
+| `corrupted` | The package is damaged |
+| `busy` | Another update is being installed |
+
+## Firmware updates
+
+GHI Electronics publishes each firmware version also as an update package
+(`.epu`), signed by GHI Electronics. A board installs only firmware with
+that signature.
+
+- On a board that is not protected: Endpoint Config **Update > Update from
+  file...** with the firmware package, or `endpoint-cli update`.
+- On a protected board, firmware arrives inside your own application package,
+  so it carries your project key too: in **Update > Create update file...**,
+  check **Include firmware** and choose the firmware package, or:
+
+```
+endpoint-cli pack app firmware --firmware endpoint-epm815-v0590.epu --board epm815 --name MyApp --version 1.4.0 --key MyApp.key bin\aot
+```
+
+Firmware updates go back by themselves like application updates: when the
+new firmware does not start properly twice, the board starts the previous
+one again.

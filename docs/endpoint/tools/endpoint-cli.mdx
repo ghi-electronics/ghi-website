@@ -9,7 +9,7 @@ copy and call it under the hood for deploy, run, debug, update, pip
 install and so on. Running it directly is for scripting, CI jobs,
 headless workflows, or anywhere the IDE is not available.
 
-Everything happens over USB: no SSH, no network, no keys.
+Everything happens over USB: no SSH, no network, no SSH keys.
 
 ## Usage
 
@@ -70,7 +70,7 @@ shows the serial numbers of the connected boards.
 
 | Command | What it does |
 |---|---|
-| `publish-aot <project> <output folder>` | Build a .NET project with Native AOT for the board. |
+| `publish-aot <project> <output folder> [--target epm815\|epn256\|epn128]` | Build a .NET project with Native AOT for the board. With `--target`, no board needs to be connected. |
 | `cc <clang arguments>` | Compile C for the board with Zig's clang (downloaded once on first use). |
 | `c++ <clang arguments>` | Same, for C++. Example: `endpoint-cli c++ -O2 main.cpp -o bin/app`. Source files may use globs such as `*.cpp`, `src/*.cpp`, or `**/*.cpp`. |
 
@@ -82,6 +82,41 @@ shows the serial numbers of the connected boards.
 | `sdk install <version> [--to <folder>]` | Download the C/C++ SDK for the given version (e.g. `0.3.0`) and extract it over the project's `endpoint` folder. |
 | `sdk current [--project <folder>]` | Print the installed C/C++ SDK version of a project. |
 | `sdk list [--prerelease]` | List SDK versions available for `sdk install`. |
+
+### Update and security
+
+See [Update and Security](../features/update-and-security/index.mdx) for what
+these do and in which order. Commands that burn the board's one-time
+programmable memory cannot be undone: they ask you to type the board's
+serial number to confirm, unless `--yes` is given (for scripts).
+
+| Command | What it does |
+|---|---|
+| `pack app [options] <app folder>` | Make an update package (`.epu`) of an application. |
+| `pack app firmware --firmware <file.epu> [options] <app folder>` | The same, with a firmware package from GHI Electronics inside. |
+| `update [--allow-older] [--no-apply] [--no-wait] <file.epu>` | Install an update package. The board restarts; the command waits until the board keeps the new version (about 30 seconds), or reports that it went back to the previous one. `--allow-older` installs an older or the same version. |
+| `key create <file>` | Make a new project key on this PC, once per product. |
+| `key write <file> [--yes]` | Burn the project key into the board, for good. A board holds one key. |
+| `key info [<file>]` | Show the board's project key (its fingerprint), its boot sources, how many more times it can be protected and unprotected, and whether the application is protected. Given the key file, also whether the board holds that key. |
+| `encrypt --key <file> <folder> <pattern>...` | Encrypt files of an application folder: each matching file `X` becomes `X.epx`, which only boards holding the project key can open. |
+| `protect [--yes]` | Protect the application on the board, for good. |
+| `unprotect <key file> [--yes]` | Remove the protection with the project key. The board erases its applications and data. |
+| `lock-boot --allow emmc\|emmc,sd [--yes]` | Disable every other boot source of the board, for good. |
+
+**Options for `pack app`:**
+
+| Option | What it does |
+|---|---|
+| `--board <board>` | `epm815` (taken from `--firmware` when given). |
+| `--name <name>` | The application's name on the board. |
+| `--version <version>` | The application's version, such as `1.2.0`. A board accepts only a higher version, unless the update uses `--allow-older`. |
+| `--out <file.epu>` | The package to write. Default: `<name>-<version>.epu`. |
+| `--min-firmware <version>` | The oldest firmware the application runs on. |
+| `--key <file>` | The project key. Boards that hold a key accept only packages made with it. |
+| `--encrypt <pattern>` | Pack the matching files encrypted (the folder is not changed). Repeat for more. `./MyApp` is that one file; a name without `/` matches in every folder. Needs `--key`. |
+
+The package makes the board start the application at every power-on once
+it is installed.
 
 ## Exit codes
 

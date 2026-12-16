@@ -16,10 +16,104 @@ Two interface types are supported:
 - **Ethernet**: the board's built-in Ethernet, or any USB Ethernet adapter.
 - **Wi-Fi**: a built-in Wi-Fi module, or a USB Wi-Fi dongle.
 
-Settings persist in `/config/network.json`. Nothing starts automatically at
-boot; the application calls `Enable()` on the interfaces it wants up.
+Ethernet and Wi-Fi work at the same time. Only one Ethernet works at a time:
+the built-in port or a USB adapter. When both Ethernet and Wi-Fi reach the
+internet, Ethernet carries the traffic.
+
+## Settings at boot and in your application
+
+The device starts with the settings saved in `/config/network.json`. Set
+them with **Configuration > Network...** in Endpoint Config, which works the
+same whether the device starts from its SD card or its eMMC. An interface
+with **Enable at boot** checked is up before your application starts, so the
+application can use HTTP and sockets right away, with no network code.
+
+Your application can also change the settings while it runs.
+`SetInterfaceSettings` changes them for this program only, `Enable` applies
+them, and `Save` keeps them for the next start:
+
+| Enable at boot | Application calls `Enable()` | Network |
+|---|---|---|
+| Off | No | None |
+| On | No | The saved settings |
+| Off | Yes | The application's settings |
+| On | Yes | The saved settings at boot, then the application's settings |
+
+Without `Save`, the device starts again with the saved settings. For
+example, the saved address is 192.168.0.100 and a button in the application
+changes it to 192.168.0.101: the device uses .101 until it restarts, and .100
+after, unless the application called `Save`.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using System.Net;
+using GHIElectronics.Endpoint.Devices.Network;
+
+var eth = NetworkController.FromType(NetworkType.Ethernet);
+var settings = eth.GetInterfaceSettings();     // the saved settings
+settings.IsDhcpEnabled = false;
+settings.Address = IPAddress.Parse("192.168.0.101");
+settings.SubnetMask = IPAddress.Parse("255.255.255.0");
+eth.SetInterfaceSettings(settings);            // this program only
+eth.Enable();                                  // the device uses .101 now
+eth.Save();                                    // optional: and after a restart
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from GHIElectronics.Endpoint.Devices.Network import NetworkController, NetworkType
+
+eth = NetworkController.FromType(NetworkType.Ethernet)
+settings = eth.GetInterfaceSettings()     # the saved settings
+settings.IsDhcpEnabled = False
+settings.Address = "192.168.0.101"
+settings.SubnetMask = "255.255.255.0"
+eth.SetInterfaceSettings(settings)        # this program only
+eth.Enable()                              # the device uses .101 now
+eth.Save()                                # optional: and after a restart
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <endpoint/Network.h>
+
+using namespace GHIElectronics::Endpoint::Devices::Network;
+
+auto eth = NetworkController::FromType(NetworkType::Ethernet);
+auto settings = eth->GetInterfaceSettings();  // the saved settings
+settings->IsDhcpEnabled = false;
+settings->Address = "192.168.0.101";
+settings->SubnetMask = "255.255.255.0";
+eth->SetInterfaceSettings(*settings);         // this program only
+eth->Enable();                                // the device uses .101 now
+eth->Save();                                  // optional: and after a restart
+```
+
+</TabItem>
+</Tabs>
 
 ## Wi-Fi
+
+A USB Wi-Fi adapter works in one of two modes, set by `Mode` in the Wi-Fi
+settings:
+
+- **Client** (the default): the device joins an existing network, like a PC.
+- **Access point**: the device makes its own network, for example so a phone
+  can join it to set the device up.
+
+Plug the adapter in before the device is powered on. No other setup is
+needed: the device loads the adapter's driver itself.
+
+### Client
+
+The device joins `MyNetwork`, gets an address from the network's router, and
+waits until it is ready to use.
 
 <Tabs groupId="lang">
 <TabItem value="dotnet" label=".NET" default>
@@ -29,24 +123,133 @@ using GHIElectronics.Endpoint.Devices.Network;
 
 var wifi = NetworkController.FromType(NetworkType.Wifi);
 
-var settings = new WiFiNetworkInterfaceSettings {
+wifi.SetInterfaceSettings(new WiFiNetworkInterfaceSettings {
+    Mode = WiFiMode.Client,
     Ssid = "MyNetwork",
     Password = "secret123",
     Security = WiFiSecurityType.Wpa2,
     IsDhcpEnabled = true,
-};
+});                                     // this program only; Save() keeps it
+wifi.Enable();
 
-wifi.SetInterfaceSettings(settings);   // saves to /config/network.json
-wifi.Enable();                          // brings the interface up, runs DHCP
+while (!wifi.IsConnected) {             // joined, with an address
+    Thread.Sleep(250);
+}
+Console.WriteLine($"Ready on {wifi.Name}");
+```
 
-Console.WriteLine($"Connected: {wifi.IsConnected}");
-Console.WriteLine($"Interface: {wifi.Name}");
+</TabItem>
+<TabItem value="python" label="Python">
 
-// Standard .NET info is also available
-var nic = wifi.NetworkInterface;
-if (nic != null) {
-    foreach (var ip in nic.GetIPProperties().UnicastAddresses)
-        Console.WriteLine(ip.Address);
+```python
+import time
+from GHIElectronics.Endpoint.Devices.Network import (
+    NetworkController, NetworkType, WiFiMode,
+    WiFiNetworkInterfaceSettings, WiFiSecurityType,
+)
+
+wifi = NetworkController.FromType(NetworkType.Wifi)
+
+settings = WiFiNetworkInterfaceSettings()
+settings.Mode = WiFiMode.Client
+settings.Ssid = "MyNetwork"
+settings.Password = "secret123"
+settings.Security = WiFiSecurityType.Wpa2
+settings.IsDhcpEnabled = True
+
+wifi.SetInterfaceSettings(settings)     # this program only; Save() keeps it
+wifi.Enable()
+
+while not wifi.IsConnected:             # joined, with an address
+    time.sleep(0.25)
+print(f"Ready on {wifi.Name}")
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+#include <chrono>
+#include <cstdio>
+#include <thread>
+#include <endpoint/Network.h>
+
+using namespace GHIElectronics::Endpoint::Devices::Network;
+
+int main() {
+    auto wifi = NetworkController::FromType(NetworkType::Wifi);
+
+    WiFiNetworkInterfaceSettings settings;
+    settings.Mode = WiFiMode::Client;
+    settings.Ssid = "MyNetwork";
+    settings.Password = "secret123";
+    settings.Security = WiFiSecurityType::Wpa2;
+    settings.IsDhcpEnabled = true;
+
+    wifi->SetInterfaceSettings(settings);   // this program only; Save() keeps it
+    wifi->Enable();
+
+    while (!wifi->IsConnected()) {          // joined, with an address
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
+    }
+    std::printf("Ready on %s\n", wifi->Name().c_str());
+}
+```
+
+</TabItem>
+</Tabs>
+
+`IsConnected` is true once the device has joined the network and has an
+address: other devices on the network can reach it. It does not tell whether
+the Internet can be reached.
+
+### Access point
+
+The device makes the network `MyDevice`. Devices that join get an address
+from the device; the device's own address is 192.168.4.1 unless you set
+another one. The password needs at least 8 characters.
+
+The program also sees the devices that join and leave, lists them, and can
+push one off.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+using System.Net;
+using GHIElectronics.Endpoint.Devices.Network;
+
+var wifi = NetworkController.FromType(NetworkType.Wifi);
+
+if (!wifi.IsAccessPointSupported) {
+    Console.WriteLine("This Wi-Fi adapter cannot make a network");
+    return;
+}
+
+wifi.SetInterfaceSettings(new WiFiNetworkInterfaceSettings {
+    Mode = WiFiMode.AccessPoint,
+    Ssid = "MyDevice",
+    Password = "secret123",
+    Security = WiFiSecurityType.Wpa2,
+    Channel = 6,                        // 1 to 13
+    MaxClients = 4,                     // the devices it accepts at once
+    IsSsidHidden = false,               // true: devices must type the name
+    Address = IPAddress.Parse("192.168.4.1"),
+    SubnetMask = IPAddress.Parse("255.255.255.0"),
+});
+wifi.Enable();
+
+wifi.ClientConnected += (sender, e) =>
+    Console.WriteLine($"{e.Client.HostName} joined: {e.Client.Address}");
+wifi.ClientDisconnected += (sender, e) =>
+    Console.WriteLine($"{e.Client.MacAddress} left");
+
+while (true) {
+    Thread.Sleep(10000);
+    foreach (var client in wifi.GetConnectedClients()) {
+        Console.WriteLine($"{client.HostName} {client.Address} {client.SignalStrength} dBm, " +
+                          $"connected for {client.ConnectedTime}");
+    }
 }
 ```
 
@@ -54,57 +257,121 @@ if (nic != null) {
 <TabItem value="python" label="Python">
 
 ```python
-import socket
+import time
 from GHIElectronics.Endpoint.Devices.Network import (
-    NetworkController, NetworkType,
+    NetworkController, NetworkType, WiFiMode,
     WiFiNetworkInterfaceSettings, WiFiSecurityType,
 )
 
 wifi = NetworkController.FromType(NetworkType.Wifi)
 
+if not wifi.IsAccessPointSupported:
+    raise SystemExit("This Wi-Fi adapter cannot make a network")
+
 settings = WiFiNetworkInterfaceSettings()
-settings.Ssid = "MyNetwork"
+settings.Mode = WiFiMode.AccessPoint
+settings.Ssid = "MyDevice"
 settings.Password = "secret123"
 settings.Security = WiFiSecurityType.Wpa2
-settings.IsDhcpEnabled = True
+settings.Channel = 6                    # 1 to 13
+settings.MaxClients = 4                 # the devices it accepts at once
+settings.IsSsidHidden = False           # True: devices must type the name
+settings.Address = "192.168.4.1"
+settings.SubnetMask = "255.255.255.0"
+wifi.SetInterfaceSettings(settings)
+wifi.Enable()
 
-wifi.SetInterfaceSettings(settings)    # saves to /config/network.json
-wifi.Enable()                           # brings the interface up, runs DHCP
 
-print(f"Connected: {wifi.IsConnected}")
-print(f"Interface: {wifi.Name}")
+def joined(sender, e):
+    print(f"{e.Client.HostName} joined: {e.Client.Address}")
 
-# Standard Python info is also available via the socket module
-if wifi.Name:
-    print(socket.gethostbyname(socket.gethostname()))
+
+def left(sender, e):
+    print(f"{e.Client.MacAddress} left")
+
+
+wifi.ClientConnected += joined
+wifi.ClientDisconnected += left
+
+while True:
+    time.sleep(10)
+    for client in wifi.GetConnectedClients():
+        print(f"{client.HostName} {client.Address} {client.SignalStrength} dBm, "
+              f"connected for {client.ConnectedTime}")
 ```
 
 </TabItem>
 <TabItem value="cpp" label="C/C++">
 
 ```cpp
+#include <chrono>
 #include <cstdio>
+#include <thread>
 #include <endpoint/Network.h>
 
 using namespace GHIElectronics::Endpoint::Devices::Network;
 
-auto wifi = NetworkController::FromType(NetworkType::Wifi);
+int main() {
+    auto wifi = NetworkController::FromType(NetworkType::Wifi);
 
-WiFiNetworkInterfaceSettings settings;
-settings.Ssid = "MyNetwork";
-settings.Password = "secret123";
-settings.Security = WiFiSecurityType::Wpa2;
-settings.IsDhcpEnabled = true;
+    if (!wifi->IsAccessPointSupported()) {
+        std::printf("This Wi-Fi adapter cannot make a network\n");
+        return 1;
+    }
 
-wifi->SetInterfaceSettings(settings);   // saves to /config/network.json
-wifi->Enable();                          // brings the interface up, runs DHCP
+    WiFiNetworkInterfaceSettings settings;
+    settings.Mode = WiFiMode::AccessPoint;
+    settings.Ssid = "MyDevice";
+    settings.Password = "secret123";
+    settings.Security = WiFiSecurityType::Wpa2;
+    settings.Channel = 6;                   // 1 to 13
+    settings.MaxClients = 4;                // the devices it accepts at once
+    settings.IsSsidHidden = false;          // true: devices must type the name
+    settings.Address = "192.168.4.1";
+    settings.SubnetMask = "255.255.255.0";
+    wifi->SetInterfaceSettings(settings);
+    wifi->Enable();
 
-std::printf("Connected: %d\n", wifi->IsConnected() ? 1 : 0);
-std::printf("Interface: %s\n", wifi->Name().c_str());
+    wifi->ClientConnected += [](NetworkController&, const WiFiClientEventArgs& e) {
+        std::printf("%s joined: %s\n", e.Client.HostName.c_str(), e.Client.Address.c_str());
+    };
+    wifi->ClientDisconnected += [](NetworkController&, const WiFiClientEventArgs& e) {
+        std::printf("%s left\n", e.Client.MacAddress.c_str());
+    };
+
+    while (true) {
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+        for (const auto& client : wifi->GetConnectedClients()) {
+            std::printf("%s %s %d dBm, connected for %lld s\n", client.HostName.c_str(),
+                        client.Address.c_str(), client.SignalStrength,
+                        static_cast<long long>(client.ConnectedTime.count()));
+        }
+    }
+}
 ```
 
 </TabItem>
 </Tabs>
+
+What a connected device tells:
+
+| Property | Meaning |
+|---|---|
+| `MacAddress` | The device's MAC address. Phones often use a different one for each network. |
+| `Address` | The address the device got from the device, or none while it has none |
+| `HostName` | The name the device gave, for example `Pauls-Phone`, or none |
+| `SignalStrength` | Its signal in dBm, for example -40 (closer to 0 is stronger) |
+| `ConnectedTime` | How long it has been connected |
+
+`ClientConnected` is raised once the device has an address (or 10 seconds
+after it joined without asking for one). `ClientDisconnected` is raised when
+it leaves. To push a device off, call `DisconnectClient` with its MAC address;
+it may join again.
+
+:::note
+Not every USB Wi-Fi adapter can make a network: check `IsAccessPointSupported`.
+Tested: a Realtek RTL8188CUS adapter (USB ID 0bda:8176).
+:::
 
 ## Ethernet
 
@@ -214,6 +481,49 @@ auto eth = NetworkController::FromType(NetworkType::Ethernet);
 NetworkInterfaceSettings settings;
 settings.IsDhcpEnabled = true;
 eth->SetInterfaceSettings(settings);
+eth->Enable();
+```
+
+</TabItem>
+</Tabs>
+
+### Choosing the Ethernet port
+
+By default Ethernet uses the built-in port or a USB adapter, whichever has a
+cable. To use one of them only, set the port:
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+```csharp
+var eth = NetworkController.FromType(NetworkType.Ethernet);
+var settings = (EthernetNetworkInterfaceSettings)eth.GetInterfaceSettings();
+settings.Port = EthernetPort.Usb;          // Auto, OnBoard or Usb
+eth.SetInterfaceSettings(settings);
+eth.Enable();
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from GHIElectronics.Endpoint.Devices.Network import EthernetPort
+
+eth = NetworkController.FromType(NetworkType.Ethernet)
+settings = eth.GetInterfaceSettings()
+settings.Port = EthernetPort.Usb          # Auto, OnBoard or Usb
+eth.SetInterfaceSettings(settings)
+eth.Enable()
+```
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+```cpp
+auto eth = NetworkController::FromType(NetworkType::Ethernet);
+auto settings = eth->GetInterfaceSettings();
+dynamic_cast<EthernetNetworkInterfaceSettings&>(*settings).Port = EthernetPort::Usb;
+eth->SetInterfaceSettings(*settings);
 eth->Enable();
 ```
 

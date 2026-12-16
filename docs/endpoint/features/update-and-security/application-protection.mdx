@@ -1,0 +1,276 @@
+---
+title: "Application Protection"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+This guide takes a board from a fresh firmware image to a finished product
+that runs your protected application at every start. Follow the steps in
+order. Every step is done in Endpoint Config. Where a step also shows an
+`endpoint-cli` command, that is the same step from the command line, for
+scripts: you do not need it when you use Endpoint Config.
+
+When you are done:
+
+- Your application's files are stored encrypted on the board. Copying the
+  SD card gives only encrypted files, which no other board can open.
+- The board installs only application packages made with your project key.
+- The board starts your application at every power-on.
+- Nobody can open a shell, copy files or attach a debugger over USB.
+
+:::warning[Some steps cannot be undone]
+Steps 4, 7 and 8 change the board's chip for good. Do the whole guide once
+on a board you keep for development before you do it on products.
+:::
+
+## Before you start
+
+- A board with firmware 0.5.8 or newer, connected over USB.
+- Endpoint Config installed on your PC. Start it, choose the board under
+  **Port** and click **Connect**. **Firmware Version** shows the version.
+- Your application works when you run it from Visual Studio or VS Code.
+
+The examples use an application called `MyApp`. Use your own name.
+
+## Step 1: Create the project key
+
+You make one project key for your product, once. Every board of the
+product gets the same key.
+
+1. In Endpoint Config, choose **Security > Create key...**.
+2. Save the file, for example as `MyApp.key`.
+3. Endpoint Config shows the key's fingerprint. Note it.
+
+Or from the command line:
+
+```
+endpoint-cli key create MyApp.key
+```
+
+:::danger[Keep the key file safe]
+Store copies of `MyApp.key` in at least two safe places, as you would a
+password. Do not put it in a public repository. Without it you can never
+update your boards or remove their protection again, and GHI Electronics
+cannot recover it.
+Anyone who has it can open your encrypted files.
+:::
+
+## Step 2: Build your application for release
+
+Build the release version of your application. Endpoint Config finds what
+you built when you choose your project in step 3.
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+Your application is built with Native AOT: it starts fastest, and your
+code is compiled to machine code.
+
+<Tabs groupId="ide">
+<TabItem value="vs" label="Visual Studio" default>
+
+Press **Ctrl+F5**, or choose **Debug > Start Without Debugging**.
+
+Visual Studio builds the release version into the **`bin\aot`** folder
+of your project. It also starts it on the board, which is a good
+last check before you package it.
+
+</TabItem>
+<TabItem value="vscode" label="VS Code">
+
+Choose **Terminal > Run Task... > endpoint: build**.
+
+VS Code builds the release version into the **`bin\aot`** folder of your
+project.
+
+</TabItem>
+</Tabs>
+
+The folder holds your program `MyApp` and the libraries it needs.
+
+:::tip[Only for build scripts]
+Without Visual Studio or VS Code (on a build server, for example), this
+command makes the same folder, with no board connected. You do not need it
+after Ctrl+F5 or the VS Code task.
+
+```
+endpoint-cli publish-aot MyApp.csproj bin\aot --target epm815
+```
+:::
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+Your project folder is the application: `main.py`, your other `.py` files
+and the `packages` folder. Nothing needs to be built. The `.vscode` and
+`__pycache__` folders are left out automatically.
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+In VS Code, choose **Terminal > Run Task... > endpoint: build release**. It
+builds your program into `bin\release`.
+
+</TabItem>
+</Tabs>
+
+## Step 3: Create the update file
+
+A package (`.epu` file) holds your application and is checked by the
+board before anything is installed. Here you also choose which files to
+encrypt.
+
+1. In Endpoint Config, choose **Update > Create update file...**.
+2. Fill in the window:
+
+   | Group and field | What to enter |
+   | --- | --- |
+   | **Application**: Project folder | Your project's folder. Under it, Endpoint Config shows what it packs: the build from step 2. If you changed your code after building, it asks you to build again |
+   | Name | Filled in from your project, such as `MyApp`. The board knows your application by this name |
+   | Version | `1.0.0`. Every later package needs a higher version |
+   | Device | EPM815 (Domino24) |
+   | **Protection**: Project key | `MyApp.key` from step 1 |
+   | Encrypt files | Checked. Click **Add...** and choose your own code (see below). Choose several files at once, or click **Add...** again. **Remove** takes a file off the list |
+   | **Firmware**: Include firmware | Unchecked |
+   | **Output**: Save as | Where to save `MyApp-1.0.0.epu` |
+
+3. Click **Create**.
+
+The board starts the application at every power-on once the package is
+installed.
+
+Which files to add to **Encrypt files**:
+
+<Tabs groupId="lang">
+<TabItem value="dotnet" label=".NET" default>
+
+Your program, `MyApp` (no extension). For an application built without
+Native AOT, `MyApp.dll`.
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+Your own `.py` files, such as `main.py` and `mymodule.py`. Leave the
+libraries in the `packages` folder out: encrypting them hides nothing of
+yours, and every encrypted file is decrypted at each start.
+
+</TabItem>
+<TabItem value="cpp" label="C/C++">
+
+Your program, `MyApp` (no extension).
+
+</TabItem>
+</Tabs>
+
+Your files are not changed: they are encrypted only inside the package.
+
+Or from the command line:
+
+```
+endpoint-cli pack app --board epm815 --name MyApp --version 1.0.0 --key MyApp.key --encrypt ./MyApp bin\aot
+```
+
+On the command line, give the folder that was built (`bin\aot`), and
+`--encrypt` once per file: `./MyApp` is that file in it. The tool answers with the package name and `Runs at boot: MyApp`.
+
+## Step 4: Write the key into the board
+
+1. Choose **Security > Write key to device...** and choose `MyApp.key`.
+2. Read the warning and click **Yes**.
+
+The board now holds your key for its whole life, and from now on accepts
+only application packages made with it.
+
+Or from the command line:
+
+```
+endpoint-cli key write MyApp.key
+```
+
+## Step 5: Install the package
+
+1. Choose **Update > Update from file...** and choose `MyApp-1.0.0.epu`.
+2. Endpoint Config shows what the package holds: **Found application MyApp
+   version 1.0.0 only.** Click **Yes**. The board checks the package,
+   installs it and restarts.
+3. Endpoint Config connects again and waits while the board checks the new
+   version, which takes about 30 seconds: the status line and its progress
+   bar show how far it is. It then shows **The update is installed.**
+
+If your application stops within those 30 seconds, the board goes back to
+what it ran before and Endpoint Config says why. Fix the application,
+build a new package and install again.
+
+Or from the command line:
+
+```
+endpoint-cli update MyApp-1.0.0.epu
+```
+
+## Step 6: Check that it runs
+
+1. Your application is running (for the blink program, the LED blinks).
+2. In Endpoint Config, **Application** shows `MyApp`.
+3. Choose **Utilities > Reboot**. After the restart your application runs
+   again by itself.
+
+Do not go on until this works: after step 8 you cannot deploy or debug on
+this board any more.
+
+## Step 7: Lock the boot sources
+
+The board's chip can also start from USB, UART and other sources, which
+someone could use to start their own software. Turn off the ones your
+product does not use. You can also do this after step 8.
+
+- Your boards start from their eMMC: choose **Security > Lock boot sources >
+  Lock all except eMMC...**. This is the strongest protection. Endpoint
+  Config offers it only when the board started from its eMMC.
+- Your boards start from an SD card: choose **Security > Lock boot sources >
+  Lock all except eMMC and SD...**.
+
+Click **OK**. [Protection Details](protection-details.mdx) explains the difference.
+
+Or from the command line:
+
+```
+endpoint-cli lock-boot --allow emmc
+endpoint-cli lock-boot --allow emmc,sd
+```
+
+## Step 8: Protect the application
+
+1. Choose **Security > Protect application**.
+2. Read the warning and click **Yes**.
+
+The board now turns debugging off at every start and answers only device
+information, updates made with your project key, restarting, locking boot
+sources and removing the protection.
+
+Or from the command line:
+
+```
+endpoint-cli protect
+```
+
+## Step 9: Check the result
+
+1. Choose **Security > Key information**. It shows your key's fingerprint,
+   the boot sources you kept, and **The application is protected**.
+2. Choose **Utilities > Reboot**. Your application starts again.
+
+Your board is done. To prepare many boards the same way, see
+[Production](production.mdx).
+
+## Next versions
+
+Build the new version (step 2), make a package with the same project key
+and a higher version (step 3), and install it (step 5). This works on a
+protected board too. [In-Field Update](in-field-update.mdx) shows how your
+application can also install updates by itself, from the network or a USB
+drive.
+
+To work on the board again, remove the protection with its project key:
+see [Protection Details](protection-details.mdx). Removing the protection
+erases its applications and data.

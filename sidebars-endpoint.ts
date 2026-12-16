@@ -98,10 +98,22 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'category',
+          label: 'Update and Security',
+          link: {type: 'doc', id: 'features/update-and-security/index'},
+          collapsed: true,
+          items: [
+            'features/update-and-security/application-protection',
+            'features/update-and-security/project-key',
+            'features/update-and-security/in-field-update',
+            'features/update-and-security/protection-details',
+            'features/update-and-security/production',
+          ],
+        },
+        {
+          type: 'category',
           label: 'System Services',
           collapsed: true,
           items: [
-            'features/in-field-update',
             'features/power-management',
             'features/watchdog-timer',
             'features/real-time-clock',

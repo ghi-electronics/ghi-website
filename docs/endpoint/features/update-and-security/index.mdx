@@ -1,0 +1,58 @@
+---
+title: "Update and Security"
+---
+
+Endpoint can update your product in the field and keep your application to
+yourself. Everything here works the same for .NET, Python and C/C++, and
+needs only the USB cable and Endpoint Config (or `endpoint-cli`) on your PC.
+
+| You want to | Read |
+| --- | --- |
+| Protect your application, step by step, from a new board to a finished product | [Application Protection](application-protection.mdx) |
+| Understand the key that protects your product | [Project Key](project-key.mdx) |
+| Ship new versions of your application or firmware | [In-Field Update](in-field-update.mdx) |
+| Protect the application, remove the protection, and choose how a board may start | [Protection Details](protection-details.mdx) |
+| Prepare many boards on a production line | [Production](production.mdx) |
+
+New to this? Start with [Application Protection](application-protection.mdx):
+it walks through every step once, in order.
+
+## How it works
+
+There are two keys, and each has one owner.
+
+| | Project key | GHI Electronics signing key |
+| --- | --- | --- |
+| Owner | You | GHI Electronics |
+| Made | Once per product, on your PC | Once, by GHI Electronics |
+| Kept | A file on your PC, and burned into every board of your product | At GHI Electronics; the board only holds what it needs to check signatures |
+| Protects | Which applications a board accepts, your encrypted files, and removing the protection | Which firmware a board accepts |
+
+- **Your project key** goes into the board once, into its one-time
+  programmable memory (OTP). From then on the board installs only
+  application packages made with that key, and only that board can open
+  the files you encrypted with it. Nothing running on the board can read
+  the key back, not even your own application.
+- **The GHI Electronics signing key** makes sure a board installs only
+  firmware that GHI Electronics built and tested. You never handle it.
+- **The fingerprint** (16 characters, such as `ec4916dd28fc4c10`) names a
+  project key without revealing it. Endpoint Config shows it, so you can
+  tell which key a board holds. It is safe to print, log and send.
+
+:::warning[Some steps cannot be undone]
+Burning a project key, protecting the application and locking boot sources
+change the board's chip permanently. Endpoint Config warns you before each
+of them. Try the whole procedure on one board before you do it on your
+products.
+:::
+
+## Requirements
+
+- An EPM815 board (such as the [Endpoint Domino24](../../endpoint-domino24.mdx))
+  with firmware 0.5.8 or newer. Endpoint Config shows the firmware version
+  when it connects.
+- Endpoint Config on your PC. It also installs `endpoint-cli`, the
+  command-line tool used in the examples here.
+
+Other boards do not support this yet: they refuse these steps with "not
+implemented", and nothing changes on them.
