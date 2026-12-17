@@ -1,0 +1,108 @@
+---
+title: "Version Class"
+sidebar_label: "Version"
+---
+
+# Version Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public sealed class Version : IComparable, IComparable<Version>
+```
+
+## Constructors
+
+### Version(int major, int minor, int build, int revision)
+
+```csharp
+public Version(int major, int minor, int build, int revision)
+```
+
+_No description available._
+
+### Version(int major, int minor)
+
+```csharp
+public Version(int major, int minor)
+```
+
+_No description available._
+
+## Properties
+
+### Major
+
+```csharp
+public int Major { get; }
+```
+
+_No description available._
+
+### Minor
+
+```csharp
+public int Minor { get; }
+```
+
+_No description available._
+
+### Revision
+
+```csharp
+public int Revision { get; }
+```
+
+_No description available._
+
+### Build
+
+```csharp
+public int Build { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Equals(object obj)
+
+```csharp
+public override bool Equals(object obj)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### CompareTo(Version value)
+
+```csharp
+public int CompareTo(Version value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(object version)
+
+```csharp
+public int CompareTo(object version)
+```
+
+_No description available._
+
+**Returns** `int`

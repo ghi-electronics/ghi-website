@@ -1,0 +1,123 @@
+---
+title: "Project Key"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The project key is a secret that belongs to your product. You make it
+once, keep it on your PC, and write it into every board of the product.
+A board that holds it:
+
+- installs only update files made with it
+  ([In-Field Update](in-field-update.mdx)),
+- is the only kind of board that can open the files you encrypted with it
+  ([Application Protection](application-protection.mdx)),
+- can have its protection removed only with it ([Protection Details](protection-details.mdx)).
+
+The key is 32 random bytes in a small file, for example `MyApp.key`.
+
+## Create a key
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+In [Endpoint Config](../../tools/endpoint-config.mdx), choose
+**Security > Create key...**, then save the file.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli key create MyApp.key
+```
+
+</TabItem>
+</Tabs>
+
+Make one key per product, not one per board: every board of the product
+must accept the same update files. Making a new key for a later product is
+fine; boards made with the old key keep needing the old key.
+
+## Keep it safe
+
+The key file is the only copy that exists outside your boards.
+
+- Store at least two copies in safe places, as you would a password.
+- Keep it out of public repositories and out of the application itself.
+- If you lose it, boards that hold it can never get a new application
+  version and their protection can never be removed. GHI Electronics never sees your key
+  and cannot recover it.
+- If someone else gets it, they can open your encrypted files and make
+  update files your boards accept.
+
+## The fingerprint
+
+The fingerprint is a short name for a key, such as `ec4916dd28fc4c10`.
+It is made from the key in one direction only: nobody can get the key
+back from it. Use it to check which key a board holds, and to record it,
+for example in your production log.
+
+## Write the key into a board
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+Choose **Security > Write key to device...**, choose the key file, read the
+warning and click **Yes**.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli key write MyApp.key
+```
+
+Type the board's serial number when asked, to confirm. `--yes` skips that,
+for scripts.
+
+</TabItem>
+</Tabs>
+
+The key is burned into the board's one-time programmable memory (OTP) and
+stays for the board's whole life.
+
+A board holds one project key and can never take another. Writing it is a
+one-time step: if it fails (the power goes off while burning, for
+example), the board cannot take a key any more and has to be replaced.
+Writing the same key again is harmless: the board already holds it.
+
+Once burned, nothing running on the board can read the key: not your
+application, not the debugger, not a copy of the SD card. The board only
+uses it to check update files, open your encrypted files and check a request
+to remove the protection.
+
+## Check which key a board holds
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+Choose **Security > Key information**. The Output box shows the board's
+project key (its fingerprint, or none), the boot sources and whether the
+application is protected.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli key info MyApp.key
+```
+
+It shows the board's project key (its fingerprint, or none), the boot
+sources and whether the application is protected. Given the key file, it
+also says whether the board holds that key:
+
+```
+key: 86ec7d9a7b646f78  (the key in MyApp.key)
+boot sources: emmc and sd only
+can be protected 2 more time(s), unprotected 1 more time(s)
+not protected
+```
+
+</TabItem>
+</Tabs>

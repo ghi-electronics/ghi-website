@@ -1,0 +1,37 @@
+---
+title: "WiFiClientEventArgs Class"
+sidebar_label: "WiFiClientEventArgs"
+---
+
+# WiFiClientEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+Event data for `NetworkController.ClientConnected` and `NetworkController.ClientDisconnected`.
+
+```python
+class WiFiClientEventArgs(EventArgs): ...
+```
+
+## Constructors
+
+### WiFiClientEventArgs(WiFiClient client)
+
+```python
+def __init__(self, client: WiFiClient):
+```
+
+Makes the event data.
+
+## Properties
+
+### Client
+
+```python
+Client: WiFiClient  # @property
+```
+
+The device that connected or left.
+
+**Returns** `WiFiClient`
+

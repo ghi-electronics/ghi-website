@@ -1,0 +1,26 @@
+---
+title: "ConfiguredTaskAwaitable Struct"
+sidebar_label: "ConfiguredTaskAwaitable"
+---
+
+# ConfiguredTaskAwaitable Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.CompilerServices`
+
+Result of `task.ConfigureAwait(bool)`. On TinyCLR this is a no-op wrapper around the underlying Task — there is no SynchronizationContext to capture or skip, so `continueOnCapturedContext` is informational only. The type exists for source compatibility with portable code that calls `.ConfigureAwait(false)` defensively.
+
+```csharp
+public struct ConfiguredTaskAwaitable
+```
+
+## Methods
+
+### GetAwaiter()
+
+```csharp
+public ConfiguredTaskAwaiter GetAwaiter()
+```
+
+_No description available._
+
+**Returns** `ConfiguredTaskAwaiter`

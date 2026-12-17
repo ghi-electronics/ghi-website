@@ -1,0 +1,100 @@
+---
+title: "CancellationToken Struct"
+sidebar_label: "CancellationToken"
+---
+
+# CancellationToken Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading`
+
+Read-only handle to a `CancellationTokenSource`'s cancellation state. Pollable (`IsCancellationRequested`) and assertable (`ThrowIfCancellationRequested`). The token is a struct, so passing it around is allocation-free; cancellation observation is one reference-comparison + one bool read. There is no callback (Register) support yet — consumers must poll. See CancellationTokenSource for the latency / interrupt semantics.
+
+```csharp
+public struct CancellationToken
+```
+
+## Properties
+
+### None
+
+```csharp
+public static CancellationToken None { get; }
+```
+
+_No description available._
+
+### IsCancellationRequested
+
+```csharp
+public bool IsCancellationRequested { get; }
+```
+
+_No description available._
+
+### CanBeCanceled
+
+```csharp
+public bool CanBeCanceled { get; }
+```
+
+_No description available._
+
+## Methods
+
+### ThrowIfCancellationRequested()
+
+```csharp
+public void ThrowIfCancellationRequested()
+```
+
+_No description available._
+
+### Equals(object obj)
+
+```csharp
+public override bool Equals(object obj)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Equals(CancellationToken other)
+
+```csharp
+public bool Equals(CancellationToken other)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ==(CancellationToken left, CancellationToken right)
+
+```csharp
+public static bool operator ==(CancellationToken left, CancellationToken right)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(CancellationToken left, CancellationToken right)
+
+```csharp
+public static bool operator !=(CancellationToken left, CancellationToken right)
+```
+
+_No description available._
+
+**Returns** `bool operator`

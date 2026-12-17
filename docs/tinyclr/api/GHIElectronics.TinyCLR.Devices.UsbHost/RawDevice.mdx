@@ -13,6 +13,22 @@ Provides low level access functionalities for the connected USB device. This is 
 public class RawDevice : BaseDevice
 ```
 
+## Constructors
+
+### RawDevice(uint id, byte interfaceIndex, DeviceType type)
+
+```csharp
+public RawDevice(uint id, byte interfaceIndex, DeviceType type) : base(id, interfaceIndex, type)
+```
+
+Creates a new raw device.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `id` | `uint` | The device id. |
+| `interfaceIndex` | `byte` | The device interface index. |
+| `type` | `DeviceType` |  |
+
 ## Methods
 
 ### OpenPipe(Descriptors.Endpoint endpoint)

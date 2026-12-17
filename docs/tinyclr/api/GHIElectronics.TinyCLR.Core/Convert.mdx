@@ -1,0 +1,184 @@
+---
+title: "Convert Class"
+sidebar_label: "Convert"
+---
+
+# Convert Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public static class Convert
+```
+
+## Properties
+
+### UseRFC4648Encoding
+
+```csharp
+public static bool UseRFC4648Encoding { get; set; }
+```
+
+_No description available._
+
+## Methods
+
+### ToChar(ushort value)
+
+```csharp
+public static char ToChar(ushort value)
+```
+
+_No description available._
+
+**Returns** `char`
+
+### ToSByte(string value)
+
+```csharp
+public static sbyte ToSByte(string value)
+```
+
+_No description available._
+
+**Returns** `sbyte`
+
+### ToByte(string value)
+
+```csharp
+public static byte ToByte(string value)
+```
+
+_No description available._
+
+**Returns** `byte`
+
+### ToInt16(string value)
+
+```csharp
+public static short ToInt16(string value)
+```
+
+_No description available._
+
+**Returns** `short`
+
+### ToUInt16(string value)
+
+```csharp
+public static ushort ToUInt16(string value)
+```
+
+_No description available._
+
+**Returns** `ushort`
+
+### ToInt32(string value)
+
+```csharp
+public static int ToInt32(string value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ToUInt32(string value)
+
+```csharp
+public static uint ToUInt32(string value)
+```
+
+_No description available._
+
+**Returns** `uint`
+
+### ToInt64(string value)
+
+```csharp
+public static long ToInt64(string value)
+```
+
+_No description available._
+
+**Returns** `long`
+
+### ToUInt64(string value)
+
+```csharp
+public static ulong ToUInt64(string value)
+```
+
+_No description available._
+
+**Returns** `ulong`
+
+### ToInt32(string hexNumber, int fromBase)
+
+```csharp
+public static int ToInt32(string hexNumber, int fromBase)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ToDouble(string s)
+
+```csharp
+public static double ToDouble(string s)
+```
+
+_No description available._
+
+**Returns** `double`
+
+### ToBase64String(byte[] inArray)
+
+```csharp
+public static string ToBase64String(byte[] inArray)
+```
+
+Converts an array of 8-bit unsigned integers to its equivalent String representation encoded with base 64 digits.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `inArray` | `byte[]` | An array of 8-bit unsigned integers. |
+
+**Returns** `string` — The String representation, in base 64, of the contents of inArray.
+
+### ToBase64String(byte[] inArray, int offset, int length)
+
+```csharp
+public static string ToBase64String(byte[] inArray, int offset, int length)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### FromBase64String(string inString)
+
+```csharp
+public static byte[] FromBase64String(string inString)
+```
+
+Converts the specified String, which encodes binary data as base 64 digits, to an equivalent 8-bit unsigned integer array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `inString` | `string` | Base64 encoded string to convert |
+
+**Returns** `byte[]` — An array of 8-bit unsigned integers equivalent to s.
+
+### FromBase64CharArray(char[] inString, int offset, int length)
+
+```csharp
+public static byte[] FromBase64CharArray(char[] inString, int offset, int length)
+```
+
+_No description available._
+
+**Returns** `byte[]`

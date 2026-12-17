@@ -1,0 +1,46 @@
+---
+title: "ResourceManager Class"
+sidebar_label: "ResourceManager"
+---
+
+# ResourceManager Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Resources`
+
+_No description available._
+
+```csharp
+public class ResourceManager
+```
+
+## Constructors
+
+### ResourceManager(string baseName, Assembly assembly)
+
+```csharp
+public ResourceManager(string baseName, Assembly assembly) : this(baseName, assembly, CultureInfo.CurrentUICulture.Name, true)
+```
+
+_No description available._
+
+## Methods
+
+### GetObject(short id)
+
+```csharp
+public object GetObject(short id)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### GetObject(short id, int offset, int length)
+
+```csharp
+public object GetObject(short id, int offset, int length)
+```
+
+_No description available._
+
+**Returns** `object`

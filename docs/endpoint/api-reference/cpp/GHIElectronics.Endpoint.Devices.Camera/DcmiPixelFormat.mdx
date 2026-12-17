@@ -1,0 +1,28 @@
+---
+title: "DcmiPixelFormat Enum"
+sidebar_label: "DcmiPixelFormat"
+---
+
+# DcmiPixelFormat Enum
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+What the camera sends to the DCMI
+
+```cpp
+enum class DcmiPixelFormat : int32_t {};
+```
+
+## Fields
+
+| Name | Value | Description |
+|---|---|---|
+| `Rgb565` | `0` | 16-bit RGB (5 red, 6 green, 5 blue bits), little endian: what the display shows |
+| `Yuyv` | `1` | YUV 4:2:2, two pixels in 4 bytes: Y0 U Y1 V |
+| `Uyvy` | `2` | YUV 4:2:2, two pixels in 4 bytes: U Y0 V Y1 |
+| `Jpeg` | `3` | JPEG made by the camera itself |
+| `BayerBggr8` | `4` | Raw 8-bit Bayer, blue-green / green-red rows |
+| `BayerGbrg8` | `5` | Raw 8-bit Bayer, green-blue / red-green rows |
+| `BayerGrbg8` | `6` | Raw 8-bit Bayer, green-red / blue-green rows |
+| `BayerRggb8` | `7` | Raw 8-bit Bayer, red-green / green-blue rows |
+

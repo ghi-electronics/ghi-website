@@ -31,6 +31,14 @@ public TextRun this[int index] { get; set; }
 
 Gets or sets the run at the given index.
 
+### IsSynchronized
+
+```csharp
+public bool IsSynchronized { get; }
+```
+
+Always false; access to the collection is not synchronized.
+
 ### SyncRoot
 
 ```csharp
@@ -120,3 +128,13 @@ public void CopyTo(Array array, int index)
 ```
 
 Copies the runs to the given array starting at the specified index.
+
+### GetEnumerator()
+
+```csharp
+public IEnumerator GetEnumerator()
+```
+
+Returns an enumerator over the runs in the collection.
+
+**Returns** `IEnumerator`

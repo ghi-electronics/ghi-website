@@ -1,0 +1,85 @@
+---
+title: "DcmiSettings Class"
+sidebar_label: "DcmiSettings"
+---
+
+# DcmiSettings Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+How the camera's wires behave: TinyCLR's SetActiveSettings, as one object. The values come from the camera's datasheet; a camera driver (for example `Ov9655Controller`) sets them itself.
+
+```python
+class DcmiSettings: ...
+```
+
+## Constructors
+
+### DcmiSettings()
+
+```python
+def __init__(self):
+```
+
+## Properties
+
+### ExtendedDataMode
+
+```python
+ExtendedDataMode: ExtendedDataMode  # @property / @setter
+```
+
+How many data wires carry each sample
+
+**Returns** `ExtendedDataMode`
+
+### HorizontalSyncPolarity
+
+```python
+HorizontalSyncPolarity: bool  # @property / @setter
+```
+
+The HSYNC level that means "between lines" (DCMI's HSPOL): true high, false low
+
+**Returns** `bool`
+
+### PixelClockPolarity
+
+```python
+PixelClockPolarity: bool  # @property / @setter
+```
+
+The pixel clock edge the data is taken on: true rising, false falling
+
+**Returns** `bool`
+
+### SourceClock
+
+```python
+SourceClock: int  # @property / @setter
+```
+
+The clock the board gives the camera, in Hz, while the DCMI is enabled. 0: the camera has its own clock, and the board's clock pin stays free. The board makes it by dividing its clock, so the rate it really runs at (`DcmiController.SourceClock`) can differ a little.
+
+**Returns** `int`
+
+### SynchronizationMode
+
+```python
+SynchronizationMode: SynchronizationMode  # @property / @setter
+```
+
+Separate sync wires, or sync codes in the data
+
+**Returns** `SynchronizationMode`
+
+### VerticalSyncPolarity
+
+```python
+VerticalSyncPolarity: bool  # @property / @setter
+```
+
+The VSYNC level that means "between frames" (DCMI's VSPOL): true high, false low
+
+**Returns** `bool`
+

@@ -16,16 +16,25 @@ Endpoint supports two display categories:
 For panels with a touchscreen, see [Touch Screen](touch-screen.mdx).
 
 The parallel display is driven through
-`GHIElectronics.Endpoint.Devices.Display`. Panel timings and backlight pin
-live in `/config/display.json`, so they are set once and the application
-simply opens, enables and flushes.
+`GHIElectronics.Endpoint.Devices.Display`. The device starts with the panel
+timings, backlight pin and logo saved in `/config/display.json`, so they are
+set once and the application simply opens, enables and flushes.
 
 ## Parallel display
 
-### One-time configuration
+### Settings at boot and in your application
 
-Write the panel's timings and backlight pin to the config partition. You
-only have to do this once per board (settings persist across reboots).
+Set the saved settings with **Configuration > Display...** in
+[Endpoint Config](../tools/endpoint-config.mdx): panel timings, backlight pin, the boot logo (a 24-bit BMP picture,
+copied to the device with **Add...**) and **Enable at boot**. This works the
+same whether the device starts from its SD card or its eMMC. Only parallel
+(RGB) displays are set there; SPI and I2C displays are driven by your
+application, with their own driver (see below).
+
+Your application can also change the settings while it runs, for example to
+try other timings. `SetSettings` changes them for this program only,
+`Enable` applies them, and `Save` keeps them for the next start. Without
+`Save`, the device starts again with the saved settings.
 
 <Tabs groupId="lang">
 <TabItem value="dotnet" label=".NET" default>
@@ -50,7 +59,8 @@ var settings = new DisplaySettings {
         BitsPerPixel = 16,                    // 16 = RGB565, 24 = RGB888
     },
 };
-DisplayController.SetSettings(settings);
+DisplayController.SetSettings(settings);   // this program only
+DisplayController.Save();                  // optional: the device starts with them too
 ```
 
 </TabItem>
@@ -78,7 +88,8 @@ settings.Parallel.HFrontPorch,  settings.Parallel.HBackPorch, settings.Parallel.
 settings.Parallel.VFrontPorch,  settings.Parallel.VBackPorch, settings.Parallel.VSync = 2, 2, 10
 settings.Parallel.BitsPerPixel = 16           # 16 = RGB565, 24 = RGB888
 
-DisplayController.SetSettings(settings)
+DisplayController.SetSettings(settings)   # this program only
+DisplayController.Save()                  # optional: the device starts with them too
 ```
 
 </TabItem>
@@ -109,7 +120,8 @@ parallel.VFrontPorch  = 2; parallel.VBackPorch = 2; parallel.VSync = 10;
 parallel.BitsPerPixel = 16;                   // 16 = RGB565, 24 = RGB888
 settings.Parallel = parallel;
 
-DisplayController::SetSettings(settings);
+DisplayController::SetSettings(settings);  // this program only
+DisplayController::Save();                 // optional: the device starts with them too
 ```
 
 </TabItem>

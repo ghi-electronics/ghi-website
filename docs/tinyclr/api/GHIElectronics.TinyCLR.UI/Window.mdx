@@ -13,7 +13,25 @@ Represents a top-level window that hosts content and is managed by the window ma
 public class Window : ContentControl
 ```
 
+## Constructors
+
+### Window()
+
+```csharp
+public Window()
+```
+
+Constructs a window object
+
 ## Properties
+
+### SizeToContent
+
+```csharp
+public SizeToContent SizeToContent { get; set; }
+```
+
+Auto size Window to its content's size
 
 ### Top
 
@@ -41,6 +59,14 @@ Determines if this window is always on the top.
 
 ## Methods
 
+### Show()
+
+```csharp
+public void Show()
+```
+
+Makes the window visible and brings it to the front, WPF-style. Use with `Hide` to switch between screens: `current.Hide(); next.Show();`. (Prefer this over the low-level `Topmost` property.)
+
 ### Hide()
 
 ```csharp
@@ -64,6 +90,14 @@ public void Close()
 ```
 
 Closes the window and removes it from the application and window manager.
+
+### MeasureOverride(int availableWidth, int availableHeight, out int desiredWidth, out int desiredHeight)
+
+```csharp
+protected override void MeasureOverride(int availableWidth, int availableHeight, out int desiredWidth, out int desiredHeight)
+```
+
+Measurement override. Implements content sizing logic.
 
 ### ArrangeOverride(int arrangeWidth, int arrangeHeight)
 

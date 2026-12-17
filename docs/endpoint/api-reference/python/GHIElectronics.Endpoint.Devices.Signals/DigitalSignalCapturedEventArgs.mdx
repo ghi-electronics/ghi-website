@@ -1,0 +1,57 @@
+---
+title: "DigitalSignalCapturedEventArgs Class"
+sidebar_label: "DigitalSignalCapturedEventArgs"
+---
+
+# DigitalSignalCapturedEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Signals`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Signals`
+
+What a capture measured, for `DigitalSignal.Captured`
+
+```python
+class DigitalSignalCapturedEventArgs(EventArgs): ...
+```
+
+## Properties
+
+### Aborted
+
+```python
+Aborted: bool  # @property
+```
+
+True if `DigitalSignal.Abort` (or Dispose) stopped the capture
+
+**Returns** `bool`
+
+### Durations
+
+```python
+Durations: IReadOnlyList[int]  # @property
+```
+
+The time between each edge and the next, in nanoseconds: as many as asked, or fewer if the timeout came first
+
+**Returns** `IReadOnlyList<long>`
+
+### InitialValue
+
+```python
+InitialValue: PinValue  # @property
+```
+
+The level during the first duration (High after a rising edge)
+
+**Returns** `PinValue`
+
+### Overrun
+
+```python
+Overrun: bool  # @property
+```
+
+True if edges came too close together and some were lost
+
+**Returns** `bool`
+

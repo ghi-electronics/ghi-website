@@ -60,7 +60,9 @@ function ppEval(expr, defined) {
 }
 
 function preprocess(src, defined) {
-  if (src.indexOf('#if') === -1) return src;
+  // Any directive (#pragma, #region, ... not only #if) must be blanked: a #pragma between a
+  // type header and its '{' otherwise hides the whole type (DateTime, TimeSpan in mscorlib).
+  if (!/^[ \t]*#/m.test(src)) return src;
   const lines = src.split('\n');
   const stack = []; // { active, taken, parentActive }
   const cur = () => stack.length ? stack[stack.length - 1].active : true;
@@ -679,7 +681,7 @@ function renderType(t) {
   L.push(`# ${prose(t.name)} ${cap(t.kind)}`);
   L.push('');
   const _meta = packageMeta(t.assembly);
-  L.push([`**NuGet:** \`${_meta.nuget}\``, `**Assembly:** \`${_meta.assembly}\``, `**Namespace:** \`${t.ns}\``].join('<br/>'));
+  L.push([`**NuGet:** \`${_meta.nuget}\``, `**Assembly:** \`${_meta.dll}\``, `**Namespace:** \`${t.ns}\``].join('<br/>'));
   L.push('');
   L.push(t.doc && t.doc.summary ? prose(t.doc.summary) : NODESC);
   L.push('');
@@ -820,8 +822,15 @@ for (const [parent, shim] of SHIM_PAIRS) SHIM_PARENT[shim] = parent;
 // else they're the same full id.
 function packageMeta(folder) {
   const parent = SHIM_PARENT[folder];
-  return { nuget: parent || folder, assembly: parent ? shortName(folder) : folder };
+  const assembly = parent ? shortName(folder) : folder;
+  return { nuget: parent || folder, assembly, dll: PACKAGE_DLL[folder] || assembly };
 }
+
+// Source folders whose name is not the NuGet id. GHIElectronics.TinyCLR.Core is built from
+// the mscorlib project: its pages live under the NuGet id, but the DLL is mscorlib.dll.
+const FOLDER_PACKAGE = { 'mscorlib': 'GHIElectronics.TinyCLR.Core' };
+const PACKAGE_FOLDER = Object.fromEntries(Object.entries(FOLDER_PACKAGE).map(([f, p]) => [p, f]));
+const PACKAGE_DLL = { 'GHIElectronics.TinyCLR.Core': 'mscorlib' };
 
 // Output folder name / URL segment for a package: the FULL assembly name
 // ("GHIElectronics.TinyCLR.Collections"), or the System.* assembly for the 6 compat
@@ -920,13 +929,14 @@ async function readPackageDescription(libsRoot, asm) {
   // Strip the repetitive trailing "for TinyCLR." that every nuspec description carries —
   // it reads as noise when all packages are listed together on the API overview table.
   const trim = (s) => s.replace(/\s*for TinyCLR\.?\s*$/i, '').trim();
+  const folder = PACKAGE_FOLDER[asm] || asm;
   try {
-    const nuspec = await fs.readFile(path.join(libsRoot, asm, asm + '.nuspec'), 'utf8');
+    const nuspec = await fs.readFile(path.join(libsRoot, folder, asm + '.nuspec'), 'utf8');
     const m = nuspec.match(/<description>([\s\S]*?)<\/description>/i);
     if (m && m[1].trim()) return trim(m[1].trim());
   } catch { /* no nuspec for this package */ }
   try {
-    const info = await fs.readFile(path.join(libsRoot, asm, 'Properties', 'AssemblyInfo.cs'), 'utf8');
+    const info = await fs.readFile(path.join(libsRoot, folder, 'Properties', 'AssemblyInfo.cs'), 'utf8');
     const m = info.match(/AssemblyDescription\("([^"]*)"\)/);
     if (m && m[1].trim()) return trim(m[1].trim());
   } catch { /* no AssemblyInfo */ }
@@ -962,7 +972,7 @@ function renderPinsBoardPage(board, allTypes) {
   const L = ['---', `title: ${yaml(board.name)}`, 'hide_title: true', `sidebar_label: ${yaml(board.name)}`, '---', '',
     `<h1 className="api-package-heading">${board.name}</h1>`, ''];
   const _meta = packageMeta(board.assembly);
-  L.push([`**NuGet:** \`${_meta.nuget}\``, `**Assembly:** \`${_meta.assembly}\``, `**Namespace:** \`${board.ns}\``].join('<br/>'), '');
+  L.push([`**NuGet:** \`${_meta.nuget}\``, `**Assembly:** \`${_meta.dll}\``, `**Namespace:** \`${board.ns}\``].join('<br/>'), '');
   if (board.doc && board.doc.summary) L.push(proseCell(board.doc.summary), '');
   const prefix = board.name + '.';
   const walk = (type) => {
@@ -989,16 +999,16 @@ async function main() {
   const outRoot = path.join(WEBSITE_ROOT, 'docs', 'tinyclr', 'api');
 
   let projectDirs = (await fs.readdir(libsRoot, { withFileTypes: true }))
-    .filter(e => e.isDirectory() && e.name.startsWith('GHIElectronics.TinyCLR.') && !e.name.endsWith('.Desktop'))
+    .filter(e => e.isDirectory() && (e.name.startsWith('GHIElectronics.TinyCLR.') || FOLDER_PACKAGE[e.name]) && !e.name.endsWith('.Desktop'))
     .map(e => e.name);
-  if (args.only) projectDirs = projectDirs.filter(n => n.includes(args.only));
+  if (args.only) projectDirs = projectDirs.filter(n => (FOLDER_PACKAGE[n] || n).includes(args.only));
 
   console.log(`[api] libraries root: ${libsRoot}`);
   console.log(`[api] ${projectDirs.length} project(s): ${projectDirs.join(', ')}`);
 
   const model = { types: [] };
   for (const proj of projectDirs) {
-    const assembly = proj;
+    const assembly = FOLDER_PACKAGE[proj] || proj;
     const files = await findCsFiles(path.join(libsRoot, proj));
     for (const f of files) {
       const src = preprocess(await fs.readFile(f, 'utf8'), new Set(PP_DEFINED));

@@ -12,14 +12,25 @@ The network driver for Endpoint.
 
 | Class | Summary |
 |---|---|
-| [NetworkController](./NetworkController.mdx) | One of the board's network interfaces, by type (Ethernet, WiFi, PC-shared). The system takes care of the hardware - an Ethernet controller matches the built-in PHY or any USB Ethernet adapter; a WiFi controller matches a built-in WiFi module or any WiFi USB stick. Enable / Disable apply synchronously and throw on failure (no interface present, bad settings, driver / DHCP failure). Settings persist in `/config/network.json` through `NetworkController.GetInterfaceSettings` / `NetworkController.SetInterfaceSettings`. Status (addresses, link, DNS, speed) is the standard `NetworkInformation.NetworkInterface` this controller exposes. |
+| [EthernetNetworkInterfaceSettings](./EthernetNetworkInterfaceSettings.mdx) | Settings for an Ethernet interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds which Ethernet to use. |
+| [NetworkController](./NetworkController.mdx) | One of the board's network interfaces, by type (Ethernet, WiFi, PC-shared). The system takes care of the hardware - an Ethernet controller matches the built-in PHY or any USB Ethernet adapter; a WiFi controller matches a built-in WiFi module or any WiFi USB stick. Enable / Disable apply synchronously and throw on failure (no interface present, bad settings, driver / DHCP failure). Settings live in the program: `NetworkController.GetInterfaceSettings` starts from the saved settings (`/config/network.json`), `NetworkController.SetInterfaceSettings` changes them for this program only, `NetworkController.Enable` applies them, and `NetworkController.Save` keeps them for the next start. Without Save, the board starts again with the saved settings. Ethernet and WiFi work at the same time; Ethernet carries the traffic when both reach the internet. Status (addresses, link, DNS, speed) is the standard `NetworkInformation.NetworkInterface` this controller exposes. |
 | [NetworkInterfaceSettings](./NetworkInterfaceSettings.mdx) | Settings for an Ethernet or PC-shared network interface (IP, routing, DNS, MAC pinning). Read with `NetworkController.GetInterfaceSettings` and apply with `NetworkController.SetInterfaceSettings`. For WiFi use `Network.WiFiNetworkInterfaceSettings`. |
-| [WiFiNetworkInterfaceSettings](./WiFiNetworkInterfaceSettings.mdx) | Settings for a WiFi interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds the SSID and password used to associate with the access point. |
+| [WiFiClient](./WiFiClient.mdx) | A device connected to the board's WiFi access point. |
+| [WiFiClientEventArgs](./WiFiClientEventArgs.mdx) | Event data for `NetworkController.ClientConnected` and `NetworkController.ClientDisconnected`. |
+| [WiFiNetworkInterfaceSettings](./WiFiNetworkInterfaceSettings.mdx) | Settings for a WiFi interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds the network name, password and mode. For an access point (`WiFiMode.AccessPoint`), `WiFiNetworkInterfaceSettings.Ssid`, `WiFiNetworkInterfaceSettings.Password` and `WiFiNetworkInterfaceSettings.Security` describe the board's own network, `NetworkInterfaceSettings.Address` and `NetworkInterfaceSettings.SubnetMask` are the board's own address (192.168.4.1 and 255.255.255.0 when not set), and the devices that join get an address from the board. |
 
 ## Enums
 
 | Enum | Summary |
 |---|---|
+| [EthernetPort](./EthernetPort.mdx) | Which Ethernet an Ethernet controller uses: the board's own port or a USB Ethernet adapter. Only one Ethernet works at a time. |
 | [NetworkType](./NetworkType.mdx) | What a network interface is, as the user sees it in network.json. The driver takes care of the hardware: an Ethernet value matches the board's built-in PHY or any USB Ethernet adapter; a WiFi value matches a built-in WiFi module or any WiFi USB stick. |
+| [WiFiMode](./WiFiMode.mdx) | Whether the WiFi joins a network or makes its own. |
 | [WiFiSecurityType](./WiFiSecurityType.mdx) | How a WiFi network authenticates clients. |
+
+## Delegates
+
+| Delegate | Summary |
+|---|---|
+| [WiFiClientEventHandler](./WiFiClientEventHandler.mdx) | Handler for `NetworkController.ClientConnected` and `NetworkController.ClientDisconnected`, on the library's thread. |
 

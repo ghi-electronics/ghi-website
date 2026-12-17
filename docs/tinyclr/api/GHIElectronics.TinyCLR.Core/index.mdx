@@ -1,0 +1,140 @@
+---
+title: "Index Struct"
+sidebar_label: "Index"
+---
+
+# Index Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public readonly struct Index
+```
+
+## Constructors
+
+### Index(int value, bool fromEnd)
+
+```csharp
+public Index(int value, bool fromEnd = false)
+```
+
+_No description available._
+
+## Properties
+
+### Start
+
+```csharp
+public static Index Start { get; }
+```
+
+_No description available._
+
+### End
+
+```csharp
+public static Index End { get; }
+```
+
+_No description available._
+
+### Value
+
+```csharp
+public int Value { get; }
+```
+
+_No description available._
+
+### IsFromEnd
+
+```csharp
+public bool IsFromEnd { get; }
+```
+
+_No description available._
+
+## Methods
+
+### FromStart(int value)
+
+```csharp
+public static Index FromStart(int value)
+```
+
+_No description available._
+
+**Returns** `Index`
+
+### FromEnd(int value)
+
+```csharp
+public static Index FromEnd(int value)
+```
+
+_No description available._
+
+**Returns** `Index`
+
+### GetOffset(int length)
+
+```csharp
+public int GetOffset(int length)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Equals(object value)
+
+```csharp
+public override bool Equals(object value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Equals(Index other)
+
+```csharp
+public bool Equals(Index other)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Index(int value)
+
+```csharp
+public static implicit operator Index(int value)
+```
+
+_No description available._
+
+**Returns** `operator`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`

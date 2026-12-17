@@ -13,7 +13,25 @@ A regular expression compiler class. This class compiles a pattern string into a
 public class RegexCompiler
 ```
 
+## Constructors
+
+### RegexCompiler()
+
+```csharp
+public RegexCompiler()
+```
+
+Constructor. Creates (initially empty) storage for a regular expression program.
+
 ## Properties
+
+### Instructions
+
+```csharp
+public char[] Instructions { get; }
+```
+
+The compiled program instruction buffer produced by the last compilation.
 
 ### Pattern
 

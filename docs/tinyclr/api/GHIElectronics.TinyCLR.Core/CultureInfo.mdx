@@ -1,0 +1,114 @@
+---
+title: "CultureInfo Class"
+sidebar_label: "CultureInfo"
+---
+
+# CultureInfo Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Globalization`
+
+_No description available._
+
+```csharp
+public class CultureInfo : IFormatProvider
+```
+
+## Constructors
+
+### CultureInfo(string name)
+
+```csharp
+public CultureInfo(string name)
+```
+
+_No description available._
+
+## Properties
+
+### InvariantCulture
+
+```csharp
+public static CultureInfo InvariantCulture { get; }
+```
+
+_No description available._
+
+### CurrentCulture
+
+```csharp
+public static CultureInfo CurrentCulture { get; }
+```
+
+_No description available._
+
+### CurrentUICulture
+
+```csharp
+public static CultureInfo CurrentUICulture { get; set; }
+```
+
+_No description available._
+
+### Parent
+
+```csharp
+public virtual CultureInfo Parent { get; }
+```
+
+_No description available._
+
+### Name
+
+```csharp
+public virtual string Name { get; }
+```
+
+_No description available._
+
+### NumberFormat
+
+```csharp
+public virtual NumberFormatInfo NumberFormat { get; }
+```
+
+_No description available._
+
+### DateTimeFormat
+
+```csharp
+public virtual DateTimeFormatInfo DateTimeFormat { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetCultures(CultureTypes types)
+
+```csharp
+public static CultureInfo[] GetCultures(CultureTypes types)
+```
+
+_No description available._
+
+**Returns** `CultureInfo[]`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### GetFormat(Type formatType)
+
+```csharp
+public virtual object GetFormat(Type formatType)
+```
+
+_No description available._
+
+**Returns** `object`

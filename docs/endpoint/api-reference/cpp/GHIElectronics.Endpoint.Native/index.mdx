@@ -13,5 +13,12 @@ Power and device information for Endpoint.
 | Class | Summary |
 |---|---|
 | [DeviceInformation](./DeviceInformation.mdx) | Board identity, firmware version, and boot/auto-run configuration helpers. |
-| [Power](./Power.mdx) | Reboot, shutdown and wake-up control for the Endpoint board. |
+| [Power](./Power.mdx) | Low power and restart, with the API of TinyCLR OS: `Power.Sleep` to pause the board until a pin or the RTC wakes it, `Power.Shutdown` to power it off until a wakeup pin or the RTC starts it again, `Power.Reset` to restart it, and `Power.GetResetSource` to learn why it started. |
+
+## Enums
+
+| Enum | Summary |
+|---|---|
+| [ResetSource](./ResetSource.mdx) | Reasons reported by `Power.GetResetSource`. |
+| [WakeupEdge](./WakeupEdge.mdx) | Polarity of the wakeup pins. |
 

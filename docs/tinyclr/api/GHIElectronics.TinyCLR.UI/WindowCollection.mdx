@@ -1,0 +1,78 @@
+---
+title: "WindowCollection Class"
+sidebar_label: "WindowCollection"
+---
+
+# WindowCollection Class
+
+**NuGet:** `GHIElectronics.TinyCLR.UI`<br/>**Assembly:** `GHIElectronics.TinyCLR.UI`<br/>**Namespace:** `GHIElectronics.TinyCLR.UI`
+
+WindowCollection can be used to interate over all the windows that have been opened in the current application.
+
+```csharp
+public sealed class WindowCollection : ICollection
+```
+
+## Constructors
+
+### WindowCollection()
+
+```csharp
+public WindowCollection()
+```
+
+Default Constructor
+
+## Properties
+
+### index]
+
+```csharp
+public Window this[int index] { get; }
+```
+
+Overloaded [] operator to access the WindowCollection list
+
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+Count property
+
+### IsSynchronized
+
+```csharp
+public bool IsSynchronized { get; }
+```
+
+IsSynchronized
+
+### SyncRoot
+
+```csharp
+public object SyncRoot { get; }
+```
+
+SyncRoot
+
+## Methods
+
+### GetEnumerator()
+
+```csharp
+public IEnumerator GetEnumerator()
+```
+
+GetEnumerator
+
+**Returns** `IEnumerator`
+
+### CopyTo(Window[] array, int index)
+
+```csharp
+public void CopyTo(Window[] array, int index)
+```
+
+CopyTo

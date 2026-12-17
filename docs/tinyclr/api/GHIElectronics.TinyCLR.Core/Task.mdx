@@ -1,0 +1,296 @@
+---
+title: "Task Class"
+sidebar_label: "Task"
+---
+
+# Task Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading.Tasks`
+
+_No description available._
+
+```csharp
+public class Task
+```
+
+## Properties
+
+### Status
+
+```csharp
+public TaskStatus Status { get; }
+```
+
+_No description available._
+
+### IsCompleted
+
+```csharp
+public bool IsCompleted { get; }
+```
+
+_No description available._
+
+### IsFaulted
+
+```csharp
+public bool IsFaulted { get; }
+```
+
+_No description available._
+
+### IsCanceled
+
+```csharp
+public bool IsCanceled { get; }
+```
+
+_No description available._
+
+### Exception
+
+```csharp
+public AggregateException Exception { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Task()
+
+```csharp
+public static readonly Task CompletedTask = new Task()
+```
+
+_No description available._
+
+**Returns** `Task CompletedTask = new`
+
+### GetAwaiter()
+
+```csharp
+public TaskAwaiter GetAwaiter()
+```
+
+_No description available._
+
+**Returns** `TaskAwaiter`
+
+### ConfigureAwait(bool continueOnCapturedContext)
+
+```csharp
+public ConfiguredTaskAwaitable ConfigureAwait(bool continueOnCapturedContext)
+```
+
+_No description available._
+
+**Returns** `ConfiguredTaskAwaitable`
+
+### Wait()
+
+```csharp
+public void Wait()
+```
+
+_No description available._
+
+### Wait(int millisecondsTimeout)
+
+```csharp
+public bool Wait(int millisecondsTimeout)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Delay(int millisecondsDelay)
+
+```csharp
+public static Task Delay(int millisecondsDelay)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### Delay(int millisecondsDelay, CancellationToken cancellationToken)
+
+```csharp
+public static Task Delay(int millisecondsDelay, CancellationToken cancellationToken)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### Run(Action action)
+
+```csharp
+public static Task Run(Action action)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### Run(Action action, CancellationToken cancellationToken)
+
+```csharp
+public static Task Run(Action action, CancellationToken cancellationToken)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### Run&lt;TResult>(Func&lt;TResult> function)
+
+```csharp
+public static Task<TResult> Run<TResult>(Func<TResult> function)
+```
+
+_No description available._
+
+**Returns** `Task<TResult>`
+
+### Run&lt;TResult>(Func&lt;TResult> function, CancellationToken cancellationToken)
+
+```csharp
+public static Task<TResult> Run<TResult>(Func<TResult> function, CancellationToken cancellationToken)
+```
+
+_No description available._
+
+**Returns** `Task<TResult>`
+
+### FromResult&lt;TResult>(TResult result)
+
+```csharp
+public static Task<TResult> FromResult<TResult>(TResult result)
+```
+
+_No description available._
+
+**Returns** `Task<TResult>`
+
+### FromException(Exception exception)
+
+```csharp
+public static Task FromException(Exception exception)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### FromException&lt;TResult>(Exception exception)
+
+```csharp
+public static Task<TResult> FromException<TResult>(Exception exception)
+```
+
+_No description available._
+
+**Returns** `Task<TResult>`
+
+### FromCanceled(CancellationToken cancellationToken)
+
+```csharp
+public static Task FromCanceled(CancellationToken cancellationToken)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### FromCanceled&lt;TResult>(CancellationToken cancellationToken)
+
+```csharp
+public static Task<TResult> FromCanceled<TResult>(CancellationToken cancellationToken)
+```
+
+_No description available._
+
+**Returns** `Task<TResult>`
+
+### WhenAll(params Task[] tasks)
+
+```csharp
+public static Task WhenAll(params Task[] tasks)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### WhenAll(IEnumerable&lt;Task> tasks)
+
+```csharp
+public static Task WhenAll(IEnumerable<Task> tasks)
+```
+
+_No description available._
+
+**Returns** `Task`
+
+### WhenAll&lt;TResult>(params Task&lt;TResult>[] tasks)
+
+```csharp
+public static Task<TResult[]> WhenAll<TResult>(params Task<TResult>[] tasks)
+```
+
+_No description available._
+
+**Returns** `Task<TResult[]>`
+
+### WhenAll&lt;TResult>(IEnumerable&lt;Task&lt;TResult>> tasks)
+
+```csharp
+public static Task<TResult[]> WhenAll<TResult>(IEnumerable<Task<TResult>> tasks)
+```
+
+_No description available._
+
+**Returns** `Task<TResult[]>`
+
+### WhenAny(params Task[] tasks)
+
+```csharp
+public static Task<Task> WhenAny(params Task[] tasks)
+```
+
+_No description available._
+
+**Returns** `Task<Task>`
+
+### WhenAny(IEnumerable&lt;Task> tasks)
+
+```csharp
+public static Task<Task> WhenAny(IEnumerable<Task> tasks)
+```
+
+_No description available._
+
+**Returns** `Task<Task>`
+
+### WhenAny&lt;TResult>(params Task&lt;TResult>[] tasks)
+
+```csharp
+public static Task<Task<TResult>> WhenAny<TResult>(params Task<TResult>[] tasks)
+```
+
+_No description available._
+
+**Returns** `Task<Task<TResult>>`
+
+### WhenAny&lt;TResult>(IEnumerable&lt;Task&lt;TResult>> tasks)
+
+```csharp
+public static Task<Task<TResult>> WhenAny<TResult>(IEnumerable<Task<TResult>> tasks)
+```
+
+_No description available._
+
+**Returns** `Task<Task<TResult>>`

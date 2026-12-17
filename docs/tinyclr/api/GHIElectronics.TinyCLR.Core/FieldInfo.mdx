@@ -1,0 +1,52 @@
+---
+title: "FieldInfo Class"
+sidebar_label: "FieldInfo"
+---
+
+# FieldInfo Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Reflection`
+
+_No description available._
+
+```csharp
+abstract public class FieldInfo : MemberInfo
+```
+
+## Properties
+
+### MemberType
+
+```csharp
+public override MemberTypes MemberType { get; }
+```
+
+_No description available._
+
+### FieldType
+
+```csharp
+public abstract Type FieldType { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetValue(object obj)
+
+```csharp
+public abstract object GetValue(object obj)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### SetValue(object obj, object value)
+
+```csharp
+public extern virtual void SetValue(object obj, object value)
+```
+
+_No description available._

@@ -1,0 +1,25 @@
+---
+title: "EPM815.Dcmi Class"
+sidebar_label: "EPM815.Dcmi"
+---
+
+# Dcmi Class
+
+**Package:** `GHIElectronics.Endpoint.Pins`<br/>**Namespace:** `GHIElectronics.Endpoint.Pins`
+
+The DCMI (parallel camera interface) of EPM815, for `DcmiController` (`GHIElectronics.Endpoint.Devices.Camera`). Its pins are free until a `DcmiController` is created, and given back when it is disposed.
+
+```cpp
+class Dcmi {};
+```
+
+## Fields
+
+### Dcmi1
+
+```cpp
+static constexpr std::string Dcmi1 = "DCMI";
+```
+
+The DCMI, 8-bit: PA4 (HSYNC), PG9 (VSYNC), PA6 (PIXCLK), PH9, PH10, PG10, PH12, PE4, PI4, PE5, PB9 (D0 to D7). PA13 gives the camera its clock from the board, only while that clock is on. Shares PA4 and PA6 with the ADC and DAC, PH10, PB9 and PE5 with PWM and DigitalSignal.
+

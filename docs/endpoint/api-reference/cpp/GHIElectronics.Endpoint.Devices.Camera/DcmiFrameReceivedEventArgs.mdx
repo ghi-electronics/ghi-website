@@ -1,0 +1,67 @@
+---
+title: "DcmiFrameReceivedEventArgs Class"
+sidebar_label: "DcmiFrameReceivedEventArgs"
+---
+
+# DcmiFrameReceivedEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+A picture from `DcmiController.FrameReceived`
+
+```cpp
+class DcmiFrameReceivedEventArgs : public EventArgs {};
+```
+
+## Properties
+
+### Data
+
+```cpp
+std::vector<uint8_t> Data() const;
+```
+
+The picture in its first `DcmiFrameReceivedEventArgs.Length` bytes. The array is used again for the next picture: copy what you keep after the handler returns.
+
+**Returns** `byte[]`
+
+### Height
+
+```cpp
+int32_t Height() const;
+```
+
+The picture's height in pixels
+
+**Returns** `int`
+
+### Length
+
+```cpp
+int32_t Length() const;
+```
+
+The bytes of the picture in `DcmiFrameReceivedEventArgs.Data`
+
+**Returns** `int`
+
+### PixelFormat
+
+```cpp
+DcmiPixelFormat PixelFormat() const;
+```
+
+What `DcmiFrameReceivedEventArgs.Data` holds (`DcmiPixelFormat.Jpeg` for JPEG output)
+
+**Returns** `DcmiPixelFormat`
+
+### Width
+
+```cpp
+int32_t Width() const;
+```
+
+The picture's width in pixels
+
+**Returns** `int`
+

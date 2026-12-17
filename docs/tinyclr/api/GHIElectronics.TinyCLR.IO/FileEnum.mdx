@@ -23,6 +23,16 @@ public FileEnum(string path, FileEnumFlags flags)
 
 Creates an enumerator over the entries matching the given flags under the path.
 
+## Properties
+
+### Current
+
+```csharp
+public object Current { get; }
+```
+
+_No description available._
+
 ## Methods
 
 ### MoveNext()
@@ -42,3 +52,19 @@ public void Reset()
 ```
 
 Resets the enumerator to the start.
+
+### Dispose(bool disposing)
+
+```csharp
+protected virtual void Dispose(bool disposing)
+```
+
+Releases the enumerator's resources and removes it from the open list.
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+_No description available._

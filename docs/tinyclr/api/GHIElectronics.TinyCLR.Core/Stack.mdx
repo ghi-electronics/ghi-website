@@ -1,0 +1,149 @@
+---
+title: "Stack Class"
+sidebar_label: "Stack"
+---
+
+# Stack Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections`
+
+An array implementation of a stack. Push can be O(n). Pop is O(1).
+
+```csharp
+public class Stack : ICollection, ICloneable
+```
+
+## Constructors
+
+### Stack()
+
+```csharp
+public Stack()
+```
+
+Initializes a new instance of the Stack class that is empty and has the default initial capacity.
+
+## Properties
+
+### Count
+
+```csharp
+public virtual int Count { get; }
+```
+
+Size of the stack
+
+### IsSynchronized
+
+```csharp
+public virtual bool IsSynchronized { get; }
+```
+
+Returns whether the current stack is synchornized. Always return false.
+
+### SyncRoot
+
+```csharp
+public virtual object SyncRoot { get; }
+```
+
+Gets an object that can be used to synchronize access to the Stack.
+
+## Methods
+
+### Clear()
+
+```csharp
+public extern virtual void Clear()
+```
+
+Removes all Objects from the Stack.
+
+### Clone()
+
+```csharp
+public virtual object Clone()
+```
+
+Creates a shallow copy of the Stack.
+
+**Returns** `object` — A shallow copy of the Stack.
+
+### Contains(object obj)
+
+```csharp
+public virtual bool Contains(object obj)
+```
+
+Determines whether an element is in the Stack.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `obj` | `object` | The Object to locate in the Stack. |
+
+**Returns** `bool` — true, if obj is found in the Stack; otherwise, false
+
+### CopyTo(Array array, int index)
+
+```csharp
+public virtual void CopyTo(Array array, int index)
+```
+
+Copies the Stack to an existing one-dimensional Array, starting at the specified array index.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `array` | `Array` | The one-dimensional Array that is the destination of the elements copied from Stack. |
+| `index` | `int` | The zero-based index in array at which copying begins. |
+
+### GetEnumerator()
+
+```csharp
+public virtual IEnumerator GetEnumerator()
+```
+
+Returns an IEnumerator for this Stack.
+
+**Returns** `IEnumerator` — An IEnumerator for the Stack.
+
+### Peek()
+
+```csharp
+public extern virtual object Peek()
+```
+
+Returns the object at the top of the Stack without removing it.
+
+**Returns** `object` — The Object at the top of the Stack.
+
+### Pop()
+
+```csharp
+public extern virtual object Pop()
+```
+
+Removes and returns the object at the top of the Stack.
+
+**Returns** `object` — The Object removed from the top of the Stack.
+
+### Push(object obj)
+
+```csharp
+public extern virtual void Push(object obj)
+```
+
+Inserts an object at the top of the Stack.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `obj` | `object` | The Object to push onto the Stack. |
+
+### ToArray()
+
+```csharp
+public virtual object[] ToArray()
+```
+
+Copies the Stack to a new array, in the same order Pop would return the items.
+
+**Returns** `object[]` — A new array containing copies of the elements of the Stack.
