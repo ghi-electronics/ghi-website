@@ -6,6 +6,7 @@ title: Release Notes
 
 ### Changes
 
+- **DigitalSignal.** Generate and measure digital signals with nanosecond timing, in .NET, Python and C/C++. The board's helper core does the timing, so it stays exact whatever your program is doing. See [Signal Control](features/signal-control.mdx).
 - **Endpoint Config.** A new Windows app to configure the board's network and display, install firmware and application updates, protect your application and write an image to a microSD card. It also installs [endpoint-cli](tools/endpoint-cli.mdx) for the same jobs from scripts. See [Endpoint Config](tools/endpoint-config.mdx).
 - **In-field update.** An update file (`.epu`) carries your application, a firmware update, or both. Install it with Endpoint Config, endpoint-cli, or from your own application with `InFieldUpdate` in .NET, Python and C/C++, from any source (a USB drive, the network). The board checks the new version after the restart and goes back to the previous one if it does not start. Any version can be installed, also the same or an older one. See [In-Field Update](features/update-and-security/in-field-update.mdx).
 - **Application protection** on EPM815: a project key, encrypted application files, protecting the application and locking the boot sources. Writing the key, protecting and locking use one-time memory and cannot be undone. See [Update and Security](features/update-and-security/index.mdx).
