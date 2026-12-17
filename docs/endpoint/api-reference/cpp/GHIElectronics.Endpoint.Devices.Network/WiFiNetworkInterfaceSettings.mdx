@@ -7,7 +7,7 @@ sidebar_label: "WiFiNetworkInterfaceSettings"
 
 **Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
 
-Settings for a WiFi interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds the SSID and password used to associate with the access point.
+Settings for a WiFi interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds the network name, password and mode. For an access point (`WiFiMode.AccessPoint`), `WiFiNetworkInterfaceSettings.Ssid`, `WiFiNetworkInterfaceSettings.Password` and `WiFiNetworkInterfaceSettings.Security` describe the board's own network, `NetworkInterfaceSettings.Address` and `NetworkInterfaceSettings.SubnetMask` are the board's own address (192.168.4.1 and 255.255.255.0 when not set), and the devices that join get an address from the board.
 
 ```cpp
 class WiFiNetworkInterfaceSettings : public NetworkInterfaceSettings {};
@@ -22,6 +22,50 @@ WiFiNetworkInterfaceSettings();
 ```
 
 ## Properties
+
+### Channel
+
+```cpp
+int32_t Channel() const;
+void Channel(int32_t value);
+```
+
+The access point's channel, 1 to 13. Not used by a client. Default: 6.
+
+**Returns** `int`
+
+### IsSsidHidden
+
+```cpp
+bool IsSsidHidden() const;
+void IsSsidHidden(bool value);
+```
+
+The access point does not broadcast its name: a device joins only when its user types it. Not used by a client. Default: false.
+
+**Returns** `bool`
+
+### MaxClients
+
+```cpp
+int32_t MaxClients() const;
+void MaxClients(int32_t value);
+```
+
+How many devices the access point accepts at once, 1 to 64; one more is refused. Not used by a client. Default: 8.
+
+**Returns** `int`
+
+### Mode
+
+```cpp
+WiFiMode Mode() const;
+void Mode(WiFiMode value);
+```
+
+Join a network, or make one. Default: `WiFiMode.Client`.
+
+**Returns** `WiFiMode`
 
 ### Password
 

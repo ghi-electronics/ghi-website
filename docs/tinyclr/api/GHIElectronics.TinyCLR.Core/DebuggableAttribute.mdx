@@ -1,0 +1,66 @@
+---
+title: "DebuggableAttribute Class"
+sidebar_label: "DebuggableAttribute"
+---
+
+# DebuggableAttribute Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Diagnostics`
+
+_No description available._
+
+```csharp
+public sealed class DebuggableAttribute : Attribute
+```
+
+## Constructors
+
+### DebuggableAttribute(bool isJITTrackingEnabled, bool isJITOptimizerDisabled)
+
+```csharp
+public DebuggableAttribute(bool isJITTrackingEnabled, bool isJITOptimizerDisabled)
+```
+
+_No description available._
+
+### DebuggableAttribute(DebuggingModes modes)
+
+```csharp
+public DebuggableAttribute(DebuggingModes modes)
+```
+
+_No description available._
+
+## Properties
+
+### DebuggingModes
+
+```csharp
+public enum DebuggingModes { }
+```
+
+_No description available._
+
+### IsJITTrackingEnabled
+
+```csharp
+public bool IsJITTrackingEnabled { get; }
+```
+
+_No description available._
+
+### IsJITOptimizerDisabled
+
+```csharp
+public bool IsJITOptimizerDisabled { get; }
+```
+
+_No description available._
+
+### DebuggingFlags
+
+```csharp
+public DebuggingModes DebuggingFlags { get; }
+```
+
+_No description available._

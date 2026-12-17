@@ -1,0 +1,82 @@
+---
+title: "AppDomain Class"
+sidebar_label: "AppDomain"
+---
+
+# AppDomain Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public sealed class AppDomain : MarshalByRefObject
+```
+
+## Properties
+
+### CurrentDomain
+
+```csharp
+public static AppDomain CurrentDomain { get; }
+```
+
+_No description available._
+
+### FriendlyName
+
+```csharp
+public string FriendlyName { get; }
+```
+
+_No description available._
+
+## Methods
+
+### CreateDomain(string friendlyName)
+
+```csharp
+public extern static AppDomain CreateDomain(string friendlyName)
+```
+
+_No description available._
+
+**Returns** `AppDomain`
+
+### CreateInstanceAndUnwrap(string assemblyName, string typeName)
+
+```csharp
+public object CreateInstanceAndUnwrap(string assemblyName, string typeName)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### Load(string assemblyString)
+
+```csharp
+public Assembly Load(string assemblyString)
+```
+
+_No description available._
+
+**Returns** `Assembly`
+
+### GetAssemblies()
+
+```csharp
+public extern Assembly[] GetAssemblies()
+```
+
+_No description available._
+
+**Returns** `Assembly[]`
+
+### Unload(AppDomain domain)
+
+```csharp
+public static extern void Unload(AppDomain domain)
+```
+
+_No description available._

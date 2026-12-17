@@ -1,0 +1,590 @@
+---
+title: "String Class"
+sidebar_label: "String"
+---
+
+# String Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public sealed class String : IComparable, IComparable<string>
+```
+
+## Constructors
+
+### String(char[] value, int startIndex, int length)
+
+```csharp
+public extern String(char[] value, int startIndex, int length)
+```
+
+_No description available._
+
+### String(char[] value)
+
+```csharp
+public extern String(char[] value)
+```
+
+_No description available._
+
+### String(char c, int count)
+
+```csharp
+public extern String(char c, int count)
+```
+
+_No description available._
+
+## Properties
+
+### index]
+
+```csharp
+public extern char this[int index] { get; }
+```
+
+_No description available._
+
+### Length
+
+```csharp
+public extern int Length { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Equals(object obj)
+
+```csharp
+public override bool Equals(object obj)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IsNullOrEmpty(string value)
+
+```csharp
+public static bool IsNullOrEmpty(string value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Format(string format, params object[] args)
+
+```csharp
+public static string Format(string format, params object[] args)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Format(IFormatProvider provider, string format, params object[] args)
+
+```csharp
+public static string Format(IFormatProvider provider, string format, params object[] args)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Equals(string a, string b)
+
+```csharp
+public extern static bool Equals(string a, string b)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### ==(string a, string b)
+
+```csharp
+public extern static bool operator ==(string a, string b)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(string a, string b)
+
+```csharp
+public extern static bool operator !=(string a, string b)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### ToCharArray()
+
+```csharp
+public extern char[] ToCharArray()
+```
+
+_No description available._
+
+**Returns** `char[]`
+
+### ToCharArray(int startIndex, int length)
+
+```csharp
+public extern char[] ToCharArray(int startIndex, int length)
+```
+
+_No description available._
+
+**Returns** `char[]`
+
+### Split(params char[] separator)
+
+```csharp
+public extern string[] Split(params char[] separator)
+```
+
+_No description available._
+
+**Returns** `string[]`
+
+### Split(char[] separator, int count)
+
+```csharp
+public extern string[] Split(char[] separator, int count)
+```
+
+_No description available._
+
+**Returns** `string[]`
+
+### Substring(int startIndex)
+
+```csharp
+public extern string Substring(int startIndex)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Substring(int startIndex, int length)
+
+```csharp
+public extern string Substring(int startIndex, int length)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Trim(params char[] trimChars)
+
+```csharp
+public extern string Trim(params char[] trimChars)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### TrimStart(params char[] trimChars)
+
+```csharp
+public extern string TrimStart(params char[] trimChars)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### TrimEnd(params char[] trimChars)
+
+```csharp
+public extern string TrimEnd(params char[] trimChars)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Compare(string strA, string strB)
+
+```csharp
+public extern static int Compare(string strA, string strB)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(object value)
+
+```csharp
+public extern int CompareTo(object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(string strB)
+
+```csharp
+public extern int CompareTo(string strB)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(char value)
+
+```csharp
+public extern int IndexOf(char value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(char value, int startIndex)
+
+```csharp
+public extern int IndexOf(char value, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(char value, int startIndex, int count)
+
+```csharp
+public extern int IndexOf(char value, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOfAny(char[] anyOf)
+
+```csharp
+public extern int IndexOfAny(char[] anyOf)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOfAny(char[] anyOf, int startIndex)
+
+```csharp
+public extern int IndexOfAny(char[] anyOf, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOfAny(char[] anyOf, int startIndex, int count)
+
+```csharp
+public extern int IndexOfAny(char[] anyOf, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(string value)
+
+```csharp
+public extern int IndexOf(string value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(string value, int startIndex)
+
+```csharp
+public extern int IndexOf(string value, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(string value, int startIndex, int count)
+
+```csharp
+public extern int IndexOf(string value, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(char value)
+
+```csharp
+public extern int LastIndexOf(char value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(char value, int startIndex)
+
+```csharp
+public extern int LastIndexOf(char value, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(char value, int startIndex, int count)
+
+```csharp
+public extern int LastIndexOf(char value, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOfAny(char[] anyOf)
+
+```csharp
+public extern int LastIndexOfAny(char[] anyOf)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOfAny(char[] anyOf, int startIndex)
+
+```csharp
+public extern int LastIndexOfAny(char[] anyOf, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOfAny(char[] anyOf, int startIndex, int count)
+
+```csharp
+public extern int LastIndexOfAny(char[] anyOf, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(string value)
+
+```csharp
+public extern int LastIndexOf(string value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(string value, int startIndex)
+
+```csharp
+public extern int LastIndexOf(string value, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(string value, int startIndex, int count)
+
+```csharp
+public extern int LastIndexOf(string value, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ToLower()
+
+```csharp
+public extern string ToLower()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToUpper()
+
+```csharp
+public extern string ToUpper()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Trim()
+
+```csharp
+public extern string Trim()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(object arg0)
+
+```csharp
+public static string Concat(object arg0)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(object arg0, object arg1)
+
+```csharp
+public static string Concat(object arg0, object arg1)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(object arg0, object arg1, object arg2)
+
+```csharp
+public static string Concat(object arg0, object arg1, object arg2)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(params object[] args)
+
+```csharp
+public static string Concat(params object[] args)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(string str0, string str1)
+
+```csharp
+public extern static string Concat(string str0, string str1)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(string str0, string str1, string str2)
+
+```csharp
+public extern static string Concat(string str0, string str1, string str2)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(string str0, string str1, string str2, string str3)
+
+```csharp
+public extern static string Concat(string str0, string str1, string str2, string str3)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Concat(params string[] values)
+
+```csharp
+public extern static string Concat(params string[] values)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Intern(string str)
+
+```csharp
+public static string Intern(string str)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### IsInterned(string str)
+
+```csharp
+public static string IsInterned(string str)
+```
+
+_No description available._
+
+**Returns** `string`
+
+## Fields
+
+### Empty
+
+```csharp
+public static readonly string Empty
+```
+
+_No description available._

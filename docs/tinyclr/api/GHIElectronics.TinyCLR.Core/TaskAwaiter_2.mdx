@@ -1,0 +1,52 @@
+---
+title: "TaskAwaiter<TResult> Struct"
+sidebar_label: "TaskAwaiter<TResult>"
+---
+
+# TaskAwaiter&lt;TResult> Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.CompilerServices`
+
+_No description available._
+
+```csharp
+public struct TaskAwaiter<TResult> : ICriticalNotifyCompletion
+```
+
+## Properties
+
+### IsCompleted
+
+```csharp
+public bool IsCompleted { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetResult()
+
+```csharp
+public TResult GetResult()
+```
+
+_No description available._
+
+**Returns** `TResult`
+
+### OnCompleted(Action continuation)
+
+```csharp
+public void OnCompleted(Action continuation)
+```
+
+_No description available._
+
+### UnsafeOnCompleted(Action continuation)
+
+```csharp
+public void UnsafeOnCompleted(Action continuation)
+```
+
+_No description available._

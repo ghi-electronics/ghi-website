@@ -1,0 +1,432 @@
+---
+title: "BitConverter Class"
+sidebar_label: "BitConverter"
+---
+
+# BitConverter Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public static class BitConverter
+```
+
+## Properties
+
+### IsLittleEndian
+
+```csharp
+extern public static bool IsLittleEndian { get; }
+```
+
+Indicates the byte order ("endianess") in which data is stored in this computer architecture.
+
+## Methods
+
+### DoubleToInt64Bits(double value)
+
+```csharp
+extern public static long DoubleToInt64Bits(double value)
+```
+
+Converts the specified double-precision floating point number to a 64-bit signed integer.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `double` | The number to convert. |
+
+**Returns** `long`
+
+### GetBytes(bool value)
+
+```csharp
+extern public static byte[] GetBytes(bool value)
+```
+
+Returns the specified Boolean value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `bool` | A Boolean value. |
+
+**Returns** `byte[]` — An array of bytes with length 1.
+
+### GetBytes(char value)
+
+```csharp
+extern public static byte[] GetBytes(char value)
+```
+
+Returns the specified Unicode character value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `char` | A character to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 2.
+
+### GetBytes(double value)
+
+```csharp
+extern public static byte[] GetBytes(double value)
+```
+
+Returns the specified double-precision floating point value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `double` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 8.
+
+### GetBytes(float value)
+
+```csharp
+extern public static byte[] GetBytes(float value)
+```
+
+Returns the specified single-precision floating point value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `float` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 4.
+
+### GetBytes(int value)
+
+```csharp
+extern public static byte[] GetBytes(int value)
+```
+
+Returns the specified 32-bit signed integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `int` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 4.
+
+### GetBytes(long value)
+
+```csharp
+extern public static byte[] GetBytes(long value)
+```
+
+Returns the specified 64-bit signed integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `long` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 8.
+
+### GetBytes(short value)
+
+```csharp
+extern public static byte[] GetBytes(short value)
+```
+
+Returns the specified 16-bit signed integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `short` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 2.
+
+### GetBytes(uint value)
+
+```csharp
+extern public static byte[] GetBytes(uint value)
+```
+
+Returns the specified 32-bit unsigned integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `uint` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 4.
+
+### GetBytes(ulong value)
+
+```csharp
+extern public static byte[] GetBytes(ulong value)
+```
+
+Returns the specified 64-bit unsigned integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `ulong` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 8.
+
+### GetBytes(ushort value)
+
+```csharp
+extern public static byte[] GetBytes(ushort value)
+```
+
+Returns the specified 16-bit unsigned integer value as an array of bytes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `ushort` | The number to convert. |
+
+**Returns** `byte[]` — An array of bytes with length 2.
+
+### GetBytes(byte[] buffer, uint[] patternTable)
+
+```csharp
+extern public static byte[] GetBytes(byte[] buffer, uint[] patternTable)
+```
+
+Organize an array with order from a pattern table The source array. The pattern table
+
+| Parameter | Type | Description |
+|---|---|---|
+| `buffer` | `byte[]` | The source array. |
+| `patternTable` | `uint[]` | The pattern table |
+
+**Returns** `byte[]`
+
+### Int64BitsToDouble(long value)
+
+```csharp
+extern public static double Int64BitsToDouble(long value)
+```
+
+Converts the specified 64-bit signed integer to a double-precision floating point number.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `long` | The number to convert. |
+
+**Returns** `double` — A double-precision floating point number whose value is equivalent to value.
+
+### ToBoolean(byte[] value, int startIndex)
+
+```csharp
+extern public static bool ToBoolean(byte[] value, int startIndex)
+```
+
+Returns a Boolean value converted from one byte at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `bool` — true if the byte at startIndex in value is nonzero; otherwise, false.
+
+### ToChar(byte[] value, int startIndex)
+
+```csharp
+extern public static char ToChar(byte[] value, int startIndex)
+```
+
+Returns a Unicode character converted from two bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `char` — A character formed by two bytes beginning at startIndex.
+
+### ToDouble(byte[] value, int startIndex)
+
+```csharp
+extern public static double ToDouble(byte[] value, int startIndex)
+```
+
+Returns a double-precision floating point number converted from eight bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `double` — A double precision floating point number formed by eight bytes beginning at startIndex.
+
+### ToInt16(byte[] value, int startIndex)
+
+```csharp
+extern public static short ToInt16(byte[] value, int startIndex)
+```
+
+Returns a 16-bit signed integer converted from two bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `short` — A 16-bit signed integer formed by two bytes beginning at startIndex.
+
+### ToInt32(byte[] value, int startIndex)
+
+```csharp
+extern public static int ToInt32(byte[] value, int startIndex)
+```
+
+Returns a 32-bit signed integer converted from four bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `int` — A 32-bit signed integer formed by four bytes beginning at startIndex.
+
+### ToInt64(byte[] value, int startIndex)
+
+```csharp
+extern public static long ToInt64(byte[] value, int startIndex)
+```
+
+Returns a 64-bit signed integer converted from eight bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `long` — A 64-bit signed integer formed by eight bytes beginning at startIndex.
+
+### ToSingle(byte[] value, int startIndex)
+
+```csharp
+extern public static float ToSingle(byte[] value, int startIndex)
+```
+
+Returns a single-precision floating point number converted from four bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `float` — A single-precision floating point number formed by four bytes beginning at startIndex.
+
+### ToString(byte[] value)
+
+```csharp
+extern public static string ToString(byte[] value)
+```
+
+Converts the numeric value of each element of a specified array of bytes to its equivalent hexadecimal string representation.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+
+**Returns** `string` — A String of hexadecimal pairs separated by hyphens, where each pair represents the corresponding element in value; for example, "7F-2C-4A".
+
+### ToString(byte[] value, int startIndex)
+
+```csharp
+extern public static string ToString(byte[] value, int startIndex)
+```
+
+Converts the numeric value of each element of a specified subarray of bytes to its equivalent hexadecimal string representation.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `string` — A String of hexadecimal pairs separated by hyphens, where each pair represents the corresponding element in a subarray of value; for example, "7F-2C-4A".
+
+### ToString(byte[] value, int startIndex, int length)
+
+```csharp
+extern public static string ToString(byte[] value, int startIndex, int length)
+```
+
+Converts the numeric value of each element of a specified subarray of bytes to its equivalent hexadecimal string representation.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+| `length` | `int` | The number of array elements in value to convert. |
+
+**Returns** `string` — A String of hexadecimal pairs separated by hyphens, where each pair represents the corresponding element in a subarray of value; for example, "7F-2C-4A".
+
+### ToUInt16(byte[] value, int startIndex)
+
+```csharp
+extern public static ushort ToUInt16(byte[] value, int startIndex)
+```
+
+Returns a 16-bit unsigned integer converted from two bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | An array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `ushort` — A 16-bit unsigned integer formed by two bytes beginning at startIndex.
+
+### ToUInt32(byte[] value, int startIndex)
+
+```csharp
+extern public static uint ToUInt32(byte[] value, int startIndex)
+```
+
+Returns a 32-bit unsigned integer converted from two bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | The array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `uint` — A 32-bit unsigned integer formed by two bytes beginning at startIndex.
+
+### ToUInt64(byte[] value, int startIndex)
+
+```csharp
+extern public static ulong ToUInt64(byte[] value, int startIndex)
+```
+
+Returns a 64-bit unsigned integer converted from two bytes at a specified position in a byte array.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `byte[]` | The array of bytes. |
+| `startIndex` | `int` | The starting position within value. |
+
+**Returns** `ulong` — A 64-bit unsigned integer formed by two bytes beginning at startIndex.
+
+### SwapEndianness(byte[] data, int groupSize)
+
+```csharp
+public static void SwapEndianness(byte[] data, int groupSize)
+```
+
+Swap endianness in byte The array of bytes. Group of bytes to be swapped
+
+| Parameter | Type | Description |
+|---|---|---|
+| `data` | `byte[]` | The array of bytes. |
+| `groupSize` | `int` | Group of bytes to be swapped |
+
+### SwapEndianness(byte[] data, int groupSize, int offset, int length)
+
+```csharp
+extern public static void SwapEndianness(byte[] data, int groupSize, int offset, int length)
+```
+
+Swap endianness in byte The array of bytes. Group of bytes to be swapped
+
+| Parameter | Type | Description |
+|---|---|---|
+| `data` | `byte[]` | The array of bytes. |
+| `groupSize` | `int` | Group of bytes to be swapped |
+| `offset` | `int` |  |
+| `length` | `int` |  |

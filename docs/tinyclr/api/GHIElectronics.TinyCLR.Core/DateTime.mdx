@@ -1,0 +1,518 @@
+---
+title: "DateTime Struct"
+sidebar_label: "DateTime"
+---
+
+# DateTime Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public struct DateTime : IFormattable, IComparable, IComparable<DateTime>
+```
+
+## Constructors
+
+### DateTime(long ticks)
+
+```csharp
+public DateTime(long ticks) : this(ticks, false)
+```
+
+_No description available._
+
+### DateTime(long ticks, DateTimeKind kind)
+
+```csharp
+public DateTime(long ticks, DateTimeKind kind) : this(ticks)
+```
+
+_No description available._
+
+### DateTime(int year, int month, int day)
+
+```csharp
+public DateTime(int year, int month, int day) : this(year, month, day, 0, 0, 0)
+```
+
+_No description available._
+
+### DateTime(int year, int month, int day, int hour, int minute, int second)
+
+```csharp
+public DateTime(int year, int month, int day, int hour, int minute, int second) : this(year, month, day, hour, minute, second, 0)
+```
+
+_No description available._
+
+### DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond)
+
+```csharp
+public extern DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond)
+```
+
+_No description available._
+
+## Properties
+
+### Date
+
+```csharp
+public DateTime Date { get; }
+```
+
+_No description available._
+
+### Day
+
+```csharp
+public int Day { get; }
+```
+
+_No description available._
+
+### DayOfWeek
+
+```csharp
+public DayOfWeek DayOfWeek { get; }
+```
+
+_No description available._
+
+### DayOfYear
+
+```csharp
+public int DayOfYear { get; }
+```
+
+_No description available._
+
+### Hour
+
+```csharp
+public int Hour { get; }
+```
+
+_No description available._
+
+### Kind
+
+```csharp
+public DateTimeKind Kind { get; }
+```
+
+_No description available._
+
+### Millisecond
+
+```csharp
+public int Millisecond { get; }
+```
+
+_No description available._
+
+### Minute
+
+```csharp
+public int Minute { get; }
+```
+
+_No description available._
+
+### Month
+
+```csharp
+public int Month { get; }
+```
+
+_No description available._
+
+### Now
+
+```csharp
+public static DateTime Now { get; }
+```
+
+_No description available._
+
+### UtcNow
+
+```csharp
+public static DateTime UtcNow { get; }
+```
+
+_No description available._
+
+### Second
+
+```csharp
+public int Second { get; }
+```
+
+_No description available._
+
+### Ticks
+
+```csharp
+public long Ticks { get; }
+```
+
+_No description available._
+
+### TimeOfDay
+
+```csharp
+public TimeSpan TimeOfDay { get; }
+```
+
+_No description available._
+
+### Today
+
+```csharp
+public static DateTime Today { get; }
+```
+
+_No description available._
+
+### Year
+
+```csharp
+public int Year { get; }
+```
+
+_No description available._
+
+## Methods
+
+### DateTime( MinTicks,  true)
+
+```csharp
+public static readonly DateTime MinValue = new DateTime(MinTicks, true)
+```
+
+_No description available._
+
+**Returns** `DateTime MinValue = new`
+
+### DateTime( MaxTicks,  true)
+
+```csharp
+public static readonly DateTime MaxValue = new DateTime(MaxTicks, true)
+```
+
+_No description available._
+
+**Returns** `DateTime MaxValue = new`
+
+### Add(TimeSpan val)
+
+```csharp
+public DateTime Add(TimeSpan val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddDays(double val)
+
+```csharp
+public DateTime AddDays(double val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddHours(double val)
+
+```csharp
+public DateTime AddHours(double val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddMilliseconds(double val)
+
+```csharp
+public DateTime AddMilliseconds(double val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddMinutes(double val)
+
+```csharp
+public DateTime AddMinutes(double val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddSeconds(double val)
+
+```csharp
+public DateTime AddSeconds(double val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### AddTicks(long val)
+
+```csharp
+public DateTime AddTicks(long val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### Compare(DateTime t1, DateTime t2)
+
+```csharp
+public static int Compare(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(object val)
+
+```csharp
+public int CompareTo(object val)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(DateTime value)
+
+```csharp
+public int CompareTo(DateTime value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### DaysInMonth(int year, int month)
+
+```csharp
+public extern static int DaysInMonth(int year, int month)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Equals(object val)
+
+```csharp
+public override bool Equals(object val)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Equals(DateTime t1, DateTime t2)
+
+```csharp
+public static bool Equals(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### SpecifyKind(DateTime value, DateTimeKind kind)
+
+```csharp
+public static DateTime SpecifyKind(DateTime value, DateTimeKind kind)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### Subtract(DateTime val)
+
+```csharp
+public TimeSpan Subtract(DateTime val)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### Subtract(TimeSpan val)
+
+```csharp
+public DateTime Subtract(TimeSpan val)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### ToLocalTime()
+
+```csharp
+public extern DateTime ToLocalTime()
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString(string format)
+
+```csharp
+public string ToString(string format)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString(string format, IFormatProvider formatProvider)
+
+```csharp
+public string ToString(string format, IFormatProvider formatProvider)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToUniversalTime()
+
+```csharp
+public extern DateTime ToUniversalTime()
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### +(DateTime d, TimeSpan t)
+
+```csharp
+public static DateTime operator +(DateTime d, TimeSpan t)
+```
+
+_No description available._
+
+**Returns** `DateTime operator`
+
+### -(DateTime d, TimeSpan t)
+
+```csharp
+public static DateTime operator -(DateTime d, TimeSpan t)
+```
+
+_No description available._
+
+**Returns** `DateTime operator`
+
+### -(DateTime d1, DateTime d2)
+
+```csharp
+public static TimeSpan operator -(DateTime d1, DateTime d2)
+```
+
+_No description available._
+
+**Returns** `TimeSpan operator`
+
+### ==(DateTime d1, DateTime d2)
+
+```csharp
+public static bool operator ==(DateTime d1, DateTime d2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(DateTime t1, DateTime t2)
+
+```csharp
+public static bool operator !=(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### &lt;(DateTime t1, DateTime t2)
+
+```csharp
+public static bool operator <(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### &lt;=(DateTime t1, DateTime t2)
+
+```csharp
+public static bool operator <=(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### >(DateTime t1, DateTime t2)
+
+```csharp
+public static bool operator >(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### >=(DateTime t1, DateTime t2)
+
+```csharp
+public static bool operator >=(DateTime t1, DateTime t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`

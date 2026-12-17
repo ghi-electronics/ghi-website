@@ -1,0 +1,350 @@
+---
+title: "Type Class"
+sidebar_label: "Type"
+---
+
+# Type Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public abstract class Type : MemberInfo, IReflect
+```
+
+## Properties
+
+### DeclaringType
+
+```csharp
+public extern override Type DeclaringType { get; }
+```
+
+_No description available._
+
+### Assembly
+
+```csharp
+public abstract Assembly Assembly { get; }
+```
+
+_No description available._
+
+### FullName
+
+```csharp
+public abstract string FullName { get; }
+```
+
+_No description available._
+
+### AssemblyQualifiedName
+
+```csharp
+public abstract string AssemblyQualifiedName { get; }
+```
+
+_No description available._
+
+### BaseType
+
+```csharp
+public abstract Type BaseType { get; }
+```
+
+_No description available._
+
+### IsNotPublic
+
+```csharp
+public extern bool IsNotPublic { get; }
+```
+
+_No description available._
+
+### IsPublic
+
+```csharp
+public extern bool IsPublic { get; }
+```
+
+_No description available._
+
+### IsClass
+
+```csharp
+public extern bool IsClass { get; }
+```
+
+_No description available._
+
+### IsInterface
+
+```csharp
+public extern bool IsInterface { get; }
+```
+
+_No description available._
+
+### IsValueType
+
+```csharp
+public extern bool IsValueType { get; }
+```
+
+_No description available._
+
+### IsAbstract
+
+```csharp
+public extern bool IsAbstract { get; }
+```
+
+_No description available._
+
+### IsEnum
+
+```csharp
+public extern bool IsEnum { get; }
+```
+
+_No description available._
+
+### IsSerializable
+
+```csharp
+public extern bool IsSerializable { get; }
+```
+
+_No description available._
+
+### IsArray
+
+```csharp
+public extern bool IsArray { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetType(string typeName)
+
+```csharp
+public static Type GetType(string typeName)
+```
+
+_No description available._
+
+**Returns** `Type`
+
+### InvokeMember(string name, BindingFlags invokeAttr, Binder binder, object target, object[] args)
+
+```csharp
+public extern object InvokeMember(string name, BindingFlags invokeAttr, Binder binder, object target, object[] args)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### GetTypeFromHandle(RuntimeTypeHandle handle)
+
+```csharp
+public extern static Type GetTypeFromHandle(RuntimeTypeHandle handle)
+```
+
+_No description available._
+
+**Returns** `Type`
+
+### GetConstructor(Type[] types)
+
+```csharp
+public extern ConstructorInfo GetConstructor(Type[] types)
+```
+
+_No description available._
+
+**Returns** `ConstructorInfo`
+
+### GetMethod(string name, Type[] types)
+
+```csharp
+public extern MethodInfo GetMethod(string name, Type[] types)
+```
+
+_No description available._
+
+**Returns** `MethodInfo`
+
+### GetMethod(string name, BindingFlags bindingAttr)
+
+```csharp
+public extern MethodInfo GetMethod(string name, BindingFlags bindingAttr)
+```
+
+_No description available._
+
+**Returns** `MethodInfo`
+
+### GetMethod(string name)
+
+```csharp
+public extern MethodInfo GetMethod(string name)
+```
+
+_No description available._
+
+**Returns** `MethodInfo`
+
+### GetMethods()
+
+```csharp
+public MethodInfo[] GetMethods()
+```
+
+_No description available._
+
+**Returns** `MethodInfo[]`
+
+### GetMethods(BindingFlags bindingAttr)
+
+```csharp
+abstract public MethodInfo[] GetMethods(BindingFlags bindingAttr)
+```
+
+_No description available._
+
+**Returns** `MethodInfo[]`
+
+### GetField(string name, BindingFlags bindingAttr)
+
+```csharp
+abstract public FieldInfo GetField(string name, BindingFlags bindingAttr)
+```
+
+_No description available._
+
+**Returns** `FieldInfo`
+
+### GetField(string name)
+
+```csharp
+public FieldInfo GetField(string name)
+```
+
+_No description available._
+
+**Returns** `FieldInfo`
+
+### GetFields()
+
+```csharp
+public FieldInfo[] GetFields()
+```
+
+_No description available._
+
+**Returns** `FieldInfo[]`
+
+### GetFields(BindingFlags bindingAttr)
+
+```csharp
+abstract public FieldInfo[] GetFields(BindingFlags bindingAttr)
+```
+
+_No description available._
+
+**Returns** `FieldInfo[]`
+
+### GetInterfaces()
+
+```csharp
+abstract public Type[] GetInterfaces()
+```
+
+_No description available._
+
+**Returns** `Type[]`
+
+### GetElementType()
+
+```csharp
+abstract public Type GetElementType()
+```
+
+_No description available._
+
+**Returns** `Type`
+
+### IsSubclassOf(Type c)
+
+```csharp
+public virtual bool IsSubclassOf(Type c)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### IsInstanceOfType(object o)
+
+```csharp
+public extern virtual bool IsInstanceOfType(object o)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ==(Type left, Type right)
+
+```csharp
+public static bool operator ==(Type left, Type right)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(Type left, Type right)
+
+```csharp
+public static bool operator !=(Type left, Type right)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### Equals(object obj)
+
+```csharp
+public override bool Equals(object obj)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`

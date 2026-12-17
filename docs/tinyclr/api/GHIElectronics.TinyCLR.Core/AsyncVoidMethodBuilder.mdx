@@ -1,0 +1,78 @@
+---
+title: "AsyncVoidMethodBuilder Struct"
+sidebar_label: "AsyncVoidMethodBuilder"
+---
+
+# AsyncVoidMethodBuilder Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.CompilerServices`
+
+_No description available._
+
+```csharp
+public struct AsyncVoidMethodBuilder
+```
+
+## Methods
+
+### Create()
+
+```csharp
+public static AsyncVoidMethodBuilder Create()
+```
+
+_No description available._
+
+**Returns** `AsyncVoidMethodBuilder`
+
+### Start&lt;TStateMachine>(ref TStateMachine stateMachine)
+
+```csharp
+public void Start<TStateMachine>(ref TStateMachine stateMachine) where TStateMachine : IAsyncStateMachine
+```
+
+_No description available._
+
+### SetStateMachine(IAsyncStateMachine stateMachine)
+
+```csharp
+public void SetStateMachine(IAsyncStateMachine stateMachine)
+```
+
+_No description available._
+
+### SetResult()
+
+```csharp
+public void SetResult()
+```
+
+_No description available._
+
+### SetException(Exception exception)
+
+```csharp
+public void SetException(Exception exception)
+```
+
+_No description available._
+
+### TStateMachine>(ref TAwaiter awaiter, ref TStateMachine stateMachine)
+
+```csharp
+public void AwaitOnCompleted<TAwaiter, TStateMachine>(ref TAwaiter awaiter, ref TStateMachine stateMachine) where TAwaiter : INotifyCompletion where TStateMachine : IAsyncStateMachine
+```
+
+_No description available._
+
+**Returns** `void AwaitOnCompleted<TAwaiter,`
+
+### TStateMachine>(ref TAwaiter awaiter, ref TStateMachine stateMachine)
+
+```csharp
+public void AwaitUnsafeOnCompleted<TAwaiter, TStateMachine>(ref TAwaiter awaiter, ref TStateMachine stateMachine) where TAwaiter : ICriticalNotifyCompletion where TStateMachine : IAsyncStateMachine
+```
+
+_No description available._
+
+**Returns** `void AwaitUnsafeOnCompleted<TAwaiter,`

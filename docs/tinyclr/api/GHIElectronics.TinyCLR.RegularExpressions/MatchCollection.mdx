@@ -15,6 +15,14 @@ public class MatchCollection : ICollection, IEnumerable
 
 ## Properties
 
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+Gets the number of matches.
+
 ### IsReadOnly
 
 ```csharp
@@ -48,6 +56,14 @@ public object SyncRoot { get; }
 Gets an object that can be used to synchronize access to the collection.
 
 ## Methods
+
+### CopyTo(Array array, int arrayIndex)
+
+```csharp
+public void CopyTo(Array array, int arrayIndex)
+```
+
+Copies all the elements of the collection to the given array starting at the given index.
 
 ### GetEnumerator()
 

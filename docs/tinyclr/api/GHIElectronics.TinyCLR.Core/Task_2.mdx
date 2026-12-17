@@ -1,0 +1,46 @@
+---
+title: "Task<TResult> Class"
+sidebar_label: "Task<TResult>"
+---
+
+# Task&lt;TResult> Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading.Tasks`
+
+_No description available._
+
+```csharp
+public class Task<TResult> : Task
+```
+
+## Properties
+
+### Result
+
+```csharp
+public TResult Result { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetAwaiter()
+
+```csharp
+public new TaskAwaiter<TResult> GetAwaiter()
+```
+
+_No description available._
+
+**Returns** `TaskAwaiter<TResult>`
+
+### ConfigureAwait(bool continueOnCapturedContext)
+
+```csharp
+public new ConfiguredTaskAwaitable<TResult> ConfigureAwait(bool continueOnCapturedContext)
+```
+
+_No description available._
+
+**Returns** `ConfiguredTaskAwaitable<TResult>`

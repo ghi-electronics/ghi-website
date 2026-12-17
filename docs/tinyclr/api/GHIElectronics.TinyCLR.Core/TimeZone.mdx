@@ -1,0 +1,102 @@
+---
+title: "TimeZone Class"
+sidebar_label: "TimeZone"
+---
+
+# TimeZone Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public abstract class TimeZone
+```
+
+## Constructors
+
+### TimeZone()
+
+```csharp
+protected TimeZone()
+```
+
+_No description available._
+
+## Properties
+
+### CurrentTimeZone
+
+```csharp
+public static TimeZone CurrentTimeZone { get; }
+```
+
+_No description available._
+
+### StandardName
+
+```csharp
+public abstract string StandardName { get; }
+```
+
+_No description available._
+
+### DaylightName
+
+```csharp
+public abstract string DaylightName { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetUtcOffset(DateTime time)
+
+```csharp
+public abstract TimeSpan GetUtcOffset(DateTime time)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### ToUniversalTime(DateTime time)
+
+```csharp
+public virtual DateTime ToUniversalTime(DateTime time)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### ToLocalTime(DateTime time)
+
+```csharp
+public virtual DateTime ToLocalTime(DateTime time)
+```
+
+_No description available._
+
+**Returns** `DateTime`
+
+### GetDaylightChanges(int year)
+
+```csharp
+public abstract DaylightTime GetDaylightChanges(int year)
+```
+
+_No description available._
+
+**Returns** `DaylightTime`
+
+### IsDaylightSavingTime(DateTime time)
+
+```csharp
+public virtual bool IsDaylightSavingTime(DateTime time)
+```
+
+_No description available._
+
+**Returns** `bool`

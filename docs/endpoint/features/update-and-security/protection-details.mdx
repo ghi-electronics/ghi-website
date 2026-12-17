@@ -1,0 +1,162 @@
+---
+title: "Protection Details"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Protecting the application makes the board run your product and nothing
+else. The board needs a [project key](project-key.mdx) first.
+
+| | Not protected | Protected |
+| --- | --- | --- |
+| Debugging (IDE, debug port) | Yes | Off |
+| Shell, file copy, deploy over USB | Yes | No |
+| Device information and key information | Yes | Yes |
+| Install update files made with the project key | Yes | Yes |
+| Restart, lock boot sources | Yes | Yes |
+| Remove the protection with the project key | | Yes |
+
+Your application runs the same either way. To change it on a protected
+board, install a new update file ([In-Field Update](in-field-update.mdx)).
+
+Protecting the application is a different thing from encrypting its files
+(**Encrypt files** when you make the update file): encrypted files stay
+unreadable on any board without your key, protected or not. Use both for
+full protection.
+
+## Protect the application
+
+Before protecting, make sure your application is installed and starts at
+boot (see [Application Protection](application-protection.mdx)): a
+protected board takes your application only as an update file.
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+In [Endpoint Config](../../tools/endpoint-config.mdx), choose
+**Security > Protect application**, read the warning and click **Yes**.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli protect
+```
+
+Type the board's serial number when asked, to confirm.
+
+</TabItem>
+</Tabs>
+
+The protection is burned into the board's chip.
+
+## Remove the protection
+
+:::warning[Removing the protection erases the board]
+Removing the protection **erases the board's applications and data**, and
+they cannot be brought back. That is what keeps your application safe: the
+board opens up again only once your application is gone.
+:::
+
+Removing the protection needs the board's project key. The project key
+stays in the board, and so do locked boot sources.
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+Choose **Security > Remove protection...**, choose the key file, then click
+**Yes** in the warning.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli unprotect MyApp.key
+```
+
+Type the board's serial number when asked, to confirm.
+
+</TabItem>
+</Tabs>
+
+A wrong key is refused and does not count.
+
+## How many times
+
+Protecting and removing the protection each burn one bit of the board's
+chip, so they are limited for the board's whole life:
+
+- protect: 4 times
+- remove the protection: 3 times
+
+So an application can be protected, unprotected and protected again three
+times, and the fourth protection is final. `endpoint-cli key info` shows how
+many are left.
+
+## Lock boot sources
+
+The board's chip can start from several sources: the eMMC on the board, an
+SD card and others. Turn off the ones your product does not use, so nobody
+can start other software on your board. This works before or after
+protecting the application.
+
+| Choice | The board starts from | Use when |
+| --- | --- | --- |
+| eMMC only | Its eMMC | Your product starts from the eMMC. The strongest protection |
+| eMMC and SD | Its eMMC or an SD card | Your product starts from an SD card |
+
+<Tabs groupId="tool">
+<TabItem value="config" label="Endpoint Config" default>
+
+Choose **Security > Lock boot sources**, then **Lock all except eMMC...**
+or **Lock all except eMMC and SD...**.
+
+</TabItem>
+<TabItem value="cli" label="Command line">
+
+```
+endpoint-cli lock-boot --allow emmc
+```
+
+or
+
+```
+endpoint-cli lock-boot --allow emmc,sd
+```
+
+Type the board's serial number when asked, to confirm.
+
+</TabItem>
+</Tabs>
+
+This is always for good and cannot be undone, not even by removing the
+protection. **eMMC only** is offered only when the board started from its
+eMMC, so you cannot lock out the source the board needs.
+
+## How strong is it
+
+Each step adds to the one before:
+
+| Step | What it keeps safe |
+| --- | --- |
+| Encrypt your files with the project key | Your code cannot be read from the board's storage or from a copy of it, on any board that does not hold your key |
+| Write the project key into the board | The board installs only update files made with your key |
+| Protect the application | Nobody can open a shell, copy files or debug over USB |
+| Lock boot sources | Nobody can start other software from the boot sources you turned off |
+
+**The strongest setting:** your files encrypted, the application protected,
+and the board starting from its eMMC with **eMMC only** kept. Use it for
+products that need strong protection.
+
+Know the limits:
+
+- No protection is absolute. Someone who has your board, special equipment
+  and deep knowledge of the chip may still get past these measures. Each
+  step above makes that harder and more costly.
+- Keeping the SD card as a boot source gives weaker protection than
+  **eMMC only**.
+- All boards of a product share one project key. Keep the key file as safe
+  as the product itself.
+- GHI Electronics is considering secure boot for a future firmware, to
+  strengthen this further.

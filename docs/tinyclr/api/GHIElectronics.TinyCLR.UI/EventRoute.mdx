@@ -12,3 +12,33 @@ Container for the route to be followed by a RoutedEvent when raised
 ```csharp
 public sealed class EventRoute
 ```
+
+## Constructors
+
+### EventRoute(RoutedEvent routedEvent)
+
+```csharp
+public EventRoute(RoutedEvent routedEvent)
+```
+
+Constructor for `EventRoute` given the associated `RoutedEvent`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `routedEvent` | `RoutedEvent` | Non-null `RoutedEvent` to be associated with this `EventRoute` |
+
+## Methods
+
+### Add(object target, RoutedEventHandler handler, bool handledEventsToo)
+
+```csharp
+public void Add(object target, RoutedEventHandler handler, bool handledEventsToo)
+```
+
+Adds this handler for the specified target to the route
+
+| Parameter | Type | Description |
+|---|---|---|
+| `target` | `object` | Target object whose handler is to be added to the route |
+| `handler` | `RoutedEventHandler` | Handler to be added to the route |
+| `handledEventsToo` | `bool` | Flag indicating whether or not the listener wants to hear about events that have already been handled |

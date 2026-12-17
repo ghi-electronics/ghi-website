@@ -1,0 +1,122 @@
+---
+title: "Range Struct"
+sidebar_label: "Range"
+---
+
+# Range Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public readonly struct Range
+```
+
+## Constructors
+
+### Range(Index start, Index end)
+
+```csharp
+public Range(Index start, Index end)
+```
+
+_No description available._
+
+## Properties
+
+### Start
+
+```csharp
+public Index Start { get; }
+```
+
+_No description available._
+
+### End
+
+```csharp
+public Index End { get; }
+```
+
+_No description available._
+
+### All
+
+```csharp
+public static Range All { get; }
+```
+
+_No description available._
+
+## Methods
+
+### StartAt(Index start)
+
+```csharp
+public static Range StartAt(Index start)
+```
+
+_No description available._
+
+**Returns** `Range`
+
+### EndAt(Index end)
+
+```csharp
+public static Range EndAt(Index end)
+```
+
+_No description available._
+
+**Returns** `Range`
+
+### GetOffsetAndLength(int length)
+
+```csharp
+public ValueTuple<int, int> GetOffsetAndLength(int length)
+```
+
+_No description available._
+
+**Returns** `ValueTuple<int, int>`
+
+### Equals(object value)
+
+```csharp
+public override bool Equals(object value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Equals(Range other)
+
+```csharp
+public bool Equals(Range other)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`

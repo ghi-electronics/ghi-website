@@ -1,0 +1,84 @@
+---
+title: "Delegate Class"
+sidebar_label: "Delegate"
+---
+
+# Delegate Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public abstract class Delegate
+```
+
+## Properties
+
+### Method
+
+```csharp
+extern public MethodInfo Method { get; }
+```
+
+_No description available._
+
+### Target
+
+```csharp
+extern public object Target { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Equals(object obj)
+
+```csharp
+public override extern bool Equals(object obj)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Combine(Delegate a, Delegate b)
+
+```csharp
+public static extern Delegate Combine(Delegate a, Delegate b)
+```
+
+_No description available._
+
+**Returns** `Delegate`
+
+### Remove(Delegate source, Delegate value)
+
+```csharp
+public static extern Delegate Remove(Delegate source, Delegate value)
+```
+
+_No description available._
+
+**Returns** `Delegate`
+
+### ==(Delegate d1, Delegate d2)
+
+```csharp
+public static extern bool operator ==(Delegate d1, Delegate d2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(Delegate d1, Delegate d2)
+
+```csharp
+public static extern bool operator !=(Delegate d1, Delegate d2)
+```
+
+_No description available._
+
+**Returns** `bool operator`

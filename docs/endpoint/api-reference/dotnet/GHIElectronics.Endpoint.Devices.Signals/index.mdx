@@ -1,0 +1,18 @@
+---
+title: "GHIElectronics.Endpoint.Devices.Signals"
+hide_title: true
+sidebar_label: Overview
+---
+
+<h1 className="api-package-heading">GHIElectronics.Endpoint.Devices.Signals</h1>
+
+Exact pin timing: DigitalSignal plays a list of durations (nanoseconds) on a pin and measures the durations between its edges, timed by the board's coprocessor, so the timing does not depend on what the program or Linux does meanwhile. The same classes as Python's and C++'s.
+
+## Classes
+
+| Class | Summary |
+|---|---|
+| [DigitalSignal](./DigitalSignal.mdx) | Plays a list of durations on a pin with exact timing, or measures the durations between the pin's edges. |
+| [DigitalSignalCapturedEventArgs](./DigitalSignalCapturedEventArgs.mdx) | What a capture measured, for `DigitalSignal.Captured` |
+| [DigitalSignalGeneratedEventArgs](./DigitalSignalGeneratedEventArgs.mdx) | How a signal ended, for `DigitalSignal.Generated` |
+

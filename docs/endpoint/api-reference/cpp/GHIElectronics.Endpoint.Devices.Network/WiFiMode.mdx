@@ -1,0 +1,22 @@
+---
+title: "WiFiMode Enum"
+sidebar_label: "WiFiMode"
+---
+
+# WiFiMode Enum
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+Whether the WiFi joins a network or makes its own.
+
+```cpp
+enum class WiFiMode : int32_t {};
+```
+
+## Fields
+
+| Name | Value | Description |
+|---|---|---|
+| `Client` | `0` | Joins an existing network. |
+| `AccessPoint` | `1` | The board makes its own network (access point) and gives an address to each device that joins it. |
+

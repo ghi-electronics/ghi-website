@@ -1,0 +1,96 @@
+---
+title: "Encoding Class"
+sidebar_label: "Encoding"
+---
+
+# Encoding Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Text`
+
+_No description available._
+
+```csharp
+public abstract class Encoding
+```
+
+## Properties
+
+### UTF8
+
+```csharp
+public static Encoding UTF8 { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetBytes(string s)
+
+```csharp
+public virtual byte[] GetBytes(string s)
+```
+
+_No description available._
+
+**Returns** `byte[]`
+
+### GetBytes(string s, int charIndex, int charCount, byte[] bytes, int byteIndex)
+
+```csharp
+public virtual int GetBytes(string s, int charIndex, int charCount, byte[] bytes, int byteIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### GetChars(byte[] bytes)
+
+```csharp
+public virtual char[] GetChars(byte[] bytes)
+```
+
+_No description available._
+
+**Returns** `char[]`
+
+### GetChars(byte[] bytes, int byteIndex, int byteCount)
+
+```csharp
+public virtual char[] GetChars(byte[] bytes, int byteIndex, int byteCount)
+```
+
+_No description available._
+
+**Returns** `char[]`
+
+### GetString(byte[] bytes)
+
+```csharp
+public virtual string GetString(byte[] bytes)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### GetString(byte[] bytes, int index, int count)
+
+```csharp
+public virtual string GetString(byte[] bytes, int index, int count)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### GetDecoder()
+
+```csharp
+public abstract Decoder GetDecoder()
+```
+
+_No description available._
+
+**Returns** `Decoder`

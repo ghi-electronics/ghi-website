@@ -1,0 +1,35 @@
+---
+title: "EthernetNetworkInterfaceSettings Class"
+sidebar_label: "EthernetNetworkInterfaceSettings"
+---
+
+# EthernetNetworkInterfaceSettings Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+Settings for an Ethernet interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds which Ethernet to use.
+
+```python
+class EthernetNetworkInterfaceSettings(NetworkInterfaceSettings): ...
+```
+
+## Constructors
+
+### EthernetNetworkInterfaceSettings()
+
+```python
+def __init__(self):
+```
+
+## Properties
+
+### Port
+
+```python
+Port: EthernetPort  # @property / @setter
+```
+
+The on-board port or a USB Ethernet adapter. Default: `EthernetPort.OnBoard`.
+
+**Returns** `EthernetPort`
+

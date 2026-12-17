@@ -1,0 +1,450 @@
+---
+title: "StringBuilder Class"
+sidebar_label: "StringBuilder"
+---
+
+# StringBuilder Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Text`
+
+A Micro Framework port of the Full Framework StringBuilder. Contributed by Julius Friedman.
+
+```csharp
+public sealed class StringBuilder
+```
+
+## Constructors
+
+### StringBuilder(string value, int startIndex, int length, int capacity)
+
+```csharp
+public StringBuilder(string value, int startIndex, int length, int capacity)
+```
+
+Initializes a new instance of the StringBuilder class from the specified substring and capacity.
+
+### StringBuilder(string value, int capacity)
+
+```csharp
+public StringBuilder(string value, int capacity) : this(value, 0, (value != null) ? value.Length : 0, capacity)
+```
+
+Initializes a new instance of the StringBuilder class using the specified string and capacity.
+
+### StringBuilder(int capacity, int maxCapacity)
+
+```csharp
+public StringBuilder(int capacity, int maxCapacity)
+```
+
+Initializes a new instance of the StringBuilder class that starts with a specified capacity and can grow to a specified maximum.
+
+### StringBuilder(int capacity)
+
+```csharp
+public StringBuilder(int capacity) : this(string.Empty, capacity)
+```
+
+Initializes a new instance of the StringBuilder class using the specified capacity.
+
+### StringBuilder(string value)
+
+```csharp
+public StringBuilder(string value) : this(value, 0x10)
+```
+
+Initializes a new instance of the StringBuilder class using the specified string.
+
+### StringBuilder()
+
+```csharp
+public StringBuilder() : this(0x10)
+```
+
+Initializes a new instance of the StringBuilder class.
+
+## Properties
+
+### MaxCapacity
+
+```csharp
+public int MaxCapacity { get; }
+```
+
+Gets the maximum capacity of this instance.
+
+### index]
+
+```csharp
+public char this[int index] { get; set; }
+```
+
+Gets or sets a character from the underlying buffer
+
+### Capacity
+
+```csharp
+public int Capacity { get; set; }
+```
+
+Gets or sets the maximum number of characters that can be contained in the memory allocated by the current instance.
+
+### Length
+
+```csharp
+public int Length { get; set; }
+```
+
+Gets or sets the length of the current StringBuilder object.
+
+## Methods
+
+### Clear()
+
+```csharp
+public StringBuilder Clear()
+```
+
+Removes all characters from the current StringBuilder instance.
+
+**Returns** `StringBuilder`
+
+### Append(bool value)
+
+```csharp
+public StringBuilder Append(bool value)
+```
+
+Appends the string representation of a specified Boolean value to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(byte value)
+
+```csharp
+public StringBuilder Append(byte value)
+```
+
+Appends the string representation of a specified 8-bit unsigned integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(char value)
+
+```csharp
+public StringBuilder Append(char value)
+```
+
+Appends the string representation of a specified Unicode character to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(double value)
+
+```csharp
+public StringBuilder Append(double value)
+```
+
+Appends the string representation of a specified double-precision floating-point number to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(short value)
+
+```csharp
+public StringBuilder Append(short value)
+```
+
+Appends the string representation of a specified 16-bit signed integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(char[] value)
+
+```csharp
+public StringBuilder Append(char[] value)
+```
+
+Appends the string representation of the Unicode characters in a specified array to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(int value)
+
+```csharp
+public StringBuilder Append(int value)
+```
+
+Appends the string representation of a specified 32-bit signed integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(long value)
+
+```csharp
+public StringBuilder Append(long value)
+```
+
+Appends the string representation of a specified 64-bit unsigned integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(object value)
+
+```csharp
+public StringBuilder Append(object value)
+```
+
+Appends the string representation of a specified object to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(string value)
+
+```csharp
+public StringBuilder Append(string value)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`
+
+### Append(sbyte value)
+
+```csharp
+public StringBuilder Append(sbyte value)
+```
+
+Appends the string representation of a specified 8-bit signed integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(float value)
+
+```csharp
+public StringBuilder Append(float value)
+```
+
+Appends the string representation of a specified double-precision floating-point number to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(ushort value)
+
+```csharp
+public StringBuilder Append(ushort value)
+```
+
+Appends the string representation of a specified 16-bit unsigned integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(uint value)
+
+```csharp
+public StringBuilder Append(uint value)
+```
+
+Appends the string representation of a specified 32-bit unsigned integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(ulong value)
+
+```csharp
+public StringBuilder Append(ulong value)
+```
+
+Appends the string representation of a specified 64-bit unsigned integer to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(string value, int startIndex, int count)
+
+```csharp
+public StringBuilder Append(string value, int startIndex, int count)
+```
+
+Appends a copy of a specified substring to this instance.
+
+**Returns** `StringBuilder`
+
+### Append(char[] value, int startIndex, int charCount)
+
+```csharp
+public StringBuilder Append(char[] value, int startIndex, int charCount)
+```
+
+Appends the string representation of a specified subarray of Unicode characters to this instance
+
+**Returns** `StringBuilder`
+
+### Append(char value, int repeatCount)
+
+```csharp
+public StringBuilder Append(char value, int repeatCount)
+```
+
+Appends a specified number of copies of the string representation of a Unicode character to this instance.
+
+**Returns** `StringBuilder`
+
+### Remove(int startIndex, int length)
+
+```csharp
+public StringBuilder Remove(int startIndex, int length)
+```
+
+Removes the specified range of characters from this instance.
+
+**Returns** `StringBuilder`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+Converts the value of this instance to a String. (Overrides Object.ToString().)
+
+**Returns** `string`
+
+### ToString(int startIndex, int length)
+
+```csharp
+public string ToString(int startIndex, int length)
+```
+
+Converts the value of a substring of this instance to a String.
+
+**Returns** `string`
+
+### Insert(int index, string value, int count)
+
+```csharp
+public StringBuilder Insert(int index, string value, int count)
+```
+
+Inserts one or more copies of a specified string into this instance at the specified character position.
+
+**Returns** `StringBuilder`
+
+### Insert(int index, char[] value, int startIndex, int charCount)
+
+```csharp
+public StringBuilder Insert(int index, char[] value, int startIndex, int charCount)
+```
+
+Inserts the string representation of a specified subarray of Unicode characters into this instance at the specified character position.
+
+**Returns** `StringBuilder`
+
+### Replace(char oldChar, char newChar, int startIndex, int count)
+
+```csharp
+public StringBuilder Replace(char oldChar, char newChar, int startIndex, int count)
+```
+
+Replaces, within a substring of this instance, all occurrences of a specified character with another specified character.
+
+**Returns** `StringBuilder`
+
+### Replace(char oldChar, char newChar)
+
+```csharp
+public StringBuilder Replace(char oldChar, char newChar)
+```
+
+Replaces all occurrences of a specified character in this instance with another specified character.
+
+**Returns** `StringBuilder`
+
+### Replace(string oldValue, string newValue, int startIndex, int count)
+
+```csharp
+public StringBuilder Replace(string oldValue, string newValue, int startIndex, int count)
+```
+
+Replaces, within a substring of this instance, all occurrences of a specified string with another specified string.
+
+**Returns** `StringBuilder`
+
+### Replace(string oldValue, string newValue)
+
+```csharp
+public StringBuilder Replace(string oldValue, string newValue)
+```
+
+Replaces all occurrences of a specified string in this instance with another specified string.
+
+**Returns** `StringBuilder`
+
+### AppendLine(string str)
+
+```csharp
+public StringBuilder AppendLine(string str)
+```
+
+Append the provided line along with a new line.
+
+**Returns** `StringBuilder`
+
+### AppendLine()
+
+```csharp
+public StringBuilder AppendLine()
+```
+
+Appends a NewLine onto the String
+
+**Returns** `StringBuilder`
+
+### AppendFormat(string format, object arg0)
+
+```csharp
+public StringBuilder AppendFormat(string format, object arg0)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`
+
+### AppendFormat(string format, object arg0, object arg1)
+
+```csharp
+public StringBuilder AppendFormat(string format, object arg0, object arg1)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`
+
+### AppendFormat(string format, object arg0, object arg1, object arg2)
+
+```csharp
+public StringBuilder AppendFormat(string format, object arg0, object arg1, object arg2)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`
+
+### AppendFormat(string format, params object[] args)
+
+```csharp
+public StringBuilder AppendFormat(string format, params object[] args)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`
+
+### AppendFormat(IFormatProvider provider, string format, params object[] args)
+
+```csharp
+public StringBuilder AppendFormat(IFormatProvider provider, string format, params object[] args)
+```
+
+_No description available._
+
+**Returns** `StringBuilder`

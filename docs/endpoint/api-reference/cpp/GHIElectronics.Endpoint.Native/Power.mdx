@@ -7,60 +7,76 @@ sidebar_label: "Power"
 
 **Package:** `GHIElectronics.Endpoint.Native`<br/>**Namespace:** `GHIElectronics.Endpoint.Native`
 
-Reboot, shutdown and wake-up control for the Endpoint board.
+Low power and restart, with the API of TinyCLR OS: `Power.Sleep` to pause the board until a pin or the RTC wakes it, `Power.Shutdown` to power it off until a wakeup pin or the RTC starts it again, `Power.Reset` to restart it, and `Power.GetResetSource` to learn why it started.
 
 ```cpp
 class Power {};
 ```
 
-## Nested Types
+### Remarks
 
-| Type | Kind | Summary |
-|---|---|---|
-| [Power.WakeupPin](./Power_WakeupPin.mdx) | Enum | GPIO pins the power block can monitor to wake the system from standby. |
+The board's USB connection to the PC ends while the board sleeps or is off, so a debugging session ends too. The RESET button always starts the board again. To keep the RTC's time while the board is off, charge its backup supercapacitor with `RtcController.SetChargeMode`.
 
 ## Methods
 
-### EnableWakeup(WakeupPin wakeupPin, PinEventTypes edge)
+### GetResetSource()
 
 ```cpp
-static void EnableWakeup(WakeupPin wakeupPin, PinEventTypes edge);
+static ResetSource GetResetSource();
 ```
 
-Arms a GPIO wake-up input so a transition on it brings the system out of standby.
+Why the board started this time.
+
+**Returns** `ResetSource`
+
+### Reset()
+
+```cpp
+static void Reset();
+```
+
+Restarts the board. The program runs again if it is set to start at boot.
+
+### Shutdown(int wakeupPins, DateTime wakeupTime)
+
+```cpp
+static void Shutdown(int32_t wakeupPins, DateTime wakeupTime);
+```
+
+Powers the board off until one of the wakeup pins changes with `Power.WakeupEdge` or the RTC reaches the wakeup time. The board then starts again from the beginning: `Power.GetResetSource` tells which woke it. Does not return.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `wakeupPin` | `WakeupPin` | The pin to monitor. See `Power.WakeupPin`. |
-| `edge` | `PinEventTypes` | `PinEventTypes.Rising` wakes on a high level with pull-down enabled; `PinEventTypes.Falling` wakes on a low level with pull-up enabled. `PinEventTypes.None` is not supported and throws. |
+| `wakeupPins` | `int` | OR-combined `WakeupPin` values of the board, for example `EPM815.WakeupPin.PA0 \| EPM815.WakeupPin.PC13`, or `0` for the RTC only. |
+| `wakeupTime` | `DateTime` | When the RTC starts the board, within a month; `DateTime.MaxValue` for pins only. |
 
-### EnableWakeup(DateTime dtWakeup, WakeupPin wakeupPin, PinEventTypes edge)
+### Sleep()
 
 ```cpp
-static void EnableWakeup(DateTime dtWakeup, WakeupPin wakeupPin, PinEventTypes edge);
+static void Sleep();
 ```
 
-Arms an RTC alarm and, optionally, a GPIO wake-up input so either event brings the system out of standby. The RTC alarm is scheduled via `rtcwake`; pass `DateTime.MaxValue` to skip the RTC and arm only the pin.
+Pauses the board in low power until a watched GPIO pin changes: one with a `GpioController` callback or `WaitForEvent` for its edge. Then returns, with the program and its state as they were.
+
+### Sleep(DateTime wakeupTime)
+
+```cpp
+static void Sleep(DateTime wakeupTime);
+```
+
+Pauses the board in low power until a watched GPIO pin changes or the wakeup time comes. Then returns, with the program and its state as they were.
 
 | Parameter | Type | Description |
 |---|---|---|
-| `dtWakeup` | `DateTime` | Absolute time at which to wake. Use `DateTime.MaxValue` for no RTC alarm. |
-| `wakeupPin` | `WakeupPin` | Optional wake-up pin; defaults to `WakeupPin.None` (no pin wake). |
-| `edge` | `PinEventTypes` | Active edge for the pin wake. Defaults to `PinEventTypes.Rising`. `PinEventTypes.None` is not supported and throws. |
+| `wakeupTime` | `DateTime` | When the RTC wakes the board, within a month; `DateTime.MaxValue` for pins only. |
 
-### Reboot()
+## Fields
 
-```cpp
-static void Reboot();
-```
-
-Reboots the board by invoking `reboot`. The call does not return once the system restarts.
-
-### Shutdown()
+### WakeupEdge
 
 ```cpp
-static void Shutdown();
+static WakeupEdge WakeupEdge;
 ```
 
-Puts the board into standby by programming the power and clock registers directly. Blocks forever in a wait-for-interrupt loop; execution resumes only after a wake-up event resets the processor.
+Polarity used by `Power.Shutdown` when waking from a pin. Applies to every pin in the wakeup mask.
 

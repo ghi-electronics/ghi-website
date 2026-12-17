@@ -1,0 +1,188 @@
+---
+title: "Guid Struct"
+sidebar_label: "Guid"
+---
+
+# Guid Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public struct Guid : IFormattable, IComparable, IComparable<Guid>
+```
+
+## Constructors
+
+### Guid(int a, short b, short c, byte d, byte e, byte f, byte g, byte h, byte i, byte j, byte k)
+
+```csharp
+public Guid(int a, short b, short c, byte d, byte e, byte f, byte g, byte h, byte i, byte j, byte k)
+```
+
+Initializes an instanace of the Guid class.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `a` | `int` | The first 4 bytes of the Guid. |
+| `b` | `short` | The next 2 bytes of the Guid. |
+| `c` | `short` | The next 2 bytes of the Guid. |
+| `d` | `byte` | The next byte of the Guid. |
+| `e` | `byte` | The next byte of the Guid. |
+| `f` | `byte` | The next byte of the Guid. |
+| `g` | `byte` | The next byte of the Guid. |
+| `h` | `byte` | The next byte of the Guid. |
+| `i` | `byte` | The next byte of the Guid. |
+| `j` | `byte` | The next byte of the Guid. |
+| `k` | `byte` | The next byte of the Guid. |
+
+### Guid(uint a, ushort b, ushort c, byte d, byte e, byte f, byte g, byte h, byte i, byte j, byte k)
+
+```csharp
+public Guid(uint a, ushort b, ushort c, byte d, byte e, byte f, byte g, byte h, byte i, byte j, byte k)
+```
+
+Initializes an instanace of the Guid class.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `a` | `uint` | The first 4 bytes of the Guid. |
+| `b` | `ushort` | The next 2 bytes of the Guid. |
+| `c` | `ushort` | The next 2 bytes of the Guid. |
+| `d` | `byte` | The next byte of the Guid. |
+| `e` | `byte` | The next byte of the Guid. |
+| `f` | `byte` | The next byte of the Guid. |
+| `g` | `byte` | The next byte of the Guid. |
+| `h` | `byte` | The next byte of the Guid. |
+| `i` | `byte` | The next byte of the Guid. |
+| `j` | `byte` | The next byte of the Guid. |
+| `k` | `byte` | The next byte of the Guid. |
+
+### Guid(byte[] b)
+
+```csharp
+public Guid(byte[] b)
+```
+
+Initializes an instance of the Guid class
+
+| Parameter | Type | Description |
+|---|---|---|
+| `b` | `byte[]` | A 16 element byte array containing the values with which to initialize the Guid. |
+
+## Methods
+
+### Guid( 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0)
+
+```csharp
+public static readonly Guid Empty = new Guid(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+```
+
+A read-only instance of the Guid class which consists of all zeros.
+
+**Returns** `Guid Empty = new`
+
+### CompareTo(object value)
+
+```csharp
+public int CompareTo(object value)
+```
+
+Compares this instance to another Guid instance and returns an indication of their relative values
+
+| Parameter | Type | Description |
+|---|---|---|
+| `value` | `object` | Guid instance to compare, or null. |
+
+**Returns** `int` — Indication of the relative values (0 = equal, -1 = this instance less, +1 = this instance greater)
+
+### CompareTo(Guid value)
+
+```csharp
+public int CompareTo(Guid value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ToByteArray()
+
+```csharp
+public byte[] ToByteArray()
+```
+
+Gets the instance value as a byte array
+
+**Returns** `byte[]` — 16 element byte array containing the value of the Guid instance.
+
+### ToString(string format, IFormatProvider formatProvider)
+
+```csharp
+public string ToString(string format, IFormatProvider formatProvider)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ==(Guid a, Guid b)
+
+```csharp
+public static bool operator ==(Guid a, Guid b)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(Guid a, Guid b)
+
+```csharp
+public static bool operator !=(Guid a, Guid b)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### Equals(object obj)
+
+```csharp
+public override bool Equals(object obj)
+```
+
+Overriden. Compares this instance to another Guid and returns whether they are equal or not.
+
+**Returns** `bool`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+Overriden. Returns a hash value for the Guid instance.
+
+**Returns** `int`
+
+### NewGuid()
+
+```csharp
+public static Guid NewGuid()
+```
+
+_No description available._
+
+**Returns** `Guid`

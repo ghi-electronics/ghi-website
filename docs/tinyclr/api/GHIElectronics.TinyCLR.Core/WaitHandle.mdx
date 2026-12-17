@@ -1,0 +1,86 @@
+---
+title: "WaitHandle Class"
+sidebar_label: "WaitHandle"
+---
+
+# WaitHandle Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading`
+
+_No description available._
+
+```csharp
+public abstract class WaitHandle : MarshalByRefObject
+```
+
+## Methods
+
+### WaitOne(int millisecondsTimeout, bool exitContext)
+
+```csharp
+extern public virtual bool WaitOne(int millisecondsTimeout, bool exitContext)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### WaitOne()
+
+```csharp
+public virtual bool WaitOne()
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### WaitAll(WaitHandle[] waitHandles, int millisecondsTimeout, bool exitContext)
+
+```csharp
+public static bool WaitAll(WaitHandle[] waitHandles, int millisecondsTimeout, bool exitContext)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### WaitAll(WaitHandle[] waitHandles)
+
+```csharp
+public static bool WaitAll(WaitHandle[] waitHandles)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### WaitAny(WaitHandle[] waitHandles, int millisecondsTimeout, bool exitContext)
+
+```csharp
+public static int WaitAny(WaitHandle[] waitHandles, int millisecondsTimeout, bool exitContext)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### WaitAny(WaitHandle[] waitHandles)
+
+```csharp
+public static int WaitAny(WaitHandle[] waitHandles)
+```
+
+_No description available._
+
+**Returns** `int`
+
+## Fields
+
+### WaitTimeout
+
+```csharp
+public const int WaitTimeout
+```
+
+_No description available._

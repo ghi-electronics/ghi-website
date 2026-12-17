@@ -119,9 +119,17 @@ The built-in display controller for this board, or null if `/config/display.json
 static DisplaySettings GetSettings();
 ```
 
-Reads the built-in display's settings from `/config/display.json`. Changes to the returned object do nothing until passed back to `DisplayController.SetSettings`.
+This program's settings for the built-in display: the saved settings (`/config/display.json`) until `DisplayController.SetSettings` changes them. Changes to the returned object do nothing until passed back to `DisplayController.SetSettings`.
 
 **Returns** `DisplaySettings`
+
+### Save()
+
+```cpp
+static void Save();
+```
+
+Saves this program's settings to `/config/display.json`, so the board starts with them and later programs read them.
 
 ### SetSettings(DisplaySettings settings)
 
@@ -129,7 +137,7 @@ Reads the built-in display's settings from `/config/display.json`. Changes to th
 static void SetSettings(const DisplaySettings& settings);
 ```
 
-Writes the settings to `/config/display.json` (persisted across reboots). Does NOT apply them to the live panel - call `DisplayController.Enable` for that.
+Changes this program's settings, for example other timings. Nothing is applied until `DisplayController.Enable`, and nothing is saved until `DisplayController.Save`: without Save, the board starts again with the saved settings.
 
 ### ShowLogo()
 

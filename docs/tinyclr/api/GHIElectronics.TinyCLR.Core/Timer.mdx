@@ -1,0 +1,62 @@
+---
+title: "Timer Class"
+sidebar_label: "Timer"
+---
+
+# Timer Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading`
+
+_No description available._
+
+```csharp
+public sealed class Timer : MarshalByRefObject, IDisposable
+```
+
+## Constructors
+
+### Timer(TimerCallback callback, object state, int dueTime, int period)
+
+```csharp
+extern public Timer(TimerCallback callback, object state, int dueTime, int period)
+```
+
+_No description available._
+
+### Timer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period)
+
+```csharp
+extern public Timer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period)
+```
+
+_No description available._
+
+## Methods
+
+### Change(int dueTime, int period)
+
+```csharp
+extern public bool Change(int dueTime, int period)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Change(TimeSpan dueTime, TimeSpan period)
+
+```csharp
+extern public bool Change(TimeSpan dueTime, TimeSpan period)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Dispose()
+
+```csharp
+extern public void Dispose()
+```
+
+_No description available._

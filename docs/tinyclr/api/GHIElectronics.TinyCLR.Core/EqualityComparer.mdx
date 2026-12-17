@@ -1,0 +1,46 @@
+---
+title: "EqualityComparer<T> Class"
+sidebar_label: "EqualityComparer<T>"
+---
+
+# EqualityComparer&lt;T> Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+Default equality comparer for `T`. Falls back to `object.Equals` / `object.GetHashCode`, which means value-type arguments are boxed at the call site - acceptable cost for this BCL subset (no per-primitive specializations).
+
+```csharp
+public abstract class EqualityComparer<T> : IEqualityComparer<T>, IEqualityComparer
+```
+
+## Properties
+
+### Default
+
+```csharp
+public static EqualityComparer<T> Default { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Equals(T x, T y)
+
+```csharp
+public abstract bool Equals(T x, T y)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetHashCode(T obj)
+
+```csharp
+public abstract int GetHashCode(T obj)
+```
+
+_No description available._
+
+**Returns** `int`

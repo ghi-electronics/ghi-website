@@ -1,0 +1,80 @@
+---
+title: "IDictionary<TKey, TValue> Interface"
+sidebar_label: "IDictionary<TKey, TValue>"
+---
+
+# IDictionary&lt;TKey, TValue> Interface
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+_No description available._
+
+```csharp
+public interface IDictionary<TKey, TValue> : ICollection<KeyValuePair<TKey, TValue>>
+```
+
+## Properties
+
+### key]
+
+```csharp
+TValue this[TKey key] { get; set; }
+```
+
+_No description available._
+
+### Keys
+
+```csharp
+ICollection<TKey> Keys { get; }
+```
+
+_No description available._
+
+### Values
+
+```csharp
+ICollection<TValue> Values { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Add(TKey key, TValue value)
+
+```csharp
+void Add(TKey key, TValue value)
+```
+
+_No description available._
+
+### ContainsKey(TKey key)
+
+```csharp
+bool ContainsKey(TKey key)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Remove(TKey key)
+
+```csharp
+bool Remove(TKey key)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### TryGetValue(TKey key, out TValue value)
+
+```csharp
+bool TryGetValue(TKey key, out TValue value)
+```
+
+_No description available._
+
+**Returns** `bool`

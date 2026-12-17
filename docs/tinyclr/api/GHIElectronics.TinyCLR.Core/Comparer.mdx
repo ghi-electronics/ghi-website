@@ -1,0 +1,46 @@
+---
+title: "Comparer<T> Class"
+sidebar_label: "Comparer<T>"
+---
+
+# Comparer&lt;T> Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+Default comparer for `T`. Falls back to `IComparable{T}` if implemented, then non-generic `IComparable`, then a stable but uninformative `0`/`-1`/`1` based on reference equality. Same boxing trade-off as `EqualityComparer{T}` for value types.
+
+```csharp
+public abstract class Comparer<T> : IComparer<T>, IComparer
+```
+
+## Properties
+
+### Default
+
+```csharp
+public static Comparer<T> Default { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Compare(T x, T y)
+
+```csharp
+public abstract int Compare(T x, T y)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Create(Comparison&lt;T> comparison)
+
+```csharp
+public static Comparer<T> Create(Comparison<T> comparison)
+```
+
+Creates a comparer from a delegate.
+
+**Returns** `Comparer<T>`

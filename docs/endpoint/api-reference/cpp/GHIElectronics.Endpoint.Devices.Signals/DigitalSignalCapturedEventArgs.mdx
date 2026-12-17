@@ -1,0 +1,57 @@
+---
+title: "DigitalSignalCapturedEventArgs Class"
+sidebar_label: "DigitalSignalCapturedEventArgs"
+---
+
+# DigitalSignalCapturedEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Signals`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Signals`
+
+What a capture measured, for `DigitalSignal.Captured`
+
+```cpp
+class DigitalSignalCapturedEventArgs : public EventArgs {};
+```
+
+## Properties
+
+### Aborted
+
+```cpp
+bool Aborted() const;
+```
+
+True if `DigitalSignal.Abort` (or Dispose) stopped the capture
+
+**Returns** `bool`
+
+### Durations
+
+```cpp
+IReadOnlyList<int64_t> Durations() const;
+```
+
+The time between each edge and the next, in nanoseconds: as many as asked, or fewer if the timeout came first
+
+**Returns** `IReadOnlyList<long>`
+
+### InitialValue
+
+```cpp
+PinValue InitialValue() const;
+```
+
+The level during the first duration (High after a rising edge)
+
+**Returns** `PinValue`
+
+### Overrun
+
+```cpp
+bool Overrun() const;
+```
+
+True if edges came too close together and some were lost
+
+**Returns** `bool`
+

@@ -1,0 +1,76 @@
+---
+title: "AggregateException Class"
+sidebar_label: "AggregateException"
+---
+
+# AggregateException Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public class AggregateException : Exception
+```
+
+## Constructors
+
+### AggregateException()
+
+```csharp
+public AggregateException() : base()
+```
+
+_No description available._
+
+### AggregateException(string message)
+
+```csharp
+public AggregateException(string message) : base(message)
+```
+
+_No description available._
+
+### AggregateException(string message, Exception innerException)
+
+```csharp
+public AggregateException(string message, Exception innerException) : base(message, innerException)
+```
+
+_No description available._
+
+### AggregateException(Exception innerException)
+
+```csharp
+public AggregateException(Exception innerException) : base(innerException != null ? innerException.Message : null, innerException)
+```
+
+_No description available._
+
+### AggregateException(params Exception[] innerExceptions)
+
+```csharp
+public AggregateException(params Exception[] innerExceptions) : base(BuildMessage(innerExceptions), FirstOrNull(innerExceptions))
+```
+
+_No description available._
+
+### AggregateException(string message, params Exception[] innerExceptions)
+
+```csharp
+public AggregateException(string message, params Exception[] innerExceptions) : base(message, FirstOrNull(innerExceptions))
+```
+
+_No description available._
+
+## Methods
+
+### GetInnerExceptions()
+
+```csharp
+public Exception[] GetInnerExceptions()
+```
+
+_No description available._
+
+**Returns** `Exception[]`

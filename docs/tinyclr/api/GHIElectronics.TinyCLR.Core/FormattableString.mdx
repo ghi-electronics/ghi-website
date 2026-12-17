@@ -1,0 +1,84 @@
+---
+title: "FormattableString Class"
+sidebar_label: "FormattableString"
+---
+
+# FormattableString Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public abstract class FormattableString : IFormattable
+```
+
+## Properties
+
+### Format
+
+```csharp
+public abstract string Format { get; }
+```
+
+_No description available._
+
+### ArgumentCount
+
+```csharp
+public abstract int ArgumentCount { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetArguments()
+
+```csharp
+public abstract object[] GetArguments()
+```
+
+_No description available._
+
+**Returns** `object[]`
+
+### GetArgument(int index)
+
+```csharp
+public abstract object GetArgument(int index)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### ToString(IFormatProvider formatProvider)
+
+```csharp
+public abstract string ToString(IFormatProvider formatProvider)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString()
+
+```csharp
+public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### Invariant(FormattableString formattable)
+
+```csharp
+public static string Invariant(FormattableString formattable)
+```
+
+_No description available._
+
+**Returns** `string`

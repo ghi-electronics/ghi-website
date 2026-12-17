@@ -1,0 +1,64 @@
+---
+title: "CompilerFeatureRequiredAttribute Class"
+sidebar_label: "CompilerFeatureRequiredAttribute"
+---
+
+# CompilerFeatureRequiredAttribute Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.CompilerServices`
+
+_No description available._
+
+```csharp
+public sealed class CompilerFeatureRequiredAttribute : Attribute
+```
+
+## Constructors
+
+### CompilerFeatureRequiredAttribute(string featureName)
+
+```csharp
+public CompilerFeatureRequiredAttribute(string featureName)
+```
+
+_No description available._
+
+## Properties
+
+### FeatureName
+
+```csharp
+public string FeatureName { get; }
+```
+
+_No description available._
+
+### IsOptional
+
+```csharp
+public bool IsOptional { get; set; }
+```
+
+_No description available._
+
+## Methods
+
+### nameof( RefStructs)
+
+```csharp
+public const string RefStructs = nameof(RefStructs)
+```
+
+_No description available._
+
+**Returns** `string RefStructs =`
+
+### nameof( RequiredMembers)
+
+```csharp
+public const string RequiredMembers = nameof(RequiredMembers)
+```
+
+_No description available._
+
+**Returns** `string RequiredMembers =`

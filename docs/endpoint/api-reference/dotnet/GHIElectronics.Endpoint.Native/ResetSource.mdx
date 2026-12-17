@@ -1,0 +1,28 @@
+---
+title: "ResetSource Enum"
+sidebar_label: "ResetSource"
+---
+
+# ResetSource Enum
+
+**Package:** `GHIElectronics.Endpoint.Native`<br/>**Namespace:** `GHIElectronics.Endpoint.Native`
+
+Reasons reported by `Power.GetResetSource`.
+
+```csharp
+public enum ResetSource
+```
+
+## Fields
+
+| Name | Value | Description |
+|---|---|---|
+| `Other` | `0` | Reason not categorized. |
+| `PowerOn` | `1` | Cold start: power was connected. |
+| `ResetPin` | `2` | The RESET button or reset pin was pressed, also to wake the board from `Power.Shutdown`. |
+| `BrownoutReset` | `4` | The supply dipped below the brown-out threshold. |
+| `SystemReset` | `8` | A software restart, for example `Power.Reset`. |
+| `WatchdogReset` | `16` | The watchdog expired without being reset. |
+| `LowPowerRtc` | `32` | Woken from `Power.Shutdown` by the RTC at the wakeup time. |
+| `LowPowerWakeupPin` | `64` | Woken from `Power.Shutdown` by a wakeup pin. |
+

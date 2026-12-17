@@ -2,6 +2,31 @@
 title: Release Notes
 ---
 
+## 0.5.8 (2026-12-17) Preview
+
+### Changes
+
+- **Endpoint Config.** A new Windows app to configure the board's network and display, install firmware and application updates, protect your application and write an image to a microSD card. It also installs [endpoint-cli](tools/endpoint-cli.mdx) for the same jobs from scripts. See [Endpoint Config](tools/endpoint-config.mdx).
+- **In-field update.** An update file (`.epu`) carries your application, a firmware update, or both. Install it with Endpoint Config, endpoint-cli, or from your own application with `InFieldUpdate` in .NET, Python and C/C++, from any source (a USB drive, the network). The board checks the new version after the restart and goes back to the previous one if it does not start. Any version can be installed, also the same or an older one. See [In-Field Update](features/update-and-security/in-field-update.mdx).
+- **Application protection** on EPM815: a project key, encrypted application files, protecting the application and locking the boot sources. Writing the key, protecting and locking use one-time memory and cannot be undone. See [Update and Security](features/update-and-security/index.mdx).
+- **Smaller image.** The EPM815 image is 647 MB (was 3 GB) and the Raspberry Pi Zero 2 W image is 480 MB. The storage for your data grows to fill the microSD card the first time the board starts. The system files are read-only.
+- **Wi-Fi access point** in .NET, Python and C/C++: the board makes its own network, with the list of connected devices, connect and disconnect events, a limit on devices and a hidden network name. Also set from Endpoint Config. See [Networking](features/networking.mdx).
+- **Network and display settings in the program.** A program can change the settings for itself and call `Save()` to keep them for the next start.
+- **USB webcams** with `Webcam`, and the **DCMI camera interface** of the EPM815 with `DcmiController`. See [Camera](features/camera.mdx).
+- **Power management.** `Power.Sleep` and `Power.Shutdown`, woken by a pin or the real time clock. See [Power Management](features/power-management.mdx).
+- `DeviceInformation` in Python and C/C++, as in .NET.
+- `DrawText` and `DrawImage` work on 24-bit and 32-bit canvases, and drawing images is faster.
+- **Raspberry Pi Zero 2 W:** Wi-Fi client and access point, and the boot logo on HDMI.
+- **VS Code:** F5 stops the program running on the board and turns off run at boot, as in Visual Studio, for all three languages.
+- `endpoint-cli publish-aot --target` builds a .NET application with Native AOT without a board connected.
+- Updated the EPM815 operating system.
+
+### Known issues
+
+- Building a C/C++ program needs the board connected and not used by another program, such as Endpoint Config. Close or disconnect that program, then build again.
+
+---
+
 ## 0.5.7 (2026-12-07) Preview
 
 ### Changes
