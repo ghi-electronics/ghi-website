@@ -1,0 +1,47 @@
+---
+title: "DigitalSignalGeneratedEventArgs Class"
+sidebar_label: "DigitalSignalGeneratedEventArgs"
+---
+
+# DigitalSignalGeneratedEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Signals`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Signals`
+
+How a signal ended, for `DigitalSignal.Generated`
+
+```python
+class DigitalSignalGeneratedEventArgs(EventArgs): ...
+```
+
+## Properties
+
+### Aborted
+
+```python
+Aborted: bool  # @property
+```
+
+True if `DigitalSignal.Abort` (or Dispose) stopped the signal
+
+**Returns** `bool`
+
+### EndValue
+
+```python
+EndValue: PinValue  # @property
+```
+
+The level the pin holds now
+
+**Returns** `PinValue`
+
+### Played
+
+```python
+Played: int  # @property
+```
+
+How many durations completed
+
+**Returns** `int`
+

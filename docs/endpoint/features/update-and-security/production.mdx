@@ -6,7 +6,8 @@ On a production line, every board gets the same steps in the same order.
 The `factory.ps1` script in the
 [endpoint-samples](https://github.com/ghi-electronics/endpoint-samples/tree/main/factory)
 repository does them with no clicks, board after board, and keeps a log.
-It uses `endpoint-cli`, the same commands Endpoint Config uses. Copy it
+It uses [`endpoint-cli`](../../tools/endpoint-cli.mdx), which does the same
+jobs as [Endpoint Config](../../tools/endpoint-config.mdx). Copy it
 and adapt it to your line.
 
 For one board at your desk, Endpoint Config is simpler: see
@@ -18,7 +19,7 @@ For one board at your desk, Endpoint Config is simpler: see
    `-Firmware`, it installs that firmware first when the board's is older.
 2. Burns your project key. It skips this when the board already holds the
    key, and stops when the board holds a different one.
-3. Installs your application package and waits until the board keeps it.
+3. Installs your application's update file and waits until the board keeps it.
    A board that already has this version is left as it is.
 4. With `-LockBoot`, locks the boot sources.
 5. Protects the application.
@@ -31,9 +32,9 @@ next board.
 
 You need, on the production PC:
 
-- Endpoint Config (for `endpoint-cli`)
+- [Endpoint Config](../../tools/endpoint-config.mdx), which installs `endpoint-cli`
 - your project key, `MyApp.key`
-- your application package, made with that key (see
+- your application's update file, made with that key (see
   [In-Field Update](in-field-update.mdx)); it makes each board start the
   application at every power-on
 
@@ -47,8 +48,8 @@ Press Ctrl+C to stop.
 | Option | Meaning |
 | --- | --- |
 | `-Key` | The project key file |
-| `-Package` | The application package, made with the same key |
-| `-Firmware` | Optional: a firmware package from GHI Electronics, installed first when the board runs an older firmware |
+| `-Package` | Your application's update file, made with the same key |
+| `-Firmware` | Optional: a firmware update file from GHI Electronics, installed first when the board runs an older firmware |
 | `-LockBoot` | Optional: `emmc` or `emmc,sd`, the boot sources to keep (see [Protection Details](protection-details.mdx)) |
 | `-NoProtect` | Do everything but protect the application, for a trial run |
 | `-Log` | The log file (default `factory-log.csv`) |

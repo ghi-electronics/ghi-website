@@ -1,0 +1,37 @@
+---
+title: "WiFiClientEventArgs Class"
+sidebar_label: "WiFiClientEventArgs"
+---
+
+# WiFiClientEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+Event data for `NetworkController.ClientConnected` and `NetworkController.ClientDisconnected`.
+
+```cpp
+class WiFiClientEventArgs : public EventArgs {};
+```
+
+## Constructors
+
+### WiFiClientEventArgs(WiFiClient client)
+
+```cpp
+WiFiClientEventArgs(const WiFiClient& client);
+```
+
+Makes the event data.
+
+## Properties
+
+### Client
+
+```cpp
+WiFiClient Client() const;
+```
+
+The device that connected or left.
+
+**Returns** `WiFiClient`
+

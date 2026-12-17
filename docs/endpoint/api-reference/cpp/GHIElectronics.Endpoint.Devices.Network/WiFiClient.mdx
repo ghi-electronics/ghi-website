@@ -1,0 +1,87 @@
+---
+title: "WiFiClient Class"
+sidebar_label: "WiFiClient"
+---
+
+# WiFiClient Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+A device connected to the board's WiFi access point.
+
+```cpp
+class WiFiClient {};
+```
+
+## Constructors
+
+### WiFiClient(PhysicalAddress macAddress, IPAddress address, string hostName, int signalStrength, TimeSpan connectedTime)
+
+```cpp
+WiFiClient(const PhysicalAddress& macAddress, const IPAddress& address, const std::string& hostName, int32_t signalStrength, Core::TimeSpan connectedTime);
+```
+
+Makes a client (for tests and other implementations).
+
+## Properties
+
+### Address
+
+```cpp
+IPAddress Address() const;
+```
+
+The address the board gave the device, or null while it has none.
+
+**Returns** `IPAddress`
+
+### ConnectedTime
+
+```cpp
+Core::TimeSpan ConnectedTime() const;
+```
+
+How long the device has been connected.
+
+**Returns** `TimeSpan`
+
+### HostName
+
+```cpp
+std::string HostName() const;
+```
+
+The name the device gave when it asked for an address (for example "Dat-iPhone"), or null.
+
+**Returns** `string`
+
+### MacAddress
+
+```cpp
+PhysicalAddress MacAddress() const;
+```
+
+The device's MAC address. Phones often use a random one per network.
+
+**Returns** `PhysicalAddress`
+
+### SignalStrength
+
+```cpp
+int32_t SignalStrength() const;
+```
+
+The device's signal at the board, in dBm (for example -40; closer to 0 is stronger).
+
+**Returns** `int`
+
+## Methods
+
+### ToString()
+
+```cpp
+virtual std::string ToString() override;
+```
+
+**Returns** `string`
+

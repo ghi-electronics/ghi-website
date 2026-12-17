@@ -1,0 +1,67 @@
+---
+title: "DcmiFrameReceivedEventArgs Class"
+sidebar_label: "DcmiFrameReceivedEventArgs"
+---
+
+# DcmiFrameReceivedEventArgs Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+A picture from `DcmiController.FrameReceived`
+
+```csharp
+public sealed class DcmiFrameReceivedEventArgs : EventArgs
+```
+
+## Properties
+
+### Data
+
+```csharp
+public byte[] Data { get; }
+```
+
+The picture in its first `DcmiFrameReceivedEventArgs.Length` bytes. The array is used again for the next picture: copy what you keep after the handler returns.
+
+**Returns** `byte[]`
+
+### Height
+
+```csharp
+public int Height { get; }
+```
+
+The picture's height in pixels
+
+**Returns** `int`
+
+### Length
+
+```csharp
+public int Length { get; }
+```
+
+The bytes of the picture in `DcmiFrameReceivedEventArgs.Data`
+
+**Returns** `int`
+
+### PixelFormat
+
+```csharp
+public DcmiPixelFormat PixelFormat { get; }
+```
+
+What `DcmiFrameReceivedEventArgs.Data` holds (`DcmiPixelFormat.Jpeg` for JPEG output)
+
+**Returns** `DcmiPixelFormat`
+
+### Width
+
+```csharp
+public int Width { get; }
+```
+
+The picture's width in pixels
+
+**Returns** `int`
+

@@ -15,6 +15,9 @@ Cameras for Endpoint: the Camera base class and USB webcams (Webcam), with pictu
 | [Camera](./Camera.mdx) | A camera: what every camera does, whatever it is connected to. Pictures and streamed frames come as JPEG. |
 | [CameraControlValue](./CameraControlValue.mdx) | A camera control's range and value, in the camera's own units. |
 | [CameraFormat](./CameraFormat.mdx) | A picture size a camera has, what it sends for it, and its highest frame rate. |
+| [DcmiController](./DcmiController.mdx) | The DCMI: the parallel camera interface. It takes the pictures a camera sends on its data wires; the camera itself is set up over I2C by its own driver (for example `Ov9655Controller`), as on TinyCLR OS. |
+| [DcmiFrameReceivedEventArgs](./DcmiFrameReceivedEventArgs.mdx) | A picture from `DcmiController.FrameReceived` |
+| [DcmiSettings](./DcmiSettings.mdx) | How the camera's wires behave: TinyCLR's SetActiveSettings, as one object. The values come from the camera's datasheet; a camera driver (for example `Ov9655Controller`) sets them itself. |
 | [FrameReceivedEventArgs](./FrameReceivedEventArgs.mdx) | A camera's frame while streaming: a JPEG. |
 | [Webcam](./Webcam.mdx) | A USB webcam: any USB Video Class camera. Pictures come as JPEG files, whether the camera sends MJPEG or raw YUYV pictures. |
 
@@ -24,4 +27,8 @@ Cameras for Endpoint: the Camera base class and USB webcams (Webcam), with pictu
 |---|---|
 | [CameraControl](./CameraControl.mdx) | A camera's picture controls (each camera has some of them). |
 | [CameraPixelFormat](./CameraPixelFormat.mdx) | What a camera sends (pictures always come out as JPEG). |
+| [DcmiOutput](./DcmiOutput.mdx) | What Capture and FrameReceived give |
+| [DcmiPixelFormat](./DcmiPixelFormat.mdx) | What the camera sends to the DCMI |
+| [ExtendedDataMode](./ExtendedDataMode.mdx) | How many data wires carry each sample (as in TinyCLR) |
+| [SynchronizationMode](./SynchronizationMode.mdx) | How the camera marks lines and frames (as in TinyCLR) |
 

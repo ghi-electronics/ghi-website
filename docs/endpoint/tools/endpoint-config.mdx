@@ -1,0 +1,143 @@
+---
+title: "Endpoint Config"
+---
+
+Endpoint Config is the Windows program that looks after your Endpoint board over
+the USB cable. With it you can see what the board runs, start and stop your
+application, set the network and display the board starts with, prepare an SD
+card, install updates and protect your application. You do not need a
+development tool or any command for these jobs.
+
+![Endpoint Config connected to a board](/img/docs/endpoint/endpoint-config-main.png)
+
+## Install
+
+Download Endpoint Config from the [Downloads](../downloads.mdx) page and run the
+installer.
+
+The installer also puts [`endpoint-cli`](endpoint-cli.mdx) on your PC, the
+command-line tool that does the same jobs from scripts. Its **Add to PATH**
+option, selected by default, lets you type `endpoint-cli` in any command prompt.
+
+## Connect to a board
+
+1. Connect the board to your PC with the USB cable.
+2. Choose the board under **Port** and click **Connect**.
+
+The **Device** group then shows:
+
+| Field | What it shows |
+| --- | --- |
+| Boot | Where the board started from: SD card or eMMC |
+| Firmware Version | The firmware the board runs, with its date |
+| Application | The application the board starts at power-on, or None |
+| Status | What Endpoint Config is doing, and the result of the last action |
+
+The **Output** box shows what your application prints, while it runs.
+
+:::note[One program at a time]
+Only one program at a time can talk to the board over USB. Click
+**Disconnect** before you run or debug from Visual Studio or VS Code, or run
+`endpoint-cli`.
+:::
+
+## Application
+
+![The Application menu](/img/docs/endpoint/endpoint-config-menu-application.png)
+
+| Item | What it does |
+| --- | --- |
+| Start application / Stop application | Starts or stops the application on the board |
+| Enable run at boot / Disable run at boot | Chooses whether the board starts the application at every power-on |
+| Application listing | Lists the files of the application on the board |
+| Erase application | Stops the application and erases it from the board, after asking you |
+
+## Update
+
+![The Update menu](/img/docs/endpoint/endpoint-config-menu-update.png)
+
+### Write image to SD card
+
+Writes an Endpoint firmware image (`.img` file from the
+[Downloads](../downloads.mdx) page) to a microSD card in your PC's card reader.
+No other imaging tool is needed.
+
+![Write image to SD card](/img/docs/endpoint/endpoint-config-write-image.png)
+
+1. Choose the image file and the card, then click **Next**.
+2. Confirm that everything on the card is erased.
+3. Type the card's size and drive letter exactly as shown, then click
+   **Write**. Windows asks for administrator rights to write the card.
+
+The list shows only SD cards and USB drives, never your PC's own disks. Endpoint
+Config shows the speed while it writes, and reads the card back afterwards to
+check it.
+
+### Clone SD to eMMC
+
+On a board with an eMMC, copies the SD card the board started from to the eMMC,
+so the board can then start without the card.
+
+### Create update file
+
+Makes an update file (`.epu`) of your application, optionally encrypted and
+with a firmware update inside. See [In-Field Update](../features/update-and-security/in-field-update.mdx).
+
+![Create update file](/img/docs/endpoint/endpoint-config-create-update-file.png)
+
+### Update from file
+
+Installs an update file on the board: your application, a firmware update
+from GHI Electronics, or both. Endpoint Config tells you what the file holds
+before it installs it, and waits until the board has checked the new version.
+
+## Configuration
+
+![The Configuration menu](/img/docs/endpoint/endpoint-config-menu-configuration.png)
+
+Sets the network and the display the board starts with, so your application
+needs no code for them. These settings are kept on the board, whether it starts
+from an SD card or its eMMC. **Load** reads the board's settings, **Save**
+writes them; they apply at the next start.
+
+Your application can still change any of them while it runs, and save them for
+the next start. See [Networking](../features/networking.mdx) and
+[Displays](../features/displays.mdx).
+
+### Network
+
+The device name, Ethernet (on-board or a USB Ethernet adapter) and Wi-Fi, as a
+client of your network or as an access point that phones and PCs join. Each
+can use DHCP or fixed addresses.
+
+![Network settings](/img/docs/endpoint/endpoint-config-network.png)
+
+### Display
+
+The panel timing of a parallel (RGB) display, its backlight pin and a logo
+shown at start. SPI and I2C displays are driven by your application, with
+their own driver.
+
+![Display settings](/img/docs/endpoint/endpoint-config-display.png)
+
+## Security
+
+![The Security menu](/img/docs/endpoint/endpoint-config-menu-security.png)
+
+Creates your project key, writes it into the board, protects your application
+and locks the boot sources. Some of these change the board for good: read
+[Update and Security](../features/update-and-security/index.mdx) before you use
+them.
+
+**Key information** shows in the Output box which project key the board holds
+(by its fingerprint), its boot sources and whether the application is
+protected.
+
+![Key information in the Output box](/img/docs/endpoint/endpoint-config-key-information.png)
+
+## Utilities
+
+| Item | What it does |
+| --- | --- |
+| Ping | Checks that the board answers, and how fast |
+| Reboot | Restarts the board |

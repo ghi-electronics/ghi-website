@@ -4,7 +4,10 @@ title: "Update and Security"
 
 Endpoint can update your product in the field and keep your application to
 yourself. Everything here works the same for .NET, Python and C/C++, and
-needs only the USB cable and Endpoint Config (or `endpoint-cli`) on your PC.
+needs only the USB cable and [Endpoint Config](../../tools/endpoint-config.mdx)
+on your PC. Every step can also be done with
+[`endpoint-cli`](../../tools/endpoint-cli.mdx), for scripts: use one or the
+other.
 
 | You want to | Read |
 | --- | --- |
@@ -30,13 +33,13 @@ There are two keys, and each has one owner.
 
 - **Your project key** goes into the board once, into its one-time
   programmable memory (OTP). From then on the board installs only
-  application packages made with that key, and only that board can open
-  the files you encrypted with it. Nothing running on the board can read
+  update files made with that key, and only boards holding the key can
+  open the files you encrypted with it. Nothing running on the board can read
   the key back, not even your own application.
 - **The GHI Electronics signing key** makes sure a board installs only
   firmware that GHI Electronics built and tested. You never handle it.
 - **The fingerprint** (16 characters, such as `ec4916dd28fc4c10`) names a
-  project key without revealing it. Endpoint Config shows it, so you can
+  project key without revealing it. [Endpoint Config](../../tools/endpoint-config.mdx) shows it, so you can
   tell which key a board holds. It is safe to print, log and send.
 
 :::warning[Some steps cannot be undone]
@@ -48,11 +51,15 @@ products.
 
 ## Requirements
 
-- An EPM815 board (such as the [Endpoint Domino24](../../endpoint-domino24.mdx))
-  with firmware 0.5.8 or newer. Endpoint Config shows the firmware version
-  when it connects.
-- Endpoint Config on your PC. It also installs `endpoint-cli`, the
-  command-line tool used in the examples here.
+- An Endpoint board with firmware 0.5.8 or newer. Endpoint Config shows the
+  firmware version when it connects.
+- [Endpoint Config](../../tools/endpoint-config.mdx) on your PC. It also
+  installs [`endpoint-cli`](../../tools/endpoint-cli.mdx).
 
-Other boards do not support this yet: they refuse these steps with "not
-implemented", and nothing changes on them.
+| Board | In-field update | Application protection |
+| --- | --- | --- |
+| [Endpoint Domino24](../../endpoint-domino24.mdx) | Yes | Yes |
+| [Raspberry Pi Zero 2 W](../../raspberry-pi-zero.mdx) | Not yet | Not yet |
+
+A board that does not support a step refuses it with "not implemented", and
+nothing changes on it.

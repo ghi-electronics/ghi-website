@@ -1,0 +1,259 @@
+---
+title: "DcmiController Class"
+sidebar_label: "DcmiController"
+---
+
+# DcmiController Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+The DCMI: the parallel camera interface. It takes the pictures a camera sends on its data wires; the camera itself is set up over I2C by its own driver (for example `Ov9655Controller`), as on TinyCLR OS.
+
+```cpp
+class DcmiController : public IDisposable {};
+```
+
+### Remarks
+
+Creating the controller connects the DCMI's pins (until then they are free for other uses); disposing it gives them back. The camera's driver then sets the DCMI up: `DcmiController.SetActiveSettings` (how the camera's wires behave), `DcmiController.Enable` (the camera clock from the board, if the camera has none) and `DcmiController.SetFormat` (what the camera sends). `DcmiController.Capture` takes the next whole picture. The DCMI keeps running for 3 seconds after it, so the next pictures come at once. `DcmiController.StartStreaming` gives every picture to `DcmiController.FrameReceived`, on the DCMI's own thread. `DcmiController.Output` chooses the pictures as the camera sends them (the default, the fastest) or as JPEG.
+
+## Nested Types
+
+| Type | Kind | Summary |
+|---|---|---|
+| [DcmiController.FrameReceivedEventHandler](./DcmiController_FrameReceivedEventHandler.mdx) | Delegate | The handler of FrameReceived |
+
+## Constructors
+
+### DcmiController(string port)
+
+```cpp
+DcmiController(const std::string& port);
+```
+
+Connects the DCMI's pins and starts the camera interface.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `port` | `string` | The board's DCMI, for example `EPM815.Dcmi.Dcmi1`. |
+
+## Properties
+
+### ActiveSettings
+
+```cpp
+DcmiSettings ActiveSettings() const;
+```
+
+The settings in use (a copy: change them with `DcmiController.SetActiveSettings`)
+
+**Returns** `DcmiSettings`
+
+### FrameSize
+
+```cpp
+int32_t FrameSize() const;
+```
+
+The bytes of one picture as the camera sends it: the size of the array for `DcmiController.Capture`. JPEG pictures are smaller.
+
+**Returns** `int`
+
+### Height
+
+```cpp
+int32_t Height() const;
+```
+
+The height of the pictures, in pixels
+
+**Returns** `int`
+
+### IsEnabled
+
+```cpp
+bool IsEnabled() const;
+```
+
+Whether the DCMI is enabled (the board's camera clock runs, if the settings ask for it)
+
+**Returns** `bool`
+
+### IsStreaming
+
+```cpp
+bool IsStreaming() const;
+```
+
+Whether `DcmiController.FrameReceived` gets pictures
+
+**Returns** `bool`
+
+### JpegQuality
+
+```cpp
+int32_t JpegQuality() const;
+void JpegQuality(int32_t value);
+```
+
+The quality of JPEG output, 1 to 100 (90 at first)
+
+**Returns** `int`
+
+### Output
+
+```cpp
+DcmiOutput Output() const;
+void Output(DcmiOutput value);
+```
+
+What `DcmiController.Capture` and `DcmiController.FrameReceived` give: `DcmiOutput.Raw` (the default) or JPEG.
+
+**Returns** `DcmiOutput`
+
+### PixelFormat
+
+```cpp
+DcmiPixelFormat PixelFormat() const;
+```
+
+What the camera sends
+
+**Returns** `DcmiPixelFormat`
+
+### Port
+
+```cpp
+std::string Port() const;
+```
+
+The DCMI the controller was created with
+
+**Returns** `string`
+
+### SourceClock
+
+```cpp
+int32_t SourceClock() const;
+```
+
+The clock the board gives the camera now, in Hz (0: none)
+
+**Returns** `int`
+
+### Width
+
+```cpp
+int32_t Width() const;
+```
+
+The width of the pictures, in pixels
+
+**Returns** `int`
+
+## Methods
+
+### Capture(byte[] data, int timeoutMilliseconds)
+
+```cpp
+int32_t Capture(const std::vector<uint8_t>& data, int32_t timeoutMilliseconds);
+```
+
+Takes the next whole picture into data.
+
+**Returns** `int`: The bytes of the picture.
+
+### Capture(byte[] data, int offset, int count, int timeoutMilliseconds)
+
+```cpp
+int32_t Capture(const std::vector<uint8_t>& data, int32_t offset, int32_t count, int32_t timeoutMilliseconds);
+```
+
+Takes the next whole picture into data, from offset, at most count bytes.
+
+**Returns** `int`: The bytes of the picture.
+
+### Capture(int timeoutMilliseconds)
+
+```cpp
+std::vector<uint8_t> Capture(int32_t timeoutMilliseconds);
+```
+
+Takes the next whole picture.
+
+**Returns** `byte[]`
+
+### Capture(string path, int timeoutMilliseconds)
+
+```cpp
+void Capture(const std::string& path, int32_t timeoutMilliseconds);
+```
+
+Takes the next whole picture and saves it to a file.
+
+### Disable()
+
+```cpp
+void Disable();
+```
+
+Stops streaming and the camera clock, and gives the clock pin back
+
+### Dispose()
+
+```cpp
+void Dispose();
+```
+
+Stops the DCMI and the camera clock, and gives the pins back
+
+### Enable()
+
+```cpp
+void Enable();
+```
+
+Starts the camera clock from the board (if the settings ask for one). A camera driver calls it before it sets the camera up: most cameras do not answer on I2C without their clock.
+
+### SetActiveSettings(DcmiSettings settings)
+
+```cpp
+void SetActiveSettings(const DcmiSettings& settings);
+```
+
+How the camera's wires behave (from the camera's datasheet). Not while streaming. If the DCMI is enabled, the camera clock changes at once.
+
+### SetFormat(int width, int height, DcmiPixelFormat pixelFormat)
+
+```cpp
+void SetFormat(int32_t width, int32_t height, DcmiPixelFormat pixelFormat);
+```
+
+What the camera sends: a camera driver sets it together with the camera. Not while streaming.
+
+### StartStreaming()
+
+```cpp
+void StartStreaming();
+```
+
+Starts giving every picture to `DcmiController.FrameReceived`
+
+### StopStreaming()
+
+```cpp
+void StopStreaming();
+```
+
+Stops giving pictures to `DcmiController.FrameReceived`
+
+## Events
+
+### FrameReceived
+
+```cpp
+Core::Event<...> FrameReceived;
+```
+
+Every picture while streaming, on the DCMI's own thread. A slow handler gets the newest picture next; the ones in between are skipped.
+

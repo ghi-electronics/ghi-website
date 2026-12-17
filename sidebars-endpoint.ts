@@ -152,6 +152,15 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Tools',
+      collapsed: true,
+      items: [
+        'tools/endpoint-config',
+        'tools/endpoint-cli',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Downloads',
       link: {type: 'doc', id: 'downloads'},
       collapsed: true,

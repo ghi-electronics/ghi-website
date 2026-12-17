@@ -1,0 +1,36 @@
+---
+title: "EthernetNetworkInterfaceSettings Class"
+sidebar_label: "EthernetNetworkInterfaceSettings"
+---
+
+# EthernetNetworkInterfaceSettings Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
+
+Settings for an Ethernet interface. Inherits IP / DNS / MAC fields from `Network.NetworkInterfaceSettings` and adds which Ethernet to use.
+
+```cpp
+class EthernetNetworkInterfaceSettings : public NetworkInterfaceSettings {};
+```
+
+## Constructors
+
+### EthernetNetworkInterfaceSettings()
+
+```cpp
+EthernetNetworkInterfaceSettings();
+```
+
+## Properties
+
+### Port
+
+```cpp
+EthernetPort Port() const;
+void Port(EthernetPort value);
+```
+
+The on-board port or a USB Ethernet adapter. Default: `EthernetPort.OnBoard`.
+
+**Returns** `EthernetPort`
+

@@ -2,14 +2,34 @@
 title: "Endpoint CLI"
 ---
 
-`endpoint-cli` is the command-line tool that talks between your PC and the
-Endpoint board over the single USB cable. It is the engine behind every
-IDE operation. The Visual Studio and VS Code extensions ship their own
-copy and call it under the hood for deploy, run, debug, update, pip
-install and so on. Running it directly is for scripting, CI jobs,
-headless workflows, or anywhere the IDE is not available.
+`endpoint-cli` is the command-line tool that talks to your Endpoint board over
+the USB cable. It does everything [Endpoint Config](endpoint-config.mdx) does,
+and more, from a command prompt: for build scripts, CI jobs and production
+lines. The Visual Studio and VS Code extensions use their own copy of it for
+deploy, run and debug.
 
-Everything happens over USB: no SSH, no network, no SSH keys.
+Everything happens over USB: no SSH, no network and no keys.
+
+## Install
+
+`endpoint-cli` comes with [Endpoint Config](endpoint-config.mdx): installing
+Endpoint Config installs it too.
+
+The installer's **Add to PATH** option, selected by default, adds the
+install folder to your PATH, so `endpoint-cli` works in any command prompt.
+Open a new command prompt after installing and check it with:
+
+```
+endpoint-cli list
+```
+
+If you cleared **Add to PATH**, use the full path instead:
+
+```
+"%LOCALAPPDATA%\GHI Electronics\Endpoint Config\endpoint-cli.exe" list
+```
+
+Uninstalling Endpoint Config removes the PATH entry again.
 
 ## Usage
 
@@ -17,11 +37,14 @@ Everything happens over USB: no SSH, no network, no SSH keys.
 endpoint-cli [--board <serial number>] <command> [arguments]
 ```
 
-Running `endpoint-cli` with no arguments prints the full help.
+`endpoint-cli` with no arguments prints the full help.
 
-With more than one board connected, pick one with `--board <serial>`
-(or set the `ENDPOINT_BOARD` environment variable). `endpoint-cli list`
-shows the serial numbers of the connected boards.
+With more than one board connected, choose one with `--board <serial number>`
+(or set the `ENDPOINT_BOARD` environment variable). `endpoint-cli list` shows
+the serial numbers of the connected boards.
+
+Only one program at a time can talk to a board: disconnect Endpoint Config
+and stop debugging in your IDE before you run `endpoint-cli`.
 
 ## Commands
 
@@ -29,94 +52,107 @@ shows the serial numbers of the connected boards.
 
 | Command | What it does |
 |---|---|
-| `list` | List the serial numbers of every connected Endpoint board. |
-| `info [--json]` | Print board information (model, firmware version, serial number, …). `--json` for machine-readable output. |
-| `reboot` | Reboot the board. |
-| `screenshot <file.png>` | Save the current panel contents as a PNG. |
+| `list` | List the serial numbers of the connected boards. |
+| `info [--json]` | Show board information: model, firmware version, where it started from and more. `--json` for scripts. |
+| `reboot` | Restart the board. |
+| `screenshot <file.png>` | Save what the display shows as a PNG. |
 
 ### Deploy and run
 
 | Command | What it does |
 |---|---|
-| `deploy [options] <local folder> <board folder>` | Copy a folder to the board, only transferring files that changed. |
+| `deploy [options] <local folder> <board folder>` | Copy a folder to the board. Only changed files are sent. |
 | `run [options] <program> [args]` | Run a program on the board and show its output. |
-| `pipe [options] <program> [args]` | Run a program with stdin/stdout passed through (stderr dropped). Used by debuggers. |
-| `stop <tag>` | Stop the programs started with the given tag. |
-| `forward <local port> [board port]` | Forward a local TCP port on your PC to the board. |
+| `pipe [options] <program> [args]` | Run a program with its input and output passed through, for debuggers. |
+| `stop <tag>` | Stop the programs started with this tag. |
+| `forward <local port> [board port]` | Reach a TCP port on the board as `localhost` on your PC, through the USB cable: the board needs no network. For example, open a web page your application serves in your PC's browser. |
 | `autostart [options] <program> [args]` | Start this program at every power-on. |
-| `autostart --off` | Start nothing at boot. |
-| `autostart` | Show what starts at boot. |
+| `autostart --off` | Start nothing at power-on. |
+| `autostart` | Show what starts at power-on. |
 
-**Options for `deploy`:**
+Options for `deploy`:
 
 | Option | What it does |
 |---|---|
-| `--rid <rid>` | Target runtime identifier (e.g. `linux-arm64`). Leaves out other platforms' files from a .NET publish. |
+| `--rid <rid>` | Leave out the files of other platforms from a .NET build. By default, the board's own. |
 | `--add <folder>` | Also copy this local folder, into a folder of the same name. Repeat for more. |
-| `--exclude <name>` | Leave out files and folders with this name. `*` and `?` allowed. Repeat for more. |
+| `--exclude <name>` | Leave out files and folders with this name. `*` and `?` are allowed. Repeat for more. |
 
-**Options for `run`, `pipe` and `autostart`:**
+Options for `run`, `pipe` and `autostart`:
 
 | Option | What it does |
 |---|---|
-| `--cwd <folder>` | Working folder on the board. |
-| `--env NAME=VALUE` | Environment variable. Repeat for more. |
-| `--tag <tag>` | Name for `endpoint-cli stop` (applies to `run` and `pipe`). |
-| `--detach` | Keep running after `endpoint-cli` exits; output is not shown. (`run` only) |
-| `--forward <port>` | While the program runs, forward `localhost:<port>` to the same port on the board. (`run` only) |
-| `--debug-port <port>` | Like `--forward`, for a debugger: when the debugger disconnects, the program is stopped. (`run` only) |
+| `--cwd <folder>` | The working folder on the board. |
+| `--env NAME=VALUE` | An environment variable. Repeat for more. |
+| `--tag <tag>` | A name for `endpoint-cli stop` (`run` and `pipe`). |
+| `--detach` | Keep the program running after `endpoint-cli` ends; its output is not shown (`run`). |
+| `--forward <port>` | While the program runs, reach the same port on the board as `localhost:<port>` on your PC, through the USB cable (`run`). |
+| `--debug-port <port>` | Like `--forward`, for a debugger that connects over TCP, such as the Python debugger: when the debugger disconnects, the program is stopped (`run`). |
 
 ### Build
 
 | Command | What it does |
 |---|---|
-| `publish-aot <project> <output folder> [--target epm815\|epn256\|epn128]` | Build a .NET project with Native AOT for the board. With `--target`, no board needs to be connected. |
-| `cc <clang arguments>` | Compile C for the board with Zig's clang (downloaded once on first use). |
-| `c++ <clang arguments>` | Same, for C++. Example: `endpoint-cli c++ -O2 main.cpp -o bin/app`. Source files may use globs such as `*.cpp`, `src/*.cpp`, or `**/*.cpp`. |
+| `publish-aot <project> <output folder> [--target <board>]` | Build a .NET project with Native AOT. With `--target` (your board type, such as `epm815`), no board needs to be connected. |
+| `cc <clang arguments>` | Compile C for the board. The compiler is downloaded once, on first use. |
+| `c++ <clang arguments>` | Compile C++ for the board, for example `endpoint-cli c++ -O2 main.cpp -o bin/app`. Source files may be patterns: `*.cpp`, `src/*.cpp` or `**/*.cpp`. |
 
 ### Packages
 
 | Command | What it does |
 |---|---|
-| `pip [--project <folder>] <pip command> [args]` | Manage Python packages for the board (`install`, `uninstall`, `list`, `freeze`, `show`) in the project's `packages` folder, using the Python and pip on your PC. |
-| `sdk install <version> [--to <folder>]` | Download the C/C++ SDK for the given version (e.g. `0.3.0`) and extract it over the project's `endpoint` folder. |
-| `sdk current [--project <folder>]` | Print the installed C/C++ SDK version of a project. |
-| `sdk list [--prerelease]` | List SDK versions available for `sdk install`. |
+| `pip [--project <folder>] <pip command> [args]` | Manage the Python packages of a project (`install`, `uninstall`, `list`, `freeze`, `show`), in its `packages` folder, with the Python on your PC. |
+| `sdk install <version> [--to <folder>]` | Download the C/C++ SDK of this version into the project's `endpoint` folder. |
+| `sdk current [--project <folder>]` | Show the C/C++ SDK version of a project. |
+| `sdk list [--prerelease]` | List the SDK versions `sdk install` can get. |
 
 ### Update and security
 
-See [Update and Security](../features/update-and-security/index.mdx) for what
-these do and in which order. Commands that burn the board's one-time
-programmable memory cannot be undone: they ask you to type the board's
-serial number to confirm, unless `--yes` is given (for scripts).
+[Update and Security](../features/update-and-security/index.mdx) explains
+what these do and in which order. The commands marked "for good" change the
+board's chip and cannot be undone: they ask you to type the board's serial
+number first, unless you give `--yes` (for scripts).
 
 | Command | What it does |
 |---|---|
-| `pack app [options] <app folder>` | Make an update package (`.epu`) of an application. |
-| `pack app firmware --firmware <file.epu> [options] <app folder>` | The same, with a firmware package from GHI Electronics inside. |
-| `update [--allow-older] [--no-apply] [--no-wait] <file.epu>` | Install an update package. The board restarts; the command waits until the board keeps the new version (about 30 seconds), or reports that it went back to the previous one. `--allow-older` installs an older or the same version. |
-| `key create <file>` | Make a new project key on this PC, once per product. |
-| `key write <file> [--yes]` | Burn the project key into the board, for good. A board holds one key. |
-| `key info [<file>]` | Show the board's project key (its fingerprint), its boot sources, how many more times it can be protected and unprotected, and whether the application is protected. Given the key file, also whether the board holds that key. |
+| `pack app [options] <app folder>` | Make an update file (`.epu`) of your application. |
+| `pack app firmware --firmware <file.epu> [options] <app folder>` | The same, with a firmware update from GHI Electronics inside. |
+| `update [options] <file.epu>` | Install an update file. The board restarts, and the command waits until the board keeps the new version (about 30 seconds) or reports that it went back to the previous one. |
+| `key create <file>` | Make a new project key on your PC, once per product. |
+| `key write <file> [--yes]` | Write the project key into the board, for good. A board holds one key. |
+| `key info [<file>]` | Show the board's project key (its fingerprint), its boot sources and whether the application is protected. Given the key file, also whether the board holds that key. |
 | `encrypt --key <file> <folder> <pattern>...` | Encrypt files of an application folder: each matching file `X` becomes `X.epx`, which only boards holding the project key can open. |
 | `protect [--yes]` | Protect the application on the board, for good. |
-| `unprotect <key file> [--yes]` | Remove the protection with the project key. The board erases its applications and data. |
-| `lock-boot --allow emmc\|emmc,sd [--yes]` | Disable every other boot source of the board, for good. |
+| `unprotect <key file> [--yes]` | Remove the protection, with the project key. The board erases its applications and data. |
+| `lock-boot --allow emmc\|emmc,sd [--yes]` | Turn off every other boot source of the board, for good. |
 
-**Options for `pack app`:**
+Options for `pack app`:
 
 | Option | What it does |
 |---|---|
-| `--board <board>` | `epm815` (taken from `--firmware` when given). |
+| `--board <board>` | Your board type, such as `epm815`. Taken from `--firmware` when given. |
 | `--name <name>` | The application's name on the board. |
-| `--version <version>` | The application's version, such as `1.2.0`. A board accepts only a higher version, unless the update uses `--allow-older`. |
-| `--out <file.epu>` | The package to write. Default: `<name>-<version>.epu`. |
-| `--min-firmware <version>` | The oldest firmware the application runs on. |
-| `--key <file>` | The project key. Boards that hold a key accept only packages made with it. |
-| `--encrypt <pattern>` | Pack the matching files encrypted (the folder is not changed). Repeat for more. `./MyApp` is that one file; a name without `/` matches in every folder. Needs `--key`. |
+| `--version <version>` | The application's version, such as `1.2.0`. |
+| `--out <file.epu>` | The file to write. By default `<name>-<version>.epu`. |
+| `--key <file>` | The project key. Boards that hold a key accept only update files made with it. |
+| `--encrypt <pattern>` | Pack the matching files encrypted; your folder is not changed. Repeat for more. `./MyApp` is that one file; a name without `/` matches in every folder. Needs `--key`. |
+| `--min-firmware <version>` | The oldest firmware your application runs on. |
+| `--from <file.epu>` | The update file of the version on the boards: only the changed files are packed, so the file is small. |
+| `--no-run-at-boot` | Do not start the application at power-on. By default the board starts it at every power-on once it is installed. |
 
-The package makes the board start the application at every power-on once
-it is installed.
+Options for `update`:
+
+| Option | What it does |
+|---|---|
+| `--allow-older` | Also install an older version, or the same version again. |
+| `--no-apply` | Only load and check the update file. Nothing changes on the board. |
+| `--no-wait` | Do not wait for the board to keep the new version. |
+
+## Diagnostics
+
+`--log [path]` writes a timestamped trace of every step to a file. Without a
+path, the file is created in `%LOCALAPPDATA%\GHIElectronics\Endpoint\logs`.
+Send it to GHI Electronics support when something goes wrong.
 
 ## Exit codes
 
@@ -127,13 +163,6 @@ it is installed.
 | `2` | Wrong arguments. |
 | `3` | No board found. |
 | `4` | More than one board, none chosen (use `--board` or set `ENDPOINT_BOARD`). |
-| `5` | In use by another program. |
-| `6` | Found but cannot be opened or does not answer. |
-| `7` | The connection was lost (board unplugged or restarted). |
-
-## Where it lives
-
-`endpoint-cli.exe` is bundled with both IDE extensions and sits inside the
-extension's install folder, so no separate installation is needed when
-you have Visual Studio or VS Code set up. From a terminal you can invoke
-it via the full path, or add that folder to your `PATH`.
+| `5` | The board is in use by another program. |
+| `6` | Board found, but it cannot be opened or does not answer. |
+| `7` | The connection was lost (the board was unplugged or restarted). |

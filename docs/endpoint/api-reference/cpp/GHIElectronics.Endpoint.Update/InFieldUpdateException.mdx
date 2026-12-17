@@ -1,0 +1,27 @@
+---
+title: "InFieldUpdateException Class"
+sidebar_label: "InFieldUpdateException"
+---
+
+# InFieldUpdateException Class
+
+**Package:** `GHIElectronics.Endpoint.Update`<br/>**Namespace:** `GHIElectronics.Endpoint.Update`
+
+The board refused an update package or could not install it.
+
+```cpp
+class InFieldUpdateException : public Exception {};
+```
+
+## Properties
+
+### Reason
+
+```cpp
+std::string Reason() const;
+```
+
+Why: wrong-board, not-enough-space, invalid-signature (firmware not signed by GHI Electronics), wrong-key (application not made with this board's project key), firmware-too-old (the application needs newer firmware), wrong-base (a changed-files package for another installed version), corrupted, or internal.
+
+**Returns** `string`
+

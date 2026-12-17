@@ -23,7 +23,8 @@ internet, Ethernet carries the traffic.
 ## Settings at boot and in your application
 
 The device starts with the settings saved in `/config/network.json`. Set
-them with **Configuration > Network...** in Endpoint Config, which works the
+them with **Configuration > Network...** in
+[Endpoint Config](../tools/endpoint-config.mdx), which works the
 same whether the device starts from its SD card or its eMMC. An interface
 with **Enable at boot** checked is up before your application starts, so the
 application can use HTTP and sockets right away, with no network code.
@@ -631,7 +632,8 @@ The firmware ships with libcurl + its OpenSSL backend. Drop the curl headers int
 #include <curl/curl.h>
 #include <filesystem>
 
-auto cert = std::filesystem::canonical("/proc/self/exe").parent_path() / "ca.crt";
+// The board starts the application in its own folder.
+auto cert = std::filesystem::current_path() / "ca.crt";
 
 CURL* curl = curl_easy_init();
 curl_easy_setopt(curl, CURLOPT_URL, "https://my-server.local/");

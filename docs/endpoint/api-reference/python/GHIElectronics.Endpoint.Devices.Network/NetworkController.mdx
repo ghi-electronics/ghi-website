@@ -7,7 +7,7 @@ sidebar_label: "NetworkController"
 
 **Package:** `GHIElectronics.Endpoint.Devices.Network`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Network`
 
-One of the board's network interfaces, by type (Ethernet, WiFi, PC-shared). The system takes care of the hardware - an Ethernet controller matches the built-in PHY or any USB Ethernet adapter; a WiFi controller matches a built-in WiFi module or any WiFi USB stick. Enable / Disable apply synchronously and throw on failure (no interface present, bad settings, driver / DHCP failure). Settings persist in `/config/network.json` through `NetworkController.GetInterfaceSettings` / `NetworkController.SetInterfaceSettings`. Status (addresses, link, DNS, speed) is the standard `NetworkInformation.NetworkInterface` this controller exposes.
+One of the board's network interfaces, by type (Ethernet, WiFi, PC-shared). The system takes care of the hardware - an Ethernet controller matches the built-in PHY or any USB Ethernet adapter; a WiFi controller matches a built-in WiFi module or any WiFi USB stick. Enable / Disable apply synchronously and throw on failure (no interface present, bad settings, driver / DHCP failure). Settings live in the program: `NetworkController.GetInterfaceSettings` starts from the saved settings (`/config/network.json`), `NetworkController.SetInterfaceSettings` changes them for this program only, `NetworkController.Enable` applies them, and `NetworkController.Save` keeps them for the next start. Without Save, the board starts again with the saved settings. Ethernet and WiFi work at the same time; Ethernet carries the traffic when both reach the internet. Status (addresses, link, DNS, speed) is the standard `NetworkInformation.NetworkInterface` this controller exposes.
 
 ```python
 class NetworkController: ...
@@ -15,13 +15,23 @@ class NetworkController: ...
 
 ## Properties
 
+### IsAccessPointSupported
+
+```python
+IsAccessPointSupported: bool  # @property
+```
+
+Whether the WiFi adapter can make an access point: not every USB WiFi adapter can. False when none is plugged in.
+
+**Returns** `bool`
+
 ### IsConnected
 
 ```python
 IsConnected: bool  # @property
 ```
 
-True if the interface currently has an IPv4 address.
+Ready to use: the link is up (Ethernet: a cable is plugged in; WiFi: joined to the network, or the access point is on) and the interface has an IPv4 address. It does not tell whether the Internet can be reached.
 
 **Returns** `bool`
 
@@ -85,13 +95,21 @@ def Disable(self) -> None:
 
 Stops DHCP and brings the interface down. Does not clear the settings file.
 
+### DisconnectClient(PhysicalAddress macAddress)
+
+```python
+def DisconnectClient(self, macAddress: PhysicalAddress) -> None:
+```
+
+Pushes a device off the access point; it may connect again.
+
 ### Enable()
 
 ```python
 def Enable(self) -> None:
 ```
 
-Applies the settings from `/config/network.json` to this interface: brings the link up and starts DHCP, or sets the static address, or joins the WiFi network. Throws if the apply fails. Call synchronously from the user's program; nothing runs automatically at boot.
+Applies this program's settings (see `NetworkController.SetInterfaceSettings`) to this interface: brings the link up and starts DHCP, or sets the static address, or joins the WiFi network (or makes one, for an access point). Throws if the apply fails. Does not save the settings.
 
 ### FromType(NetworkType type)
 
@@ -104,13 +122,23 @@ The controller for the given type. Always returns a valid controller: the contro
 
 **Returns** `NetworkController`
 
+### GetConnectedClients()
+
+```python
+def GetConnectedClients(self) -> IReadOnlyList[WiFiClient]:
+```
+
+The devices connected to the access point now; none when it is not running.
+
+**Returns** `IReadOnlyList<WiFiClient>`
+
 ### GetInterfaceSettings()
 
 ```python
 def GetInterfaceSettings(self) -> NetworkInterfaceSettings:
 ```
 
-Reads the current settings for this type from `/config/network.json`. Changes to the returned object do nothing until passed back to `NetworkController.SetInterfaceSettings`.
+This program's settings for this type: the saved settings (`/config/network.json`) until `NetworkController.SetInterfaceSettings` changes them. Ethernet returns an `Network.EthernetNetworkInterfaceSettings` and WiFi a `Network.WiFiNetworkInterfaceSettings`. Changes to the returned object do nothing until passed back to `NetworkController.SetInterfaceSettings`.
 
 **Returns** `NetworkInterfaceSettings`
 
@@ -125,11 +153,37 @@ The system identifier (eth0, wlan0, ...) for the first interface of the given ty
 
 **Returns** `string`
 
+### Save()
+
+```python
+def Save(self) -> None:
+```
+
+Saves this program's settings for this type to `/config/network.json`, so the board starts with them (when this type is enabled at boot) and later programs read them.
+
 ### SetInterfaceSettings(NetworkInterfaceSettings settings)
 
 ```python
 def SetInterfaceSettings(self, settings: NetworkInterfaceSettings) -> None:
 ```
 
-Writes the settings to `/config/network.json` (persisted across reboots). Does NOT apply them to the live interface - call `NetworkController.Enable` for that.
+Changes this program's settings for this type. Nothing is applied until `NetworkController.Enable`, and nothing is saved until `NetworkController.Save`: without Save, the board starts again with the saved settings.
+
+## Events
+
+### ClientConnected
+
+```python
+ClientConnected  # += / -= handler
+```
+
+A device connected to the access point. Raised once the device has an address from the board (or 10 seconds after it connected without asking for one), on the library's thread.
+
+### ClientDisconnected
+
+```python
+ClientDisconnected  # += / -= handler
+```
+
+A device left the access point (or the access point stopped), on the library's thread.
 

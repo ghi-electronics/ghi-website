@@ -27,11 +27,10 @@ var version  = args_.Version  ?? "0.4.0";
 Console.WriteLine($"[gen] libs: {libsRoot}");
 Console.WriteLine($"[gen] out:  {outRoot}");
 
-// Packages intentionally hidden from the docs (not ready for v0.4.0 yet).
+// Packages intentionally hidden from the docs (not ready yet).
 // Remove entries from this set to re-enable; nothing else needs to change.
 var skipAssemblies = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "GHIElectronics.Endpoint.Devices.DigitalSignal",
-    "GHIElectronics.Endpoint.Update",
 };
 
 // Packages that intentionally exist only on .NET and are deliberately NOT

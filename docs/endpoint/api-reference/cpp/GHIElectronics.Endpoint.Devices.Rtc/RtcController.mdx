@@ -107,10 +107,6 @@ void SetChargeMode(BatteryChargeMode chargeMode);
 
 Charges the RTC's backup supercapacitor or rechargeable battery on VBAT, or stops charging.
 
-Warning: use charging only with a supercapacitor or a rechargeable battery. Charging a battery that is not rechargeable (for example a CR2032 coin cell) can make it leak, overheat or explode: keep such a battery at `BatteryChargeMode::None`, which is how the board starts.
-
-Charging is off again after the board's power is cut, so call this each time the program starts.
-
 ### SetTime(DateTime time)
 
 ```cpp

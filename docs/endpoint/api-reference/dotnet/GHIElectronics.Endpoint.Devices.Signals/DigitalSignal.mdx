@@ -1,0 +1,176 @@
+---
+title: "DigitalSignal Class"
+sidebar_label: "DigitalSignal"
+---
+
+# DigitalSignal Class
+
+**Package:** `GHIElectronics.Endpoint.Devices.Signals`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Signals`
+
+Plays a list of durations on a pin with exact timing, or measures the durations between the pin's edges.
+
+```csharp
+public sealed class DigitalSignal : IDisposable
+```
+
+### Remarks
+
+`DigitalSignal.Generate`: the pin starts at the given level and changes level at the end of every duration, then keeps the level the signal ended at. `DigitalSignal.Capture`: the pin is an input and the time of each edge is recorded. The board's coprocessor does both, so the timing does not depend on what the program or Linux does meanwhile. Durations are in nanoseconds, to `DigitalSignal.Resolution`. Until the first Generate the pin is not driven. Dispose gives the pin back as the `Gpio.GpioPin` it was. EPM815: PA5, PH10, PB9 and PE5. The same class as Python's and C++'s DigitalSignal.
+
+## Constructors
+
+### DigitalSignal(GpioPin pin)
+
+```csharp
+public DigitalSignal(GpioPin pin)
+```
+
+Takes the pin for signals.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `pin` | `GpioPin` | A pin from `GpioController.OpenPin`: EPM815 PA5, PH10, PB9 or PE5 |
+
+## Properties
+
+### Capacity
+
+```csharp
+public int Capacity { get; }
+```
+
+The most durations one `DigitalSignal.Generate` takes
+
+**Returns** `int`
+
+### CaptureCapacity
+
+```csharp
+public int CaptureCapacity { get; }
+```
+
+The most durations one Capture records
+
+**Returns** `int`
+
+### IsBusy
+
+```csharp
+public bool IsBusy { get; }
+```
+
+True while a signal plays or a capture records
+
+**Returns** `bool`
+
+### MinimumDuration
+
+```csharp
+public long MinimumDuration { get; }
+```
+
+The shortest duration, in nanoseconds
+
+**Returns** `long`
+
+### PinNumber
+
+```csharp
+public int PinNumber { get; }
+```
+
+The pin's number
+
+**Returns** `int`
+
+### Resolution
+
+```csharp
+public double Resolution { get; }
+```
+
+The timer's step in nanoseconds (about 4.8 on EPM815): durations are rounded to it
+
+**Returns** `double`
+
+## Methods
+
+### Abort()
+
+```csharp
+public void Abort()
+```
+
+Stops the signal (the pin keeps its level) or the capture. Nothing happens if idle.
+
+### Capture(int count, PinEventTypes edge, TimeSpan timeout)
+
+```csharp
+public void Capture(int count, PinEventTypes edge, TimeSpan timeout)
+```
+
+Starts measuring and returns at once: from the first edge of the kind given, records `count` durations, or fewer if `timeout` passes first.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `count` | `int` | Durations to record, at most `DigitalSignal.CaptureCapacity` |
+| `edge` | `PinEventTypes` | Rising, Falling, or both for either |
+| `timeout` | `TimeSpan` | How long the capture may take in all |
+
+### Capture(int count, TimeSpan timeout)
+
+```csharp
+public void Capture(int count, TimeSpan timeout)
+```
+
+Starts measuring from the first edge of either kind; see `DigitalSignal.Capture`
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+Stops a signal or capture that runs and gives the pin back
+
+### Generate(ReadOnlySpan&lt;long> durations, PinValue startValue)
+
+```csharp
+public void Generate(ReadOnlySpan<long> durations, PinValue startValue)
+```
+
+Starts playing the durations and returns at once.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `durations` | `ReadOnlySpan<long>` | Nanoseconds, each at least `DigitalSignal.MinimumDuration`; at most `DigitalSignal.Capacity` of them |
+| `startValue` | `PinValue` | The level during the first duration |
+
+### WaitForFinished(TimeSpan timeout)
+
+```csharp
+public bool WaitForFinished(TimeSpan timeout)
+```
+
+Waits until the signal or capture ends.
+
+**Returns** `bool`: False if it still runs after `timeout`
+
+## Events
+
+### Captured
+
+```csharp
+public event EventHandler<DigitalSignalCapturedEventArgs> Captured
+```
+
+The capture ended (or was aborted). Raised on the library's thread.
+
+### Generated
+
+```csharp
+public event EventHandler<DigitalSignalGeneratedEventArgs> Generated
+```
+
+The signal ended (or was aborted). Raised on the library's thread.
+

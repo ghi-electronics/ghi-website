@@ -1,0 +1,22 @@
+---
+title: "DcmiOutput Enum"
+sidebar_label: "DcmiOutput"
+---
+
+# DcmiOutput Enum
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+What Capture and FrameReceived give
+
+```csharp
+public enum DcmiOutput
+```
+
+## Fields
+
+| Name | Value | Description |
+|---|---|---|
+| `Raw` | `0` | The pictures as the camera sends them: the fastest, nothing is converted |
+| `Jpeg` | `1` | JPEG: encoded on the board from RGB565, YUYV or UYVY, or passed on when the camera sends JPEG |
+

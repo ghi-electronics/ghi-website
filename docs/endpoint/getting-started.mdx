@@ -52,7 +52,7 @@ Endpoint runs **full .NET, Python, and C/C++** on a circuit. All three share one
 <TabItem value="domino24" label="Domino24" default>
 
 1. Download the latest Endpoint OS image for your board from the [Downloads](downloads.mdx#endpoint-os-image) page. Domino24 uses the **EPM815** image.
-2. Write the image to the microSD card with a disk imaging tool such as balenaEtcher.
+2. Write the image to the microSD card with **Update > Write image to SD card...** in [Endpoint Config](tools/endpoint-config.mdx), or with any disk imaging tool.
 3. Insert the card into Domino24 and connect it to your PC with the USB-C cable.
 4. Wait for the **USER LED** to light, which shows the board has finished booting.
 
@@ -60,7 +60,7 @@ Endpoint runs **full .NET, Python, and C/C++** on a circuit. All three share one
 <TabItem value="rpi-zero-2w" label="Raspberry Pi Zero 2 W">
 
 1. Download the latest Endpoint OS image for your board from the [Downloads](downloads.mdx#endpoint-os-image) page. The Raspberry Pi Zero 2 W uses the **Raspberry Pi Zero 2** image.
-2. Write the image to the microSD card with a disk imaging tool such as balenaEtcher.
+2. Write the image to the microSD card with **Update > Write image to SD card...** in [Endpoint Config](tools/endpoint-config.mdx), or with any disk imaging tool.
 3. Insert the card into the Raspberry Pi Zero 2 W and connect the micro-USB port labeled **USB** to your PC. This port powers the board and carries debugging, so **PWR IN** is not needed.
 4. Wait for the green LED to light, which shows the board has finished booting.
 
@@ -400,7 +400,8 @@ static std::vector<uint8_t> ReadAll(const std::filesystem::path& p) {
     return buf;
 }
 
-auto here = std::filesystem::canonical("/proc/self/exe").parent_path();
+// The board starts the application in its own folder.
+auto here = std::filesystem::current_path();
 
 // JPG
 auto imgBytes = ReadAll(here / "resource_bg.jpg");

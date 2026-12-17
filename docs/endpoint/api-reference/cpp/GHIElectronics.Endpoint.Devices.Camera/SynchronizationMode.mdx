@@ -1,0 +1,22 @@
+---
+title: "SynchronizationMode Enum"
+sidebar_label: "SynchronizationMode"
+---
+
+# SynchronizationMode Enum
+
+**Package:** `GHIElectronics.Endpoint.Devices.Camera`<br/>**Namespace:** `GHIElectronics.Endpoint.Devices.Camera`
+
+How the camera marks lines and frames (as in TinyCLR)
+
+```cpp
+enum class SynchronizationMode : int32_t {};
+```
+
+## Fields
+
+| Name | Value | Description |
+|---|---|---|
+| `Hardware` | `0` | The camera has HSYNC and VSYNC wires |
+| `Embedded` | `1` | No sync wires: the camera puts sync codes in the data (ITU-R BT.656). 8-bit only. |
+
