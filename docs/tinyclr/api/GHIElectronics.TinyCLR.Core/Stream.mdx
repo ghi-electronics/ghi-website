@@ -1,0 +1,176 @@
+---
+title: "Stream Class"
+sidebar_label: "Stream"
+---
+
+# Stream Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.IO`
+
+_No description available._
+
+```csharp
+public abstract class Stream : MarshalByRefObject, IDisposable
+```
+
+## Properties
+
+### CanRead
+
+```csharp
+public abstract bool CanRead { get; }
+```
+
+_No description available._
+
+### CanSeek
+
+```csharp
+public abstract bool CanSeek { get; }
+```
+
+_No description available._
+
+### CanTimeout
+
+```csharp
+public virtual bool CanTimeout { get; }
+```
+
+_No description available._
+
+### CanWrite
+
+```csharp
+public abstract bool CanWrite { get; }
+```
+
+_No description available._
+
+### Length
+
+```csharp
+public abstract long Length { get; }
+```
+
+_No description available._
+
+### Position
+
+```csharp
+public abstract long Position { get; set; }
+```
+
+_No description available._
+
+### ReadTimeout
+
+```csharp
+public virtual int ReadTimeout { get; set; }
+```
+
+_No description available._
+
+### WriteTimeout
+
+```csharp
+public virtual int WriteTimeout { get; set; }
+```
+
+_No description available._
+
+### DataAvailable
+
+```csharp
+public virtual bool DataAvailable { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Close()
+
+```csharp
+public virtual void Close()
+```
+
+_No description available._
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+_No description available._
+
+### Dispose(bool disposing)
+
+```csharp
+protected virtual void Dispose(bool disposing)
+```
+
+_No description available._
+
+### Flush()
+
+```csharp
+public abstract void Flush()
+```
+
+_No description available._
+
+### Seek(long offset, SeekOrigin origin)
+
+```csharp
+public abstract long Seek(long offset, SeekOrigin origin)
+```
+
+_No description available._
+
+**Returns** `long`
+
+### SetLength(long value)
+
+```csharp
+public abstract void SetLength(long value)
+```
+
+_No description available._
+
+### Read(byte[] buffer, int offset, int count)
+
+```csharp
+public abstract int Read( byte[] buffer, int offset, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ReadByte()
+
+```csharp
+public virtual int ReadByte()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Write(byte[] buffer, int offset, int count)
+
+```csharp
+public abstract void Write(byte[] buffer, int offset, int count)
+```
+
+_No description available._
+
+### WriteByte(byte value)
+
+```csharp
+public virtual void WriteByte(byte value)
+```
+
+_No description available._

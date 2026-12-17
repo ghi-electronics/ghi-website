@@ -1,0 +1,74 @@
+---
+title: "OperationCanceledException Class"
+sidebar_label: "OperationCanceledException"
+---
+
+# OperationCanceledException Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+Thrown when a cooperatively-cancelled operation observes its cancellation token's request. Matches the .NET BCL shape including the `CancellationToken` property so handlers can correlate the throw site with the source token.
+
+```csharp
+public class OperationCanceledException : SystemException
+```
+
+## Constructors
+
+### OperationCanceledException()
+
+```csharp
+public OperationCanceledException() : base()
+```
+
+_No description available._
+
+### OperationCanceledException(string message)
+
+```csharp
+public OperationCanceledException(string message) : base(message)
+```
+
+_No description available._
+
+### OperationCanceledException(string message, Exception innerException)
+
+```csharp
+public OperationCanceledException(string message, Exception innerException) : base(message, innerException)
+```
+
+_No description available._
+
+### OperationCanceledException(System.Threading.CancellationToken token)
+
+```csharp
+public OperationCanceledException(System.Threading.CancellationToken token)
+```
+
+_No description available._
+
+### OperationCanceledException(string message, System.Threading.CancellationToken token)
+
+```csharp
+public OperationCanceledException(string message, System.Threading.CancellationToken token) : base(message)
+```
+
+_No description available._
+
+### OperationCanceledException(string message, Exception innerException, System.Threading.CancellationToken token)
+
+```csharp
+public OperationCanceledException(string message, Exception innerException, System.Threading.CancellationToken token) : base(message, innerException)
+```
+
+_No description available._
+
+## Properties
+
+### CancellationToken
+
+```csharp
+public System.Threading.CancellationToken CancellationToken { get; }
+```
+
+_No description available._

@@ -1,0 +1,116 @@
+---
+title: "Assembly Class"
+sidebar_label: "Assembly"
+---
+
+# Assembly Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Reflection`
+
+_No description available._
+
+```csharp
+public class Assembly
+```
+
+## Properties
+
+### FullName
+
+```csharp
+public extern virtual string FullName { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetExecutingAssembly()
+
+```csharp
+public extern static Assembly GetExecutingAssembly()
+```
+
+_No description available._
+
+**Returns** `Assembly`
+
+### GetName()
+
+```csharp
+public AssemblyName GetName()
+```
+
+_No description available._
+
+**Returns** `AssemblyName`
+
+### GetAssembly(Type type)
+
+```csharp
+public static Assembly GetAssembly(Type type)
+```
+
+_No description available._
+
+**Returns** `Assembly`
+
+### GetType(string name)
+
+```csharp
+public extern virtual Type GetType(string name)
+```
+
+_No description available._
+
+**Returns** `Type`
+
+### GetType(string name, bool throwOnError)
+
+```csharp
+public virtual Type GetType(string name, bool throwOnError)
+```
+
+_No description available._
+
+**Returns** `Type`
+
+### GetTypes()
+
+```csharp
+public extern virtual Type[] GetTypes()
+```
+
+_No description available._
+
+**Returns** `Type[]`
+
+### GetSatelliteAssembly(CultureInfo culture)
+
+```csharp
+public Assembly GetSatelliteAssembly(CultureInfo culture)
+```
+
+_No description available._
+
+**Returns** `Assembly`
+
+### Load(string assemblyString)
+
+```csharp
+public static Assembly Load(string assemblyString)
+```
+
+_No description available._
+
+**Returns** `Assembly`
+
+### Load(byte[] rawAssembly)
+
+```csharp
+static extern public Assembly Load(byte[] rawAssembly)
+```
+
+_No description available._
+
+**Returns** `Assembly`

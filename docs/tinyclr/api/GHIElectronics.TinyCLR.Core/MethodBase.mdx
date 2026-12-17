@@ -1,0 +1,94 @@
+---
+title: "MethodBase Class"
+sidebar_label: "MethodBase"
+---
+
+# MethodBase Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Reflection`
+
+_No description available._
+
+```csharp
+public abstract class MethodBase : MemberInfo
+```
+
+## Properties
+
+### IsPublic
+
+```csharp
+public extern bool IsPublic { get; }
+```
+
+_No description available._
+
+### IsStatic
+
+```csharp
+public extern bool IsStatic { get; }
+```
+
+_No description available._
+
+### IsFinal
+
+```csharp
+public extern bool IsFinal { get; }
+```
+
+_No description available._
+
+### IsVirtual
+
+```csharp
+public extern bool IsVirtual { get; }
+```
+
+_No description available._
+
+### IsAbstract
+
+```csharp
+public extern bool IsAbstract { get; }
+```
+
+_No description available._
+
+### Name
+
+```csharp
+public extern override string Name { get; }
+```
+
+_No description available._
+
+### DeclaringType
+
+```csharp
+public extern override Type DeclaringType { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Invoke(object obj, object[] parameters)
+
+```csharp
+public extern object Invoke(object obj, object[] parameters)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### GetParameters()
+
+```csharp
+public extern ParameterInfo[] GetParameters()
+```
+
+_No description available._
+
+**Returns** `ParameterInfo[]`

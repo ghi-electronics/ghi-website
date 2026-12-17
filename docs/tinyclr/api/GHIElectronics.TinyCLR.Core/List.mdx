@@ -1,0 +1,454 @@
+---
+title: "List<T> Class"
+sidebar_label: "List<T>"
+---
+
+# List&lt;T> Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+_No description available._
+
+```csharp
+public class List<T> : IList<T>, ICollection<T>, IEnumerable<T>, IList, ICollection, IEnumerable
+```
+
+## Constructors
+
+### List()
+
+```csharp
+public List()
+```
+
+_No description available._
+
+### List(int capacity)
+
+```csharp
+public List(int capacity)
+```
+
+_No description available._
+
+### List(IEnumerable&lt;T> collection)
+
+```csharp
+public List(IEnumerable<T> collection)
+```
+
+_No description available._
+
+## Properties
+
+### Capacity
+
+```csharp
+public int Capacity { get; set; }
+```
+
+_No description available._
+
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+_No description available._
+
+### IsReadOnly
+
+```csharp
+public bool IsReadOnly { get; }
+```
+
+_No description available._
+
+### index]
+
+```csharp
+public T this[int index] { get; set; }
+```
+
+_No description available._
+
+## Methods
+
+### Add(T item)
+
+```csharp
+public void Add(T item)
+```
+
+_No description available._
+
+### AddRange(IEnumerable&lt;T> collection)
+
+```csharp
+public void AddRange(IEnumerable<T> collection)
+```
+
+_No description available._
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+_No description available._
+
+### Contains(T item)
+
+```csharp
+public bool Contains(T item)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### CopyTo(T[] array, int arrayIndex)
+
+```csharp
+public void CopyTo(T[] array, int arrayIndex)
+```
+
+_No description available._
+
+### GetEnumerator()
+
+```csharp
+public Enumerator GetEnumerator()
+```
+
+_No description available._
+
+**Returns** `Enumerator`
+
+### IndexOf(T item)
+
+```csharp
+public int IndexOf(T item)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Insert(int index, T item)
+
+```csharp
+public void Insert(int index, T item)
+```
+
+_No description available._
+
+### InsertRange(int index, IEnumerable&lt;T> collection)
+
+```csharp
+public void InsertRange(int index, IEnumerable<T> collection)
+```
+
+_No description available._
+
+### Remove(T item)
+
+```csharp
+public bool Remove(T item)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### RemoveAt(int index)
+
+```csharp
+public void RemoveAt(int index)
+```
+
+_No description available._
+
+### RemoveRange(int index, int count)
+
+```csharp
+public void RemoveRange(int index, int count)
+```
+
+_No description available._
+
+### ToArray()
+
+```csharp
+public T[] ToArray()
+```
+
+_No description available._
+
+**Returns** `T[]`
+
+### Find(Predicate&lt;T> match)
+
+```csharp
+public T Find(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `T`
+
+### FindAll(Predicate&lt;T> match)
+
+```csharp
+public List<T> FindAll(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `List<T>`
+
+### FindIndex(Predicate&lt;T> match)
+
+```csharp
+public int FindIndex(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### FindIndex(int startIndex, Predicate&lt;T> match)
+
+```csharp
+public int FindIndex(int startIndex, Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### FindIndex(int startIndex, int count, Predicate&lt;T> match)
+
+```csharp
+public int FindIndex(int startIndex, int count, Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### FindLast(Predicate&lt;T> match)
+
+```csharp
+public T FindLast(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `T`
+
+### FindLastIndex(Predicate&lt;T> match)
+
+```csharp
+public int FindLastIndex(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### FindLastIndex(int startIndex, Predicate&lt;T> match)
+
+```csharp
+public int FindLastIndex(int startIndex, Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### FindLastIndex(int startIndex, int count, Predicate&lt;T> match)
+
+```csharp
+public int FindLastIndex(int startIndex, int count, Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Exists(Predicate&lt;T> match)
+
+```csharp
+public bool Exists(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### TrueForAll(Predicate&lt;T> match)
+
+```csharp
+public bool TrueForAll(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### LastIndexOf(T item)
+
+```csharp
+public int LastIndexOf(T item)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(T item, int index)
+
+```csharp
+public int LastIndexOf(T item, int index)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### LastIndexOf(T item, int index, int count)
+
+```csharp
+public int LastIndexOf(T item, int index, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Sort()
+
+```csharp
+public void Sort()
+```
+
+_No description available._
+
+### Sort(Comparison&lt;T> comparison)
+
+```csharp
+public void Sort(Comparison<T> comparison)
+```
+
+_No description available._
+
+### Sort(IComparer&lt;T> comparer)
+
+```csharp
+public void Sort(IComparer<T> comparer)
+```
+
+_No description available._
+
+### Sort(int index, int count, IComparer&lt;T> comparer)
+
+```csharp
+public void Sort(int index, int count, IComparer<T> comparer)
+```
+
+_No description available._
+
+### Reverse()
+
+```csharp
+public void Reverse()
+```
+
+_No description available._
+
+### Reverse(int index, int count)
+
+```csharp
+public void Reverse(int index, int count)
+```
+
+_No description available._
+
+### ConvertAll&lt;TOutput>(Converter&lt;T, TOutput> converter)
+
+```csharp
+public List<TOutput> ConvertAll<TOutput>(Converter<T, TOutput> converter)
+```
+
+_No description available._
+
+**Returns** `List<TOutput>`
+
+### ForEach(Action&lt;T> action)
+
+```csharp
+public void ForEach(Action<T> action)
+```
+
+_No description available._
+
+### RemoveAll(Predicate&lt;T> match)
+
+```csharp
+public int RemoveAll(Predicate<T> match)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### BinarySearch(T item)
+
+```csharp
+public int BinarySearch(T item)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### BinarySearch(T item, IComparer&lt;T> comparer)
+
+```csharp
+public int BinarySearch(T item, IComparer<T> comparer)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### BinarySearch(int index, int count, T item, IComparer&lt;T> comparer)
+
+```csharp
+public int BinarySearch(int index, int count, T item, IComparer<T> comparer)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### GetRange(int index, int count)
+
+```csharp
+public List<T> GetRange(int index, int count)
+```
+
+_No description available._
+
+**Returns** `List<T>`
+
+### TrimExcess()
+
+```csharp
+public void TrimExcess()
+```
+
+_No description available._

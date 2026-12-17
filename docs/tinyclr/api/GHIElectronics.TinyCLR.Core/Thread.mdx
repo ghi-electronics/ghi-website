@@ -1,0 +1,156 @@
+---
+title: "Thread Class"
+sidebar_label: "Thread"
+---
+
+# Thread Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading`
+
+_No description available._
+
+```csharp
+public sealed class Thread
+```
+
+## Constructors
+
+### Thread(ThreadStart start)
+
+```csharp
+extern public Thread(ThreadStart start)
+```
+
+_No description available._
+
+## Properties
+
+### Priority
+
+```csharp
+extern public ThreadPriority Priority { get; set; }
+```
+
+_No description available._
+
+### ManagedThreadId
+
+```csharp
+extern public int ManagedThreadId { get; }
+```
+
+_No description available._
+
+### IsAlive
+
+```csharp
+extern public bool IsAlive { get; }
+```
+
+_No description available._
+
+### CurrentThread
+
+```csharp
+extern public static Thread CurrentThread { get; }
+```
+
+_No description available._
+
+### ThreadState
+
+```csharp
+extern public ThreadState ThreadState { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Start()
+
+```csharp
+extern public void Start()
+```
+
+_No description available._
+
+### Abort()
+
+```csharp
+extern public void Abort()
+```
+
+_No description available._
+
+### Suspend()
+
+```csharp
+extern public void Suspend()
+```
+
+_No description available._
+
+### Resume()
+
+```csharp
+extern public void Resume()
+```
+
+_No description available._
+
+### Join()
+
+```csharp
+extern public void Join()
+```
+
+_No description available._
+
+### Join(int millisecondsTimeout)
+
+```csharp
+extern public bool Join(int millisecondsTimeout)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Join(TimeSpan timeout)
+
+```csharp
+extern public bool Join(TimeSpan timeout)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Sleep(int millisecondsTimeout)
+
+```csharp
+extern public static void Sleep(int millisecondsTimeout)
+```
+
+_No description available._
+
+### GetDomain()
+
+```csharp
+public extern static AppDomain GetDomain()
+```
+
+_No description available._
+
+**Returns** `AppDomain`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`

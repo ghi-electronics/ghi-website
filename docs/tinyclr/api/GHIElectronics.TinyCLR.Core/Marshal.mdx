@@ -1,0 +1,378 @@
+---
+title: "Marshal Class"
+sidebar_label: "Marshal"
+---
+
+# Marshal Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.InteropServices`
+
+_No description available._
+
+```csharp
+public static class Marshal
+```
+
+## Methods
+
+### ReadByte(IntPtr ptr, int ofs)
+
+```csharp
+public static byte ReadByte(IntPtr ptr, int ofs)
+```
+
+_No description available._
+
+**Returns** `byte`
+
+### ReadInt16(IntPtr ptr, int ofs)
+
+```csharp
+public static short ReadInt16(IntPtr ptr, int ofs)
+```
+
+_No description available._
+
+**Returns** `short`
+
+### ReadInt32(IntPtr ptr, int ofs)
+
+```csharp
+public static int ReadInt32(IntPtr ptr, int ofs)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ReadInt64(IntPtr ptr, int ofs)
+
+```csharp
+public static long ReadInt64(IntPtr ptr, int ofs)
+```
+
+_No description available._
+
+**Returns** `long`
+
+### ReadIntPtr(IntPtr ptr)
+
+```csharp
+public static IntPtr ReadIntPtr(IntPtr ptr)
+```
+
+_No description available._
+
+**Returns** `IntPtr`
+
+### ReadIntPtr(IntPtr ptr, int ofs)
+
+```csharp
+public static IntPtr ReadIntPtr(IntPtr ptr, int ofs)
+```
+
+_No description available._
+
+**Returns** `IntPtr`
+
+### WriteByte(IntPtr ptr, int ofs, byte val)
+
+```csharp
+public static void WriteByte(IntPtr ptr, int ofs, byte val)
+```
+
+_No description available._
+
+### WriteInt16(IntPtr ptr, int ofs, short val)
+
+```csharp
+public static void WriteInt16(IntPtr ptr, int ofs, short val)
+```
+
+_No description available._
+
+### WriteInt16(IntPtr ptr, char val)
+
+```csharp
+public static void WriteInt16(IntPtr ptr, char val)
+```
+
+_No description available._
+
+### WriteInt16(IntPtr ptr, int ofs, char val)
+
+```csharp
+public static void WriteInt16(IntPtr ptr, int ofs, char val)
+```
+
+_No description available._
+
+### WriteInt32(IntPtr ptr, int ofs, int val)
+
+```csharp
+public static void WriteInt32(IntPtr ptr, int ofs, int val)
+```
+
+_No description available._
+
+### WriteInt64(IntPtr ptr, int ofs, long val)
+
+```csharp
+public static void WriteInt64(IntPtr ptr, int ofs, long val)
+```
+
+_No description available._
+
+### WriteIntPtr(IntPtr ptr, IntPtr val)
+
+```csharp
+public static void WriteIntPtr(IntPtr ptr, IntPtr val)
+```
+
+_No description available._
+
+### WriteIntPtr(IntPtr ptr, int ofs, IntPtr val)
+
+```csharp
+public static void WriteIntPtr(IntPtr ptr, int ofs, IntPtr val)
+```
+
+_No description available._
+
+### AllocHGlobal(int cb)
+
+```csharp
+public static IntPtr AllocHGlobal(int cb)
+```
+
+_No description available._
+
+**Returns** `IntPtr`
+
+### GetDelegateForFunctionPointer(IntPtr ptr, Type t)
+
+```csharp
+public static Delegate GetDelegateForFunctionPointer(IntPtr ptr, Type t)
+```
+
+_No description available._
+
+**Returns** `Delegate`
+
+### ReadByte(IntPtr ptr)
+
+```csharp
+public static extern byte ReadByte(IntPtr ptr)
+```
+
+_No description available._
+
+**Returns** `byte`
+
+### ReadInt16(IntPtr ptr)
+
+```csharp
+public static extern short ReadInt16(IntPtr ptr)
+```
+
+_No description available._
+
+**Returns** `short`
+
+### ReadInt32(IntPtr ptr)
+
+```csharp
+public static extern int ReadInt32(IntPtr ptr)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ReadInt64(IntPtr ptr)
+
+```csharp
+public static extern long ReadInt64(IntPtr ptr)
+```
+
+_No description available._
+
+**Returns** `long`
+
+### WriteByte(IntPtr ptr, byte val)
+
+```csharp
+public static extern void WriteByte(IntPtr ptr, byte val)
+```
+
+_No description available._
+
+### WriteInt16(IntPtr ptr, short val)
+
+```csharp
+public static extern void WriteInt16(IntPtr ptr, short val)
+```
+
+_No description available._
+
+### WriteInt32(IntPtr ptr, int val)
+
+```csharp
+public static extern void WriteInt32(IntPtr ptr, int val)
+```
+
+_No description available._
+
+### WriteInt64(IntPtr ptr, long val)
+
+```csharp
+public static extern void WriteInt64(IntPtr ptr, long val)
+```
+
+_No description available._
+
+### AllocHGlobal(IntPtr cb)
+
+```csharp
+public static extern IntPtr AllocHGlobal(IntPtr cb)
+```
+
+_No description available._
+
+**Returns** `IntPtr`
+
+### FreeHGlobal(IntPtr hglobal)
+
+```csharp
+public static extern void FreeHGlobal(IntPtr hglobal)
+```
+
+_No description available._
+
+### Copy(int[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(int[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(char[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(char[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(short[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(short[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(long[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(long[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(float[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(float[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(double[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(double[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(byte[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(byte[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr[] source, int startIndex, IntPtr destination, int length)
+
+```csharp
+public static extern void Copy(IntPtr[] source, int startIndex, IntPtr destination, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, int[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, int[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, char[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, char[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, short[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, short[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, long[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, long[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, float[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, float[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, double[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, double[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, byte[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, byte[] destination, int startIndex, int length)
+```
+
+_No description available._
+
+### Copy(IntPtr source, IntPtr[] destination, int startIndex, int length)
+
+```csharp
+public static extern void Copy(IntPtr source, IntPtr[] destination, int startIndex, int length)
+```
+
+_No description available._

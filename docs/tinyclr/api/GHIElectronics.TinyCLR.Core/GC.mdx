@@ -1,0 +1,58 @@
+---
+title: "GC Class"
+sidebar_label: "GC"
+---
+
+# GC Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public static class GC
+```
+
+## Methods
+
+### WaitForPendingFinalizers()
+
+```csharp
+public static void WaitForPendingFinalizers()
+```
+
+_No description available._
+
+### SuppressFinalize(object obj)
+
+```csharp
+public static extern void SuppressFinalize(object obj)
+```
+
+_No description available._
+
+### ReRegisterForFinalize(object obj)
+
+```csharp
+public static extern void ReRegisterForFinalize(object obj)
+```
+
+_No description available._
+
+### Collect()
+
+```csharp
+public static extern void Collect()
+```
+
+_No description available._
+
+### GetTotalMemory(bool forceFullCollection)
+
+```csharp
+public static extern long GetTotalMemory(bool forceFullCollection)
+```
+
+_No description available._
+
+**Returns** `long`

@@ -1,0 +1,248 @@
+---
+title: "Array Class"
+sidebar_label: "Array"
+---
+
+# Array Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public abstract class Array : ICloneable, IList, IList<object>
+```
+
+## Properties
+
+### Length
+
+```csharp
+public extern int Length { get; }
+```
+
+_No description available._
+
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+_No description available._
+
+### SyncRoot
+
+```csharp
+public object SyncRoot { get; }
+```
+
+_No description available._
+
+### IsReadOnly
+
+```csharp
+public bool IsReadOnly { get; }
+```
+
+_No description available._
+
+### IsFixedSize
+
+```csharp
+public bool IsFixedSize { get; }
+```
+
+_No description available._
+
+### IsSynchronized
+
+```csharp
+public bool IsSynchronized { get; }
+```
+
+_No description available._
+
+### index]
+
+```csharp
+public extern object this[int index] { get; set; }
+```
+
+_No description available._
+
+## Methods
+
+### CreateInstance(Type elementType, int length)
+
+```csharp
+public static extern Array CreateInstance(Type elementType, int length)
+```
+
+_No description available._
+
+**Returns** `Array`
+
+### Copy(Array sourceArray, Array destinationArray, int length)
+
+```csharp
+public static void Copy(Array sourceArray, Array destinationArray, int length)
+```
+
+_No description available._
+
+### Copy(Array sourceArray, int sourceIndex, Array destinationArray, int destinationIndex, int length)
+
+```csharp
+public static extern void Copy(Array sourceArray, int sourceIndex, Array destinationArray, int destinationIndex, int length)
+```
+
+_No description available._
+
+### Copy2D(Array sourceArray, Array destinationArray, int x, int y, int width, int height, int originalWidth, int elementGroupSize)
+
+```csharp
+public static extern void Copy2D(Array sourceArray, Array destinationArray, int x, int y, int width, int height, int originalWidth, int elementGroupSize)
+```
+
+_No description available._
+
+### Clear(Array array, int index, int length)
+
+```csharp
+public static extern void Clear(Array array, int index, int length)
+```
+
+_No description available._
+
+### GetValue(int index)
+
+```csharp
+public object GetValue(int index)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### Contains(object value)
+
+```csharp
+public bool Contains(object value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+_No description available._
+
+### IndexOf(object value)
+
+```csharp
+public int IndexOf(object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Insert(int index, object value)
+
+```csharp
+public void Insert(int index, object value)
+```
+
+_No description available._
+
+### RemoveAt(int index)
+
+```csharp
+public void RemoveAt(int index)
+```
+
+_No description available._
+
+### Clone()
+
+```csharp
+public object Clone()
+```
+
+_No description available._
+
+**Returns** `object`
+
+### BinarySearch(Array array, object value, IComparer comparer)
+
+```csharp
+public static int BinarySearch(Array array, object value, IComparer comparer)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### BinarySearch(Array array, int index, int length, object value, IComparer comparer)
+
+```csharp
+public static int BinarySearch(Array array, int index, int length, object value, IComparer comparer)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CopyTo(Array array, int index)
+
+```csharp
+public void CopyTo(Array array, int index)
+```
+
+_No description available._
+
+### GetEnumerator()
+
+```csharp
+public IEnumerator<object> GetEnumerator()
+```
+
+_No description available._
+
+**Returns** `IEnumerator<object>`
+
+### IndexOf(Array array, object value)
+
+```csharp
+public static int IndexOf(Array array, object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(Array array, object value, int startIndex)
+
+```csharp
+public static int IndexOf(Array array, object value, int startIndex)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### IndexOf(Array array, object value, int startIndex, int count)
+
+```csharp
+public static int IndexOf(Array array, object value, int startIndex, int count)
+```
+
+_No description available._
+
+**Returns** `int`

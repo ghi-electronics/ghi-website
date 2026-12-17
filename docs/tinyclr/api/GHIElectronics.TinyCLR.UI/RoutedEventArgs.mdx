@@ -15,6 +15,14 @@ public class RoutedEventArgs : EventArgs
 
 ## Constructors
 
+### RoutedEventArgs()
+
+```csharp
+public RoutedEventArgs()
+```
+
+Constructor for `RoutedEventArgs`
+
 ### RoutedEventArgs(RoutedEvent routedEvent)
 
 ```csharp
@@ -41,6 +49,14 @@ Constructor for `RoutedEventArgs`
 | `source` | `object` | The new value that the SourceProperty is being set to |
 
 ## Properties
+
+### RoutedEvent
+
+```csharp
+public RoutedEvent RoutedEvent { get; set; }
+```
+
+Returns the `RoutedEvent` associated with this `RoutedEventArgs`
 
 ### Handled
 

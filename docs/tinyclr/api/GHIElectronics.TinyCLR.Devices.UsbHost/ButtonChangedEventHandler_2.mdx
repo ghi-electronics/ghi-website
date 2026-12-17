@@ -1,0 +1,21 @@
+---
+title: "ButtonChangedEventHandler Delegate"
+sidebar_label: "ButtonChangedEventHandler"
+---
+
+# ButtonChangedEventHandler Delegate
+
+**NuGet:** `GHIElectronics.TinyCLR.Devices.UsbHost`<br/>**Assembly:** `GHIElectronics.TinyCLR.Devices.UsbHost`<br/>**Namespace:** `GHIElectronics.TinyCLR.Devices.UsbHost`
+
+The delegate for when one of the mouse's button is pressed or released.
+
+```csharp
+public delegate void ButtonChangedEventHandler(Mouse sender, ButtonChangedEventArgs e);
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+|---|---|---|
+| `sender` | `Mouse` | The mouse associated with this event. |
+| `e` | `ButtonChangedEventArgs` | The event arguments. |

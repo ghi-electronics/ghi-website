@@ -1,0 +1,92 @@
+---
+title: "IDictionary Interface"
+sidebar_label: "IDictionary"
+---
+
+# IDictionary Interface
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections`
+
+_No description available._
+
+```csharp
+public interface IDictionary : ICollection
+```
+
+## Properties
+
+### IsReadOnly
+
+```csharp
+bool IsReadOnly { get; }
+```
+
+_No description available._
+
+### IsFixedSize
+
+```csharp
+bool IsFixedSize { get; }
+```
+
+_No description available._
+
+### Keys
+
+```csharp
+ICollection Keys { get; }
+```
+
+_No description available._
+
+### Values
+
+```csharp
+ICollection Values { get; }
+```
+
+_No description available._
+
+### key]
+
+```csharp
+object this[object key] { get; set; }
+```
+
+The Item property provides methods to read and edit entries in the Dictionary.
+
+## Methods
+
+### Add(object key, object value)
+
+```csharp
+void Add(object key, object value)
+```
+
+Adds a key/value pair to the dictionary. The exact position in the dictionary is implementation-dependent. A hashtable will always hash the same key to the same position. This position may be different if a different hash function is used.
+
+### Clear()
+
+```csharp
+void Clear()
+```
+
+Removes all items from the dictionary.
+
+### Contains(object key)
+
+```csharp
+bool Contains(object key)
+```
+
+Returns whether the dictionary contains a particular item.
+
+**Returns** `bool` — True if found otherwise false
+
+### Remove(object key)
+
+```csharp
+void Remove(object key)
+```
+
+Removes an item from the dictionary.

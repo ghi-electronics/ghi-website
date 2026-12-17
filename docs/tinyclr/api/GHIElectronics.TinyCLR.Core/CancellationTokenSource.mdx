@@ -1,0 +1,110 @@
+---
+title: "CancellationTokenSource Class"
+sidebar_label: "CancellationTokenSource"
+---
+
+# CancellationTokenSource Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Threading`
+
+Signals cancellation cooperatively. Hand out `Token` to long- running APIs; call `Cancel` from another thread (or a Timer) to request termination. Cancellation is observed by polling `CancellationToken.IsCancellationRequested` or calling `CancellationToken.ThrowIfCancellationRequested` — there is no callback fan-out yet, and there is no way to interrupt a managed `Thread.Sleep` in progress, so cancellation latency is bounded by the polling cadence of the consumer. Task.Delay(int, CancellationToken) polls every 50 ms, so a cancel observed there fires within ~50 ms of the Cancel() call.
+
+```csharp
+public sealed class CancellationTokenSource : IDisposable
+```
+
+## Constructors
+
+### CancellationTokenSource()
+
+```csharp
+public CancellationTokenSource()
+```
+
+_No description available._
+
+### CancellationTokenSource(int millisecondsDelay)
+
+```csharp
+public CancellationTokenSource(int millisecondsDelay)
+```
+
+_No description available._
+
+### CancellationTokenSource(TimeSpan delay)
+
+```csharp
+public CancellationTokenSource(TimeSpan delay) : this((int)delay.TotalMilliseconds)
+```
+
+_No description available._
+
+## Properties
+
+### Token
+
+```csharp
+public CancellationToken Token { get; }
+```
+
+_No description available._
+
+### IsCancellationRequested
+
+```csharp
+public bool IsCancellationRequested { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Cancel()
+
+```csharp
+public void Cancel()
+```
+
+_No description available._
+
+### Cancel(bool throwOnFirstException)
+
+```csharp
+public void Cancel(bool throwOnFirstException)
+```
+
+_No description available._
+
+### CancelAfter(int millisecondsDelay)
+
+```csharp
+public void CancelAfter(int millisecondsDelay)
+```
+
+_No description available._
+
+### CancelAfter(TimeSpan delay)
+
+```csharp
+public void CancelAfter(TimeSpan delay)
+```
+
+_No description available._
+
+### CreateLinkedTokenSource(CancellationToken token1, CancellationToken token2)
+
+```csharp
+public static CancellationTokenSource CreateLinkedTokenSource(CancellationToken token1, CancellationToken token2)
+```
+
+_No description available._
+
+**Returns** `CancellationTokenSource`
+
+### Dispose()
+
+```csharp
+public void Dispose()
+```
+
+_No description available._

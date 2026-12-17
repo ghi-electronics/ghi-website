@@ -1,0 +1,222 @@
+---
+title: "MemoryStream Class"
+sidebar_label: "MemoryStream"
+---
+
+# MemoryStream Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.IO`
+
+_No description available._
+
+```csharp
+public class MemoryStream : Stream
+```
+
+## Constructors
+
+### MemoryStream()
+
+```csharp
+public MemoryStream() : this(0)
+```
+
+_No description available._
+
+### MemoryStream(int capacity)
+
+```csharp
+public MemoryStream(int capacity)
+```
+
+_No description available._
+
+### MemoryStream(byte[] buffer)
+
+```csharp
+public MemoryStream(byte[] buffer) : this(buffer, true)
+```
+
+_No description available._
+
+### MemoryStream(byte[] buffer, bool writable)
+
+```csharp
+public MemoryStream(byte[] buffer, bool writable)
+```
+
+_No description available._
+
+### MemoryStream(byte[] buffer, int index, int count)
+
+```csharp
+public MemoryStream(byte[] buffer, int index, int count) : this(buffer, index, count, true, false)
+```
+
+_No description available._
+
+### MemoryStream(byte[] buffer, int index, int count, bool writable)
+
+```csharp
+public MemoryStream(byte[] buffer, int index, int count, bool writable) : this(buffer, index, count, writable, false)
+```
+
+_No description available._
+
+### MemoryStream(byte[] buffer, int index, int count, bool writable, bool publiclyVisible)
+
+```csharp
+public MemoryStream(byte[] buffer, int index, int count, bool writable, bool publiclyVisible)
+```
+
+_No description available._
+
+## Properties
+
+### CanRead
+
+```csharp
+public override bool CanRead { get; }
+```
+
+_No description available._
+
+### CanSeek
+
+```csharp
+public override bool CanSeek { get; }
+```
+
+_No description available._
+
+### CanWrite
+
+```csharp
+public override bool CanWrite { get; }
+```
+
+_No description available._
+
+### Capacity
+
+```csharp
+public virtual int Capacity { get; set; }
+```
+
+_No description available._
+
+### Length
+
+```csharp
+public override long Length { get; }
+```
+
+_No description available._
+
+### Position
+
+```csharp
+public override long Position { get; set; }
+```
+
+_No description available._
+
+## Methods
+
+### Dispose(bool disposing)
+
+```csharp
+protected override void Dispose(bool disposing)
+```
+
+_No description available._
+
+### Flush()
+
+```csharp
+public override void Flush()
+```
+
+_No description available._
+
+### GetBuffer()
+
+```csharp
+public virtual byte[] GetBuffer()
+```
+
+_No description available._
+
+**Returns** `byte[]`
+
+### Read(byte[] buffer, int offset, int count)
+
+```csharp
+public override int Read([In, Out] byte[] buffer, int offset, int count)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### ReadByte()
+
+```csharp
+public override int ReadByte()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Seek(long offset, SeekOrigin loc)
+
+```csharp
+public override long Seek(long offset, SeekOrigin loc)
+```
+
+_No description available._
+
+**Returns** `long`
+
+### SetLength(long value)
+
+```csharp
+public override void SetLength(long value)
+```
+
+_No description available._
+
+### ToArray()
+
+```csharp
+public virtual byte[] ToArray()
+```
+
+_No description available._
+
+**Returns** `byte[]`
+
+### Write(byte[] buffer, int offset, int count)
+
+```csharp
+public override void Write(byte[] buffer, int offset, int count)
+```
+
+_No description available._
+
+### WriteByte(byte value)
+
+```csharp
+public override void WriteByte(byte value)
+```
+
+_No description available._
+
+### WriteTo(Stream stream)
+
+```csharp
+public virtual void WriteTo(Stream stream)
+```
+
+_No description available._

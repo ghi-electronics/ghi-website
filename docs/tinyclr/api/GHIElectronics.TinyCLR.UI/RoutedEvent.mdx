@@ -13,7 +13,25 @@ RoutedEvent is a unique identifier for any registered RoutedEvent
 public sealed class RoutedEvent
 ```
 
+## Constructors
+
+### RoutedEvent(string name, RoutingStrategy routingStrategy, Type handlerType)
+
+```csharp
+public RoutedEvent( string name, RoutingStrategy routingStrategy, Type handlerType )
+```
+
+Create a new routed event. You have to promise not to duplicate another event name in the system, or you will be sorry.
+
 ## Properties
+
+### Name
+
+```csharp
+public string Name { get; }
+```
+
+Returns the Name of the RoutedEvent
 
 ### RoutingStrategy
 

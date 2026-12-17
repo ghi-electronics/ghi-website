@@ -1,0 +1,36 @@
+---
+title: "IAsyncEnumerator<out T> Interface"
+sidebar_label: "IAsyncEnumerator<out T>"
+---
+
+# IAsyncEnumerator&lt;out T> Interface
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+_No description available._
+
+```csharp
+public interface IAsyncEnumerator<out T> : System.IAsyncDisposable
+```
+
+## Properties
+
+### Current
+
+```csharp
+T Current { get; }
+```
+
+_No description available._
+
+## Methods
+
+### MoveNextAsync()
+
+```csharp
+System.Threading.Tasks.Task<bool> MoveNextAsync()
+```
+
+_No description available._
+
+**Returns** `System.Threading.Tasks.Task<bool>`

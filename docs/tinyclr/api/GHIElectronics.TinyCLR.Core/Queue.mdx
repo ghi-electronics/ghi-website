@@ -1,0 +1,149 @@
+---
+title: "Queue Class"
+sidebar_label: "Queue"
+---
+
+# Queue Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections`
+
+A circular-array implementation of a queue. Enqueue can be O(n). Dequeue is O(1).
+
+```csharp
+public class Queue : ICollection, ICloneable
+```
+
+## Constructors
+
+### Queue()
+
+```csharp
+public Queue()
+```
+
+Initializes a new instance of the Queue class that is empty, has the default initial capacity, and uses the default growth factor (2x).
+
+## Properties
+
+### Count
+
+```csharp
+public virtual int Count { get; }
+```
+
+Gets the number of elements contained in the Queue.
+
+### IsSynchronized
+
+```csharp
+public virtual bool IsSynchronized { get; }
+```
+
+Gets a value indicating whether access to the Queue is synchronized (thread safe). Always return false.
+
+### SyncRoot
+
+```csharp
+public virtual object SyncRoot { get; }
+```
+
+Gets an object that can be used to synchronize access to the Queue.
+
+## Methods
+
+### Clone()
+
+```csharp
+public virtual object Clone()
+```
+
+Creates a shallow copy of the Queue.
+
+**Returns** `object` — A shallow copy of the Queue.
+
+### Clear()
+
+```csharp
+public extern virtual void Clear()
+```
+
+Removes all objects from the Queue.
+
+### CopyTo(Array array, int index)
+
+```csharp
+public extern virtual void CopyTo(Array array, int index)
+```
+
+Copies the Queue elements to an existing one-dimensional Array, starting at the specified array index.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `array` | `Array` | The one-dimensional Array that is the destination of the elements copied from Queue. |
+| `index` | `int` | The zero-based index in array at which copying begins. |
+
+### Enqueue(object obj)
+
+```csharp
+public extern virtual void Enqueue(object obj)
+```
+
+Adds an object to the end of the Queue.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `obj` | `object` | The object to add to the Queue. |
+
+### GetEnumerator()
+
+```csharp
+public virtual IEnumerator GetEnumerator()
+```
+
+Returns an enumerator that iterates through the Queue.
+
+**Returns** `IEnumerator` — An IEnumerator for the Queue.
+
+### Dequeue()
+
+```csharp
+public extern virtual object Dequeue()
+```
+
+Removes and returns the object at the beginning of the Queue.
+
+**Returns** `object` — The object that is removed from the beginning of the Queue.
+
+### Peek()
+
+```csharp
+public extern virtual object Peek()
+```
+
+Returns the object at the beginning of the Queue without removing it.
+
+**Returns** `object` — The object at the beginning of the Queue.
+
+### Contains(object obj)
+
+```csharp
+public virtual bool Contains(object obj)
+```
+
+Determines whether an element is in the Queue.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `obj` | `object` | The Object to locate in the Queue. |
+
+**Returns** `bool` — true if obj is found in the Queue; otherwise, false.
+
+### ToArray()
+
+```csharp
+public virtual object[] ToArray()
+```
+
+Copies the Queue elements to a new array. The order of the elements in the new array is the same as the order of the elements from the beginning of the Queue to its end.
+
+**Returns** `object[]` — A new array containing elements copied from the Queue.

@@ -1,0 +1,104 @@
+---
+title: "IList Interface"
+sidebar_label: "IList"
+---
+
+# IList Interface
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections`
+
+_No description available._
+
+```csharp
+public interface IList : ICollection
+```
+
+## Properties
+
+### index]
+
+```csharp
+object this[int index] { get; set; }
+```
+
+_No description available._
+
+### IsReadOnly
+
+```csharp
+bool IsReadOnly { get; }
+```
+
+_No description available._
+
+### IsFixedSize
+
+```csharp
+bool IsFixedSize { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Add(object value)
+
+```csharp
+int Add(object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Contains(object value)
+
+```csharp
+bool Contains(object value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Clear()
+
+```csharp
+void Clear()
+```
+
+_No description available._
+
+### IndexOf(object value)
+
+```csharp
+int IndexOf(object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Insert(int index, object value)
+
+```csharp
+void Insert(int index, object value)
+```
+
+_No description available._
+
+### Remove(object value)
+
+```csharp
+void Remove(object value)
+```
+
+_No description available._
+
+### RemoveAt(int index)
+
+```csharp
+void RemoveAt(int index)
+```
+
+_No description available._

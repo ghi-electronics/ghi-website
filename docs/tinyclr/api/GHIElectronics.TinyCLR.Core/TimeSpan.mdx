@@ -1,0 +1,492 @@
+---
+title: "TimeSpan Struct"
+sidebar_label: "TimeSpan"
+---
+
+# TimeSpan Struct
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public struct TimeSpan : IFormattable, IComparable, IComparable<TimeSpan>
+```
+
+## Constructors
+
+### TimeSpan(long ticks)
+
+```csharp
+public TimeSpan(long ticks)
+```
+
+_No description available._
+
+### TimeSpan(int hours, int minutes, int seconds)
+
+```csharp
+extern public TimeSpan(int hours, int minutes, int seconds)
+```
+
+_No description available._
+
+### TimeSpan(int days, int hours, int minutes, int seconds)
+
+```csharp
+extern public TimeSpan(int days, int hours, int minutes, int seconds)
+```
+
+_No description available._
+
+### TimeSpan(int days, int hours, int minutes, int seconds, int milliseconds)
+
+```csharp
+extern public TimeSpan(int days, int hours, int minutes, int seconds, int milliseconds)
+```
+
+_No description available._
+
+## Properties
+
+### Ticks
+
+```csharp
+public long Ticks { get; }
+```
+
+_No description available._
+
+### Days
+
+```csharp
+public int Days { get; }
+```
+
+_No description available._
+
+### Hours
+
+```csharp
+public int Hours { get; }
+```
+
+_No description available._
+
+### Milliseconds
+
+```csharp
+public int Milliseconds { get; }
+```
+
+_No description available._
+
+### Minutes
+
+```csharp
+public int Minutes { get; }
+```
+
+_No description available._
+
+### Seconds
+
+```csharp
+public int Seconds { get; }
+```
+
+_No description available._
+
+### TotalDays
+
+```csharp
+public double TotalDays { get; }
+```
+
+_No description available._
+
+### TotalHours
+
+```csharp
+public double TotalHours { get; }
+```
+
+_No description available._
+
+### TotalMilliseconds
+
+```csharp
+public double TotalMilliseconds { get; }
+```
+
+_No description available._
+
+### TotalMinutes
+
+```csharp
+public double TotalMinutes { get; }
+```
+
+_No description available._
+
+### TotalSeconds
+
+```csharp
+public double TotalSeconds { get; }
+```
+
+_No description available._
+
+## Methods
+
+### CompareTo(TimeSpan value)
+
+```csharp
+public int CompareTo(TimeSpan value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+_No description available._
+
+**Returns** `int`
+
+### TimeSpan( 0)
+
+```csharp
+public static readonly TimeSpan Zero = new TimeSpan(0)
+```
+
+_No description available._
+
+**Returns** `TimeSpan Zero = new`
+
+### TimeSpan( long.MaxValue)
+
+```csharp
+public static readonly TimeSpan MaxValue = new TimeSpan(long.MaxValue)
+```
+
+_No description available._
+
+**Returns** `TimeSpan MaxValue = new`
+
+### TimeSpan( long.MinValue)
+
+```csharp
+public static readonly TimeSpan MinValue = new TimeSpan(long.MinValue)
+```
+
+_No description available._
+
+**Returns** `TimeSpan MinValue = new`
+
+### Add(TimeSpan ts)
+
+```csharp
+public TimeSpan Add(TimeSpan ts)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### Compare(TimeSpan t1, TimeSpan t2)
+
+```csharp
+extern public static int Compare(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### CompareTo(object value)
+
+```csharp
+extern public int CompareTo(object value)
+```
+
+_No description available._
+
+**Returns** `int`
+
+### Duration()
+
+```csharp
+public TimeSpan Duration()
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### Equals(object value)
+
+```csharp
+extern public override bool Equals(object value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Equals(TimeSpan t1, TimeSpan t2)
+
+```csharp
+extern public static bool Equals(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Negate()
+
+```csharp
+public TimeSpan Negate()
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### Subtract(TimeSpan ts)
+
+```csharp
+public TimeSpan Subtract(TimeSpan ts)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromTicks(long val)
+
+```csharp
+public static TimeSpan FromTicks(long val)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromMilliseconds(double milliseconds)
+
+```csharp
+public static TimeSpan FromMilliseconds(double milliseconds)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromSeconds(double seconds)
+
+```csharp
+public static TimeSpan FromSeconds(double seconds)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromMinutes(double minutes)
+
+```csharp
+public static TimeSpan FromMinutes(double minutes)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromHours(double hours)
+
+```csharp
+public static TimeSpan FromHours(double hours)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### FromDays(double days)
+
+```csharp
+public static TimeSpan FromDays(double days)
+```
+
+_No description available._
+
+**Returns** `TimeSpan`
+
+### ToString(string format, IFormatProvider formatProvider)
+
+```csharp
+public string ToString(string format, IFormatProvider formatProvider)
+```
+
+_No description available._
+
+**Returns** `string`
+
+### ToString()
+
+```csharp
+extern public override string ToString()
+```
+
+_No description available._
+
+**Returns** `string`
+
+### -(TimeSpan t)
+
+```csharp
+public static TimeSpan operator -(TimeSpan t)
+```
+
+_No description available._
+
+**Returns** `TimeSpan operator`
+
+### -(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static TimeSpan operator -(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `TimeSpan operator`
+
+### +(TimeSpan t)
+
+```csharp
+public static TimeSpan operator +(TimeSpan t)
+```
+
+_No description available._
+
+**Returns** `TimeSpan operator`
+
+### +(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static TimeSpan operator +(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `TimeSpan operator`
+
+### ==(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator ==(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### !=(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator !=(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### &lt;(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator <(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### &lt;=(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator <=(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### >(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator >(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+### >=(TimeSpan t1, TimeSpan t2)
+
+```csharp
+public static bool operator >=(TimeSpan t1, TimeSpan t2)
+```
+
+_No description available._
+
+**Returns** `bool operator`
+
+## Fields
+
+### TicksPerMillisecond
+
+```csharp
+public const long TicksPerMillisecond
+```
+
+_No description available._
+
+### TicksPerSecond
+
+```csharp
+public const long TicksPerSecond
+```
+
+_No description available._
+
+### TicksPerMinute
+
+```csharp
+public const long TicksPerMinute
+```
+
+_No description available._
+
+### TicksPerHour
+
+```csharp
+public const long TicksPerHour
+```
+
+_No description available._
+
+### TicksPerDay
+
+```csharp
+public const long TicksPerDay
+```
+
+_No description available._

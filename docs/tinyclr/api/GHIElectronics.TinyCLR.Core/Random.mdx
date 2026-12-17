@@ -1,0 +1,84 @@
+---
+title: "Random Class"
+sidebar_label: "Random"
+---
+
+# Random Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+Represents a pseudo-random number generator, a device that produces a sequence of numbers that meet certain statistical requirements for randomness.
+
+```csharp
+public class Random
+```
+
+## Constructors
+
+### Random()
+
+```csharp
+public extern Random()
+```
+
+Initializes a new instance of the Random class, using a time- dependent default seed value.
+
+### Random(int seed)
+
+```csharp
+public extern Random(int seed)
+```
+
+Initializes a new instance of the Random class, using the specified seed value.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `seed` | `int` | A number used to calculate a starting value for the pseudo-random number sequence. |
+
+## Methods
+
+### Next()
+
+```csharp
+public extern virtual int Next()
+```
+
+Returns a nonnegative random number.
+
+**Returns** `int` — A 32-bit signed integer greater than or equal to zero and less than MaxValue.
+
+### Next(int maxValue)
+
+```csharp
+public extern virtual int Next(int maxValue)
+```
+
+Returns a nonnegative random number less than the specified maximum.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `maxValue` | `int` | The exclusive upper bound of the random number to be generated. maxValue must be greater than or equal to zero. |
+
+**Returns** `int` — A 32-bit signed integer greater than or equal to zero, and less than maxValue.
+
+### NextDouble()
+
+```csharp
+public extern virtual double NextDouble()
+```
+
+Returns a random number between 0.0 and 1.0.
+
+**Returns** `double` — A double-precision floating point number greater than or equal to 0.0, and less than 1.0.
+
+### NextBytes(byte[] buffer)
+
+```csharp
+public extern virtual void NextBytes(byte[] buffer)
+```
+
+Fills the elements of a specified array of bytes with random numbers.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `buffer` | `byte[]` | An array of bytes to contain random numbers. |

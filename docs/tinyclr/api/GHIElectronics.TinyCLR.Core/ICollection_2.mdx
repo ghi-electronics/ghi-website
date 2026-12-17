@@ -1,0 +1,78 @@
+---
+title: "ICollection<T> Interface"
+sidebar_label: "ICollection<T>"
+---
+
+# ICollection&lt;T> Interface
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+_No description available._
+
+```csharp
+public interface ICollection<T> : IEnumerable<T>
+```
+
+## Properties
+
+### Count
+
+```csharp
+int Count { get; }
+```
+
+_No description available._
+
+### IsReadOnly
+
+```csharp
+bool IsReadOnly { get; }
+```
+
+_No description available._
+
+## Methods
+
+### Add(T item)
+
+```csharp
+void Add(T item)
+```
+
+_No description available._
+
+### Clear()
+
+```csharp
+void Clear()
+```
+
+_No description available._
+
+### Contains(T item)
+
+```csharp
+bool Contains(T item)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### CopyTo(T[] array, int arrayIndex)
+
+```csharp
+void CopyTo(T[] array, int arrayIndex)
+```
+
+_No description available._
+
+### Remove(T item)
+
+```csharp
+bool Remove(T item)
+```
+
+_No description available._
+
+**Returns** `bool`

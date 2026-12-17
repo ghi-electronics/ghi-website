@@ -1,0 +1,86 @@
+---
+title: "NumberFormatInfo Class"
+sidebar_label: "NumberFormatInfo"
+---
+
+# NumberFormatInfo Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Globalization`
+
+_No description available._
+
+```csharp
+sealed public class NumberFormatInfo : IFormatProvider
+```
+
+## Properties
+
+### NumberGroupSizes
+
+```csharp
+public int[] NumberGroupSizes { get; }
+```
+
+_No description available._
+
+### CurrentInfo
+
+```csharp
+public static NumberFormatInfo CurrentInfo { get; }
+```
+
+_No description available._
+
+### NegativeSign
+
+```csharp
+public string NegativeSign { get; }
+```
+
+_No description available._
+
+### NumberDecimalSeparator
+
+```csharp
+public string NumberDecimalSeparator { get; }
+```
+
+_No description available._
+
+### NumberGroupSeparator
+
+```csharp
+public string NumberGroupSeparator { get; }
+```
+
+_No description available._
+
+### PositiveSign
+
+```csharp
+public string PositiveSign { get; }
+```
+
+_No description available._
+
+## Methods
+
+### GetInstance(IFormatProvider formatProvider)
+
+```csharp
+public static NumberFormatInfo GetInstance(IFormatProvider formatProvider)
+```
+
+_No description available._
+
+**Returns** `NumberFormatInfo`
+
+### GetFormat(Type formatType)
+
+```csharp
+public object GetFormat(Type formatType)
+```
+
+_No description available._
+
+**Returns** `object`

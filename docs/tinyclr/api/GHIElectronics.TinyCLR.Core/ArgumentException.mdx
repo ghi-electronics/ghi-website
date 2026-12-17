@@ -1,0 +1,74 @@
+---
+title: "ArgumentException Class"
+sidebar_label: "ArgumentException"
+---
+
+# ArgumentException Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System`
+
+_No description available._
+
+```csharp
+public class ArgumentException : SystemException
+```
+
+## Constructors
+
+### ArgumentException()
+
+```csharp
+public ArgumentException() : base()
+```
+
+_No description available._
+
+### ArgumentException(string message)
+
+```csharp
+public ArgumentException(string message) : base(message)
+```
+
+_No description available._
+
+### ArgumentException(string message, Exception innerException)
+
+```csharp
+public ArgumentException(string message, Exception innerException) : base(message, innerException)
+```
+
+_No description available._
+
+### ArgumentException(string message, string paramName, Exception innerException)
+
+```csharp
+public ArgumentException(string message, string paramName, Exception innerException) : base(message, innerException)
+```
+
+_No description available._
+
+### ArgumentException(string message, string paramName)
+
+```csharp
+public ArgumentException(string message, string paramName) : base(message)
+```
+
+_No description available._
+
+## Properties
+
+### Message
+
+```csharp
+public override string Message { get; }
+```
+
+_No description available._
+
+### ParamName
+
+```csharp
+public virtual string ParamName { get; }
+```
+
+_No description available._

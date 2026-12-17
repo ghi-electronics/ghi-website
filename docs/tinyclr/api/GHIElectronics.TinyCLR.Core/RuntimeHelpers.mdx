@@ -1,0 +1,62 @@
+---
+title: "RuntimeHelpers Class"
+sidebar_label: "RuntimeHelpers"
+---
+
+# RuntimeHelpers Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Runtime.CompilerServices`
+
+_No description available._
+
+```csharp
+public static class RuntimeHelpers
+```
+
+## Properties
+
+### OffsetToStringData
+
+```csharp
+extern public static int OffsetToStringData { get; }
+```
+
+_No description available._
+
+## Methods
+
+### InitializeArray(Array array, RuntimeFieldHandle fldHandle)
+
+```csharp
+public static extern void InitializeArray(Array array, RuntimeFieldHandle fldHandle)
+```
+
+_No description available._
+
+### GetObjectValue(object obj)
+
+```csharp
+public static extern object GetObjectValue(object obj)
+```
+
+_No description available._
+
+**Returns** `object`
+
+### RunClassConstructor(RuntimeTypeHandle type)
+
+```csharp
+public static extern void RunClassConstructor(RuntimeTypeHandle type)
+```
+
+_No description available._
+
+### GetSubArray&lt;T>(T[] array, Range range)
+
+```csharp
+public static T[] GetSubArray<T>(T[] array, Range range)
+```
+
+_No description available._
+
+**Returns** `T[]`

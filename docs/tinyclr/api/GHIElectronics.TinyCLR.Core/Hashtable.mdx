@@ -1,0 +1,195 @@
+---
+title: "Hashtable Class"
+sidebar_label: "Hashtable"
+---
+
+# Hashtable Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections`
+
+HashTable is an Associative Container. Created in March 2010. by Eric Harlow.
+
+```csharp
+public class Hashtable : ICloneable, IDictionary
+```
+
+## Constructors
+
+### Hashtable()
+
+```csharp
+public Hashtable()
+```
+
+Initializes a new, empty instance of the Hashtable class using the default initial capacity and load factor.
+
+### Hashtable(int capacity)
+
+```csharp
+public Hashtable(int capacity)
+```
+
+Initializes a new, empty instance of the Hashtable class using the specified initial capacity, and the default load factor.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `capacity` | `int` | The initial capacity of the HashTable |
+
+### Hashtable(int capacity, int maxLoadFactor)
+
+```csharp
+public Hashtable(int capacity, int maxLoadFactor)
+```
+
+Initializes a new, empty instance of the Hashtable class using the specified initial capacity, load factor.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `capacity` | `int` | The initial capacity of the HashTable |
+| `maxLoadFactor` | `int` | The load factor to cause a rehash |
+
+## Properties
+
+### MaxLoadFactor
+
+```csharp
+public int MaxLoadFactor { get; set; }
+```
+
+MaxLoadFactor Property is the value used to trigger a rehash. Default value is 2. A higher number can decrease lookup performance for large collections. While a value of 1 maintains a constant time complexity at the cost of increased memory requirements.
+
+### GrowthFactor
+
+```csharp
+public double GrowthFactor { get; set; }
+```
+
+GrowthFactor Property is a multiplier to increase the HashTable size by during a rehash. Default value is 2.
+
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+_No description available._
+
+### IsSynchronized
+
+```csharp
+public bool IsSynchronized { get; }
+```
+
+_No description available._
+
+### SyncRoot
+
+```csharp
+public object SyncRoot { get; }
+```
+
+_No description available._
+
+### IsReadOnly
+
+```csharp
+public bool IsReadOnly { get; }
+```
+
+_No description available._
+
+### IsFixedSize
+
+```csharp
+public bool IsFixedSize { get; }
+```
+
+_No description available._
+
+### Keys
+
+```csharp
+public ICollection Keys { get; }
+```
+
+_No description available._
+
+### Values
+
+```csharp
+public ICollection Values { get; }
+```
+
+_No description available._
+
+### key]
+
+```csharp
+public object this[object key] { get; set; }
+```
+
+The Item property provides methods to read and edit entries in the Dictionary. _(inherited)_
+
+## Methods
+
+### Clone()
+
+```csharp
+public object Clone()
+```
+
+_No description available._
+
+**Returns** `object`
+
+### GetEnumerator()
+
+```csharp
+public IEnumerator GetEnumerator()
+```
+
+_No description available._
+
+**Returns** `IEnumerator`
+
+### CopyTo(Array array, int index)
+
+```csharp
+public void CopyTo(Array array, int index)
+```
+
+_No description available._
+
+### Add(object key, object value)
+
+```csharp
+public void Add(object key, object value)
+```
+
+Adds a key/value pair to the dictionary. The exact position in the dictionary is implementation-dependent. A hashtable will always hash the same key to the same position. This position may be different if a different hash function is used. _(inherited)_
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+Removes all items from the dictionary. _(inherited)_
+
+### Contains(object key)
+
+```csharp
+public bool Contains(object key)
+```
+
+Returns whether the dictionary contains a particular item. _(inherited)_
+
+**Returns** `bool` — True if found otherwise false
+
+### Remove(object key)
+
+```csharp
+public void Remove(object key)
+```
+
+Removes an item from the dictionary. _(inherited)_

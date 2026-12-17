@@ -1,0 +1,174 @@
+---
+title: "Dictionary<TKey, TValue> Class"
+sidebar_label: "Dictionary<TKey, TValue>"
+---
+
+# Dictionary&lt;TKey, TValue> Class
+
+**NuGet:** `GHIElectronics.TinyCLR.Core`<br/>**Assembly:** `mscorlib`<br/>**Namespace:** `System.Collections.Generic`
+
+Hash-table-based generic dictionary. Mirrors the .NET BCL surface for the operations we ship in this subset. Chained collisions; capacity grows to roughly 2x on overflow.
+
+```csharp
+public class Dictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IDictionary, ICollection, IEnumerable
+```
+
+## Constructors
+
+### Dictionary()
+
+```csharp
+public Dictionary() : this(0, null)
+```
+
+_No description available._
+
+### Dictionary(int capacity)
+
+```csharp
+public Dictionary(int capacity) : this(capacity, null)
+```
+
+_No description available._
+
+### Dictionary(IEqualityComparer&lt;TKey> comparer)
+
+```csharp
+public Dictionary(IEqualityComparer<TKey> comparer) : this(0, comparer)
+```
+
+_No description available._
+
+### Dictionary(int capacity, IEqualityComparer&lt;TKey> comparer)
+
+```csharp
+public Dictionary(int capacity, IEqualityComparer<TKey> comparer)
+```
+
+_No description available._
+
+### Dictionary(IDictionary&lt;TKey, TValue> dictionary)
+
+```csharp
+public Dictionary(IDictionary<TKey, TValue> dictionary) : this(dictionary, null)
+```
+
+_No description available._
+
+### Dictionary(IDictionary&lt;TKey, TValue> dictionary, IEqualityComparer&lt;TKey> comparer)
+
+```csharp
+public Dictionary(IDictionary<TKey, TValue> dictionary, IEqualityComparer<TKey> comparer) : this(dictionary == null ? 0 : dictionary.Count, comparer)
+```
+
+_No description available._
+
+## Properties
+
+### Comparer
+
+```csharp
+public IEqualityComparer<TKey> Comparer { get; }
+```
+
+_No description available._
+
+### Count
+
+```csharp
+public int Count { get; }
+```
+
+_No description available._
+
+### Keys
+
+```csharp
+public KeyCollection Keys { get; }
+```
+
+_No description available._
+
+### Values
+
+```csharp
+public ValueCollection Values { get; }
+```
+
+_No description available._
+
+### key]
+
+```csharp
+public TValue this[TKey key] { get; set; }
+```
+
+The Item property provides methods to read and edit entries in the Dictionary. _(inherited)_
+
+## Methods
+
+### Add(TKey key, TValue value)
+
+```csharp
+public void Add(TKey key, TValue value)
+```
+
+Adds a key/value pair to the dictionary. The exact position in the dictionary is implementation-dependent. A hashtable will always hash the same key to the same position. This position may be different if a different hash function is used. _(inherited)_
+
+### Clear()
+
+```csharp
+public void Clear()
+```
+
+Removes all items from the dictionary. _(inherited)_
+
+### ContainsKey(TKey key)
+
+```csharp
+public bool ContainsKey(TKey key)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### ContainsValue(TValue value)
+
+```csharp
+public bool ContainsValue(TValue value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### Remove(TKey key)
+
+```csharp
+public bool Remove(TKey key)
+```
+
+Removes an item from the dictionary. _(inherited)_
+
+**Returns** `bool`
+
+### TryGetValue(TKey key, out TValue value)
+
+```csharp
+public bool TryGetValue(TKey key, out TValue value)
+```
+
+_No description available._
+
+**Returns** `bool`
+
+### GetEnumerator()
+
+```csharp
+public Enumerator GetEnumerator()
+```
+
+_No description available._
+
+**Returns** `Enumerator`
